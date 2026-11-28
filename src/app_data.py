@@ -14,7 +14,7 @@ from src.data_loader import load_raw_tables
 
 PROCESSED_TABLES = (
     "global_quarter", "country_quarter", "country_year", "phase_comparison",
-    "country_recovery", "region_recovery", "nordic_wait_quarterly", "uk_eu_trends",
+    "country_recovery", "region_recovery", "global_wait_change", "nordic_wait_quarterly", "uk_eu_trends",
     "spending_2019_2024_comparison", "income_benchmarks", "workforce_country_year",
     "workforce_global_year", "uk_eu_workforce_trends", "uk_vs_high_income_burnout",
     "disease_who_region_year", "disease_income_year", "spending_access",
