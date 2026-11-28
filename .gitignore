@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.streamlit/secrets.toml
+data/external/*
+data/processed/*
+models/*
+reports/*.html
+reports/*.png
+reports/*.jpg
+reports/*.jpeg
+reports/*.pdf
+!reports/data_audit.json

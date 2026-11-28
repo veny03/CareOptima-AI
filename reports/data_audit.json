@@ -1,0 +1,358 @@
+{
+  "synthetic_data_notice": "Synthetic hackathon scenario \u2014 not actual country performance",
+  "datasets": {
+    "country": {
+      "file": "country.csv",
+      "rows": 32,
+      "columns": [
+        "country_id",
+        "iso3",
+        "country_name",
+        "who_region",
+        "income_group",
+        "is_oecd_member",
+        "is_eu_member",
+        "healthcare_model",
+        "population_millions"
+      ],
+      "schema": {
+        "missing_columns": [],
+        "unexpected_columns": [],
+        "matches_expected": true
+      },
+      "expected_rows": 32,
+      "row_count_matches": true,
+      "missing_values": {},
+      "total_missing_values": 0,
+      "primary_key": {
+        "columns": [
+          "country_id"
+        ],
+        "missing_rows": 0,
+        "duplicate_rows": 0,
+        "unique": true
+      },
+      "composite_keys": [],
+      "range_checks": {
+        "population_millions": {
+          "min": 5.2,
+          "max": 1438.1,
+          "negative_count": 0
+        }
+      }
+    },
+    "date": {
+      "file": "date.csv",
+      "rows": 28,
+      "columns": [
+        "date_id",
+        "quarter_start_date",
+        "quarter_end_date",
+        "year",
+        "quarter",
+        "year_quarter",
+        "uk_fiscal_year",
+        "pandemic_phase",
+        "is_acute_pandemic"
+      ],
+      "schema": {
+        "missing_columns": [],
+        "unexpected_columns": [],
+        "matches_expected": true
+      },
+      "expected_rows": 28,
+      "row_count_matches": true,
+      "missing_values": {},
+      "total_missing_values": 0,
+      "primary_key": {
+        "columns": [
+          "date_id"
+        ],
+        "missing_rows": 0,
+        "duplicate_rows": 0,
+        "unique": true
+      },
+      "composite_keys": [],
+      "range_checks": {}
+    },
+    "health_system": {
+      "file": "health_system.csv",
+      "rows": 212,
+      "columns": [
+        "system_id",
+        "country_id",
+        "system_code",
+        "system_name",
+        "area_type",
+        "population_thousands",
+        "hospitals_count"
+      ],
+      "schema": {
+        "missing_columns": [],
+        "unexpected_columns": [],
+        "matches_expected": true
+      },
+      "expected_rows": 212,
+      "row_count_matches": true,
+      "missing_values": {},
+      "total_missing_values": 0,
+      "primary_key": {
+        "columns": [
+          "system_id"
+        ],
+        "missing_rows": 0,
+        "duplicate_rows": 0,
+        "unique": true
+      },
+      "composite_keys": [],
+      "range_checks": {
+        "population_thousands": {
+          "min": "260",
+          "max": "575240",
+          "negative_count": 0
+        },
+        "hospitals_count": {
+          "min": "3",
+          "max": "26297",
+          "negative_count": 0
+        }
+      }
+    },
+    "performance": {
+      "file": "fact_health_performance.csv",
+      "rows": 5936,
+      "columns": [
+        "perf_id",
+        "system_id",
+        "country_id",
+        "date_id",
+        "beds_per_1000",
+        "icu_occupancy_pct",
+        "ed_4hr_pct",
+        "elective_wait_weeks",
+        "excess_mortality_per_100k",
+        "mortality_per_1000",
+        "readmission_30d_pct",
+        "avg_length_of_stay_days",
+        "cardiovascular_prevalence_pct",
+        "diabetes_prevalence_pct",
+        "cancer_incidence_per_100k",
+        "respiratory_illness_pct",
+        "health_spend_per_capita_usd"
+      ],
+      "schema": {
+        "missing_columns": [],
+        "unexpected_columns": [],
+        "matches_expected": true
+      },
+      "expected_rows": 5936,
+      "row_count_matches": true,
+      "missing_values": {},
+      "total_missing_values": 0,
+      "primary_key": {
+        "columns": [
+          "perf_id"
+        ],
+        "missing_rows": 0,
+        "duplicate_rows": 0,
+        "unique": true
+      },
+      "composite_keys": [
+        {
+          "columns": [
+            "system_id",
+            "date_id"
+          ],
+          "missing_rows": 0,
+          "duplicate_rows": 0,
+          "unique": true
+        }
+      ],
+      "range_checks": {
+        "icu_occupancy_pct": {
+          "min": 42.8,
+          "max": 94.2,
+          "outside_0_100": 0
+        },
+        "ed_4hr_pct": {
+          "min": 31.8,
+          "max": 92.6,
+          "outside_0_100": 0
+        },
+        "readmission_30d_pct": {
+          "min": 7.8,
+          "max": 21.2,
+          "outside_0_100": 0
+        },
+        "cardiovascular_prevalence_pct": {
+          "min": 1.72,
+          "max": 14.45,
+          "outside_0_100": 0
+        },
+        "diabetes_prevalence_pct": {
+          "min": 1.15,
+          "max": 21.77,
+          "outside_0_100": 0
+        },
+        "respiratory_illness_pct": {
+          "min": 3.76,
+          "max": 14.69,
+          "outside_0_100": 0
+        },
+        "beds_per_1000": {
+          "min": 0.24,
+          "max": 14.6,
+          "negative_count": 0
+        },
+        "elective_wait_weeks": {
+          "min": 4.2,
+          "max": 45.2,
+          "negative_count": 0
+        },
+        "avg_length_of_stay_days": {
+          "min": 3.4,
+          "max": 21.7,
+          "negative_count": 0
+        }
+      }
+    },
+    "workforce": {
+      "file": "workforce.csv",
+      "rows": 1484,
+      "columns": [
+        "workforce_id",
+        "system_id",
+        "country_id",
+        "date_id",
+        "survey_year",
+        "doctors_per_1000",
+        "nurses_per_1000",
+        "vacancy_rate_pct",
+        "burnout_index",
+        "international_recruit_pct"
+      ],
+      "schema": {
+        "missing_columns": [],
+        "unexpected_columns": [],
+        "matches_expected": true
+      },
+      "expected_rows": 1484,
+      "row_count_matches": true,
+      "missing_values": {},
+      "total_missing_values": 0,
+      "primary_key": {
+        "columns": [
+          "workforce_id"
+        ],
+        "missing_rows": 0,
+        "duplicate_rows": 0,
+        "unique": true
+      },
+      "composite_keys": [
+        {
+          "columns": [
+            "system_id",
+            "survey_year"
+          ],
+          "missing_rows": 0,
+          "duplicate_rows": 0,
+          "unique": true
+        }
+      ],
+      "range_checks": {
+        "vacancy_rate_pct": {
+          "min": 2.8,
+          "max": 25.6,
+          "outside_0_100": 0
+        },
+        "burnout_index": {
+          "min": 48.1,
+          "max": 86.2,
+          "outside_0_100": 0
+        },
+        "international_recruit_pct": {
+          "min": 0.3,
+          "max": 51.5,
+          "outside_0_100": 0
+        },
+        "doctors_per_1000": {
+          "min": 0.05,
+          "max": 6.17,
+          "negative_count": 0
+        },
+        "nurses_per_1000": {
+          "min": 0.54,
+          "max": 21.06,
+          "negative_count": 0
+        }
+      }
+    }
+  },
+  "relationships": {
+    "health_system.country_id->country.country_id": {
+      "orphan_count": 0,
+      "valid": true
+    },
+    "performance.system_id->health_system.system_id": {
+      "orphan_count": 0,
+      "valid": true
+    },
+    "performance.country_id->country.country_id": {
+      "orphan_count": 0,
+      "valid": true
+    },
+    "performance.date_id->date.date_id": {
+      "orphan_count": 0,
+      "valid": true
+    },
+    "workforce.system_id->health_system.system_id": {
+      "orphan_count": 0,
+      "valid": true
+    },
+    "workforce.country_id->country.country_id": {
+      "orphan_count": 0,
+      "valid": true
+    },
+    "workforce.date_id->date.date_id": {
+      "orphan_count": 0,
+      "valid": true
+    },
+    "performance_country_agreement": {
+      "mismatch_count": 0,
+      "valid": true
+    },
+    "workforce_country_agreement": {
+      "mismatch_count": 0,
+      "valid": true
+    }
+  },
+  "joins": {
+    "health_system": {
+      "rows": 212
+    },
+    "performance_enriched": {
+      "rows": 5936
+    },
+    "workforce_enriched": {
+      "rows": 1484
+    },
+    "region_year": {
+      "rows": 1484
+    },
+    "performance_row_count_preserved": true,
+    "workforce_row_count_preserved": true
+  },
+  "date_coverage": {
+    "min_quarter": "2018 Q1",
+    "max_quarter": "2024 Q4",
+    "unique_quarters": 28,
+    "date_ordered": true,
+    "date_ids_consecutive": true,
+    "quarter_values_valid": true,
+    "start_before_end": true
+  },
+  "workforce_grain": {
+    "all_q4": true,
+    "survey_year_matches_date": true
+  }
+}
