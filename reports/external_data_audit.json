@@ -1,0 +1,350 @@
+{
+  "required_columns_present": true,
+  "raw_rows": 9166,
+  "raw_null_counts": {
+    "country": 0,
+    "year": 0,
+    "residence_type": 0,
+    "service_type": 0,
+    "service_level": 0,
+    "value": 0,
+    "population": 0
+  },
+  "invalid_numeric_coverage_count": 0,
+  "raw_literal_insufficient_data_rows": 3640,
+  "basic_service_rows": 671,
+  "basic_service_duplicate_country_year_indicator_rows": 0,
+  "challenge_country_count": 32,
+  "challenge_countries_with_any_raw_records": 28,
+  "challenge_countries_without_raw_records": [
+    "AUS",
+    "CAN",
+    "NZL",
+    "SWE"
+  ],
+  "challenge_countries_with_any_basic_service_estimate": 15,
+  "basic_service_year_range_by_indicator": {
+    "basic_environmental_cleaning_service_pct": {
+      "min": 2013,
+      "max": 2025,
+      "count": 45
+    },
+    "basic_health_care_waste_management_service_pct": {
+      "min": 2000,
+      "max": 2025,
+      "count": 194
+    },
+    "basic_hygiene_service_pct": {
+      "min": 2000,
+      "max": 2025,
+      "count": 114
+    },
+    "basic_sanitation_service_pct": {
+      "min": 2006,
+      "max": 2025,
+      "count": 110
+    },
+    "basic_water_service_pct": {
+      "min": 2000,
+      "max": 2025,
+      "count": 208
+    }
+  },
+  "domain_coverage": {
+    "Water": {
+      "basic_service_records": 208,
+      "countries_with_basic_service_estimate": 14,
+      "countries_with_2025_estimate": 10,
+      "countries_with_basic_service_estimate_iso3": [
+        "BRA",
+        "CHN",
+        "EGY",
+        "ETH",
+        "IND",
+        "ITA",
+        "JPN",
+        "KEN",
+        "MEX",
+        "MWI",
+        "NGA",
+        "RWA",
+        "TUR",
+        "UGA"
+      ],
+      "challenge_countries_missing_basic_service_estimate": [
+        "AUS",
+        "AUT",
+        "CAN",
+        "CHE",
+        "DEU",
+        "DNK",
+        "ESP",
+        "FIN",
+        "FRA",
+        "GBR",
+        "IRL",
+        "KOR",
+        "NLD",
+        "NOR",
+        "NZL",
+        "SWE",
+        "USA",
+        "ZAF"
+      ],
+      "countries_with_2025_estimate_iso3": [
+        "EGY",
+        "ETH",
+        "IND",
+        "JPN",
+        "KEN",
+        "MWI",
+        "NGA",
+        "RWA",
+        "TUR",
+        "UGA"
+      ],
+      "basic_service_year_min": 2000,
+      "basic_service_year_max": 2025
+    },
+    "Sanitation": {
+      "basic_service_records": 110,
+      "countries_with_basic_service_estimate": 9,
+      "countries_with_2025_estimate": 7,
+      "countries_with_basic_service_estimate_iso3": [
+        "BRA",
+        "EGY",
+        "ETH",
+        "IND",
+        "KEN",
+        "MWI",
+        "NGA",
+        "RWA",
+        "UGA"
+      ],
+      "challenge_countries_missing_basic_service_estimate": [
+        "AUS",
+        "AUT",
+        "CAN",
+        "CHE",
+        "CHN",
+        "DEU",
+        "DNK",
+        "ESP",
+        "FIN",
+        "FRA",
+        "GBR",
+        "IRL",
+        "ITA",
+        "JPN",
+        "KOR",
+        "MEX",
+        "NLD",
+        "NOR",
+        "NZL",
+        "SWE",
+        "TUR",
+        "USA",
+        "ZAF"
+      ],
+      "countries_with_2025_estimate_iso3": [
+        "EGY",
+        "ETH",
+        "IND",
+        "MWI",
+        "NGA",
+        "RWA",
+        "UGA"
+      ],
+      "basic_service_year_min": 2006,
+      "basic_service_year_max": 2025
+    },
+    "Hygiene": {
+      "basic_service_records": 114,
+      "countries_with_basic_service_estimate": 8,
+      "countries_with_2025_estimate": 6,
+      "countries_with_basic_service_estimate_iso3": [
+        "CHN",
+        "EGY",
+        "IND",
+        "KEN",
+        "MWI",
+        "NGA",
+        "RWA",
+        "UGA"
+      ],
+      "challenge_countries_missing_basic_service_estimate": [
+        "AUS",
+        "AUT",
+        "BRA",
+        "CAN",
+        "CHE",
+        "DEU",
+        "DNK",
+        "ESP",
+        "ETH",
+        "FIN",
+        "FRA",
+        "GBR",
+        "IRL",
+        "ITA",
+        "JPN",
+        "KOR",
+        "MEX",
+        "NLD",
+        "NOR",
+        "NZL",
+        "SWE",
+        "TUR",
+        "USA",
+        "ZAF"
+      ],
+      "countries_with_2025_estimate_iso3": [
+        "EGY",
+        "IND",
+        "MWI",
+        "NGA",
+        "RWA",
+        "UGA"
+      ],
+      "basic_service_year_min": 2000,
+      "basic_service_year_max": 2025
+    },
+    "Environmental cleaning": {
+      "basic_service_records": 45,
+      "countries_with_basic_service_estimate": 6,
+      "countries_with_2025_estimate": 4,
+      "countries_with_basic_service_estimate_iso3": [
+        "EGY",
+        "IND",
+        "KEN",
+        "MWI",
+        "RWA",
+        "UGA"
+      ],
+      "challenge_countries_missing_basic_service_estimate": [
+        "AUS",
+        "AUT",
+        "BRA",
+        "CAN",
+        "CHE",
+        "CHN",
+        "DEU",
+        "DNK",
+        "ESP",
+        "ETH",
+        "FIN",
+        "FRA",
+        "GBR",
+        "IRL",
+        "ITA",
+        "JPN",
+        "KOR",
+        "MEX",
+        "NGA",
+        "NLD",
+        "NOR",
+        "NZL",
+        "SWE",
+        "TUR",
+        "USA",
+        "ZAF"
+      ],
+      "countries_with_2025_estimate_iso3": [
+        "EGY",
+        "IND",
+        "RWA",
+        "UGA"
+      ],
+      "basic_service_year_min": 2013,
+      "basic_service_year_max": 2025
+    },
+    "Health care waste": {
+      "basic_service_records": 194,
+      "countries_with_basic_service_estimate": 12,
+      "countries_with_2025_estimate": 9,
+      "countries_with_basic_service_estimate_iso3": [
+        "EGY",
+        "ETH",
+        "IND",
+        "ITA",
+        "KEN",
+        "MEX",
+        "MWI",
+        "NGA",
+        "RWA",
+        "TUR",
+        "UGA",
+        "ZAF"
+      ],
+      "challenge_countries_missing_basic_service_estimate": [
+        "AUS",
+        "AUT",
+        "BRA",
+        "CAN",
+        "CHE",
+        "CHN",
+        "DEU",
+        "DNK",
+        "ESP",
+        "FIN",
+        "FRA",
+        "GBR",
+        "IRL",
+        "JPN",
+        "KOR",
+        "NLD",
+        "NOR",
+        "NZL",
+        "SWE",
+        "USA"
+      ],
+      "countries_with_2025_estimate_iso3": [
+        "EGY",
+        "ETH",
+        "IND",
+        "KEN",
+        "MWI",
+        "NGA",
+        "RWA",
+        "TUR",
+        "UGA"
+      ],
+      "basic_service_year_min": 2000,
+      "basic_service_year_max": 2025
+    }
+  },
+  "value_range_valid": true,
+  "basic_keys_unique": true,
+  "retrieval_date": "2026-11-28",
+  "raw_exact_duplicate_rows": 0,
+  "negative_population_field_rows": 0,
+  "sources": {
+    "jmp_api": {
+      "name": "WHO/UNICEF Joint Monitoring Programme (JMP) healthcare-facility country estimates",
+      "source_url": "https://api.washdata.org/v1/healthcare/estimates/country",
+      "documentation_url": "https://washdata.org/data/api",
+      "associated_2026_report_publication_date": "2026-08-18",
+      "downloaded_file": "jmp_healthcare_32_country_estimates.csv",
+      "sha256": "64f592cbb6e4bd4c29cc1183b443d3f8598009d87caad987b434126050129ad6",
+      "query_scope": "32 challenge ISO3 codes; residence_type=total; all available years; Water, Sanitation, Hygiene, Environmental cleaning, Health care waste; CSV",
+      "unit": "percentage of health-care facilities for service ladder levels; accompanying population field as returned by JMP",
+      "data_use": "Country-level context only. Not representative values for fictional health-system regions and not quantity of waste generated."
+    },
+    "who_health_care_waste": {
+      "name": "WHO Health-care waste fact sheet",
+      "source_url": "https://www.who.int/news-room/fact-sheets/detail/health-care-waste/",
+      "publication_date": "2024-10-24",
+      "downloaded_file": "who_health_care_waste_reference_statistics.csv",
+      "retrieval_date": "2026-11-28",
+      "use_limit": "Global/income-group context only. These statistics are not country-specific data or defensible marginal bed-day factors for the scenario simulator."
+    }
+  },
+  "synthetic_data_separation": "JMP/WHO records in this audit are real-world external references. The challenge performance/workforce/spending values and regions remain synthetic and are not joined to infer relationships.",
+  "limitations": [
+    "JMP country-level coverage is incomplete across the 32 challenge countries and varies by indicator and reference year.",
+    "JMP service coverage measures facility service availability, not kilograms or total waste generated.",
+    "Do not treat country estimates as observations for the challenge's fictional subnational regions.",
+    "Rows labelled Insufficient data are unavailable, even where JMP's numeric value field is populated; they are not service coverage estimates.",
+    "WHO's broad hazardous-waste averages are contextual benchmarks only and must not be used as a measured waste baseline or marginal avoidable factor."
+  ]
+}
