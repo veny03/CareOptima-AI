@@ -10,6 +10,7 @@ reports/*.png
 reports/*.jpg
 reports/*.jpeg
 reports/*.pdf
+!reports/analytical_report.pdf
 !reports/data_audit.json
 !reports/figures/model_*.html
 
