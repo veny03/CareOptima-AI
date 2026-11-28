@@ -1,0 +1,375 @@
+{
+  "synthetic_data_notice": "Synthetic hackathon scenario data \u2014 not actual country performance",
+  "target_definition": "Next consecutive quarter's same-system regional median elective wait (weeks)",
+  "feature_policy": "Origin-quarter data plus latest Q4 workforce record with staff_date_id strictly less than origin date_id; no future fill.",
+  "features": [
+    "elective_wait_weeks",
+    "wait_lag_1",
+    "wait_lag_2",
+    "wait_change_1q",
+    "wait_mean_4q",
+    "icu_occupancy_pct",
+    "ed_4hr_pct",
+    "beds_per_1000",
+    "readmission_30d_pct",
+    "avg_length_of_stay_days",
+    "health_spend_per_capita_usd",
+    "respiratory_illness_pct",
+    "cardiovascular_prevalence_pct",
+    "diabetes_prevalence_pct",
+    "cancer_incidence_per_100k",
+    "doctors_per_1000",
+    "nurses_per_1000",
+    "vacancy_rate_pct",
+    "burnout_index",
+    "international_recruit_pct",
+    "income_group"
+  ],
+  "categorical_features": [
+    "income_group"
+  ],
+  "excluded_identifiers": [
+    "system_id",
+    "system_code",
+    "country_id",
+    "country_name",
+    "iso3",
+    "perf_id",
+    "date_id"
+  ],
+  "split_method": "Chronological by target year: train <=2022, validation 2023, held-out test 2024; no random split.",
+  "split_counts": {
+    "train": 4028,
+    "validation": 848,
+    "test": 848
+  },
+  "split_target_years": {
+    "train": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022
+    ],
+    "validation": [
+      2023
+    ],
+    "test": [
+      2024
+    ]
+  },
+  "workforce_missing_feature_rows": 848,
+  "workforce_rows_same_quarter_excluded": 0,
+  "workforce_policy_check": true,
+  "quarter_alignment_check": true,
+  "train_metrics_selected_model_fit_only": {
+    "n": 4028,
+    "mae_weeks": 0.9390228106445675,
+    "rmse_weeks": 1.2464800013252302,
+    "r2": 0.9398222924330543,
+    "mean_error_actual_minus_predicted_weeks": 0.0024086410688618346
+  },
+  "validation_metrics": {
+    "Persistence": {
+      "n": 848,
+      "mae_weeks": 1.2029481132075472,
+      "rmse_weeks": 1.5741087625149717,
+      "r2": 0.8307673508041161,
+      "mean_error_actual_minus_predicted_weeks": -0.3196933962264151
+    },
+    "Ridge": {
+      "n": 848,
+      "mae_weeks": 1.1850344923428975,
+      "rmse_weeks": 1.5305504684807094,
+      "r2": 0.8400036816504577,
+      "mean_error_actual_minus_predicted_weeks": 0.39850564603128685
+    },
+    "Random Forest": {
+      "n": 848,
+      "mae_weeks": 1.1204163154612246,
+      "rmse_weeks": 1.4502732333896988,
+      "r2": 0.8563471180370318,
+      "mean_error_actual_minus_predicted_weeks": -0.13105086045105474
+    }
+  },
+  "test_metrics_refit_train_plus_validation": {
+    "Persistence": {
+      "n": 848,
+      "mae_weeks": 1.09375,
+      "rmse_weeks": 1.4417175619038172,
+      "r2": 0.8154236962544454,
+      "mean_error_actual_minus_predicted_weeks": -0.23879716981132076
+    },
+    "Ridge": {
+      "n": 848,
+      "mae_weeks": 1.015903840506289,
+      "rmse_weeks": 1.3308610111974843,
+      "r2": 0.8427172942953527,
+      "mean_error_actual_minus_predicted_weeks": 0.05824142187254651
+    },
+    "Random Forest": {
+      "n": 848,
+      "mae_weeks": 1.0057827055007855,
+      "rmse_weeks": 1.3032149151968615,
+      "r2": 0.8491839191660882,
+      "mean_error_actual_minus_predicted_weeks": -0.2643195419813016
+    }
+  },
+  "validation_improvement_vs_persistence_pct": {
+    "Persistence": 0.0,
+    "Ridge": 1.4891432696032738,
+    "Random Forest": 6.860794479843313
+  },
+  "test_improvement_vs_persistence_pct": {
+    "Persistence": 0.0,
+    "Ridge": 7.117363153710719,
+    "Random Forest": 8.04272406849961
+  },
+  "selected_model_by_validation_mae": "Random Forest",
+  "selected_ridge_alpha_by_validation_mae": 100.0,
+  "selection_rule": "Lowest validation MAE; persistence wins a tie and is preferred unless an ML model improves validation MAE.",
+  "prediction_clipping": "All negative predicted waits are clipped to zero consistently before metrics and reporting.",
+  "negative_prediction_counts_before_clipping": {
+    "validation": {
+      "Persistence": 0,
+      "Ridge": 0,
+      "Random Forest": 0
+    },
+    "test": {
+      "Persistence": 0,
+      "Ridge": 0,
+      "Random Forest": 0
+    },
+    "train": {
+      "Random Forest": 0
+    }
+  },
+  "risk_threshold": {
+    "rule": "75th percentile of training target waits",
+    "weeks": 15.2,
+    "deterioration_weeks": 1.0,
+    "clinical_threshold": false
+  },
+  "validation_residual_bounds_heuristic_weeks": [
+    -1.8171508327795127,
+    1.7573368318153602
+  ],
+  "residual_bound_limitation": "Validation residual quantiles are heuristic, not calibrated prediction intervals; validation also selects the model. Displayed limits are clipped at zero.",
+  "test_error_slices": {
+    "country_name": [
+      {
+        "country_name": "Australia",
+        "n": 32,
+        "mae_weeks": 0.8831753087090773
+      },
+      {
+        "country_name": "Austria",
+        "n": 32,
+        "mae_weeks": 1.0478184071025811
+      },
+      {
+        "country_name": "Brazil",
+        "n": 16,
+        "mae_weeks": 1.159649896225233
+      },
+      {
+        "country_name": "Canada",
+        "n": 32,
+        "mae_weeks": 0.858134383394523
+      },
+      {
+        "country_name": "China",
+        "n": 16,
+        "mae_weeks": 1.0219962941080758
+      },
+      {
+        "country_name": "Denmark",
+        "n": 32,
+        "mae_weeks": 0.7880370313415141
+      },
+      {
+        "country_name": "Egypt",
+        "n": 16,
+        "mae_weeks": 0.6721994082277214
+      },
+      {
+        "country_name": "Ethiopia",
+        "n": 16,
+        "mae_weeks": 0.9049430189952743
+      },
+      {
+        "country_name": "Finland",
+        "n": 32,
+        "mae_weeks": 0.6670937181494355
+      },
+      {
+        "country_name": "France",
+        "n": 32,
+        "mae_weeks": 1.489877300434466
+      },
+      {
+        "country_name": "Germany",
+        "n": 32,
+        "mae_weeks": 0.5627923657391439
+      },
+      {
+        "country_name": "India",
+        "n": 16,
+        "mae_weeks": 0.9409723857576984
+      },
+      {
+        "country_name": "Ireland",
+        "n": 32,
+        "mae_weeks": 0.9513239969921237
+      },
+      {
+        "country_name": "Italy",
+        "n": 32,
+        "mae_weeks": 1.550115547292291
+      },
+      {
+        "country_name": "Japan",
+        "n": 32,
+        "mae_weeks": 0.8475267664073142
+      },
+      {
+        "country_name": "Kenya",
+        "n": 16,
+        "mae_weeks": 1.0783586272692167
+      },
+      {
+        "country_name": "Malawi",
+        "n": 16,
+        "mae_weeks": 1.6453027971685619
+      },
+      {
+        "country_name": "Mexico",
+        "n": 16,
+        "mae_weeks": 0.9127165820736395
+      },
+      {
+        "country_name": "Netherlands",
+        "n": 32,
+        "mae_weeks": 1.0764544001521066
+      },
+      {
+        "country_name": "New Zealand",
+        "n": 32,
+        "mae_weeks": 0.7365098503375065
+      },
+      {
+        "country_name": "Nigeria",
+        "n": 16,
+        "mae_weeks": 1.8631082768664708
+      },
+      {
+        "country_name": "Norway",
+        "n": 32,
+        "mae_weeks": 0.7112861697332853
+      },
+      {
+        "country_name": "Rwanda",
+        "n": 16,
+        "mae_weeks": 0.6978662574546679
+      },
+      {
+        "country_name": "South Africa",
+        "n": 16,
+        "mae_weeks": 2.085434756129596
+      },
+      {
+        "country_name": "South Korea",
+        "n": 32,
+        "mae_weeks": 1.007947275089495
+      },
+      {
+        "country_name": "Spain",
+        "n": 32,
+        "mae_weeks": 0.9504390140887582
+      },
+      {
+        "country_name": "Sweden",
+        "n": 32,
+        "mae_weeks": 0.9473238373426135
+      },
+      {
+        "country_name": "Switzerland",
+        "n": 32,
+        "mae_weeks": 0.9880038626014063
+      },
+      {
+        "country_name": "T\u00fcrkiye",
+        "n": 16,
+        "mae_weeks": 1.4508622996171168
+      },
+      {
+        "country_name": "Uganda",
+        "n": 16,
+        "mae_weeks": 0.9308783600187042
+      },
+      {
+        "country_name": "United Kingdom",
+        "n": 48,
+        "mae_weeks": 1.1417339771955768
+      },
+      {
+        "country_name": "United States",
+        "n": 48,
+        "mae_weeks": 0.796424676742549
+      }
+    ],
+    "income_group": [
+      {
+        "income_group": "High income",
+        "n": 640,
+        "mae_weeks": 0.9485548607907415
+      },
+      {
+        "income_group": "Low income",
+        "n": 64,
+        "mae_weeks": 1.044747608409302
+      },
+      {
+        "income_group": "Lower middle income",
+        "n": 64,
+        "mae_weeks": 1.1386596745302768
+      },
+      {
+        "income_group": "Upper middle income",
+        "n": 80,
+        "mae_weeks": 1.3261319656307322
+      }
+    ],
+    "actual_wait_band": [
+      {
+        "actual_wait_band": "<10 weeks",
+        "n": 321,
+        "mae_weeks": 0.7964616915791923
+      },
+      {
+        "actual_wait_band": "10\u2013<20 weeks",
+        "n": 515,
+        "mae_weeks": 1.106912465326539
+      },
+      {
+        "actual_wait_band": "20+ weeks",
+        "n": 12,
+        "mae_weeks": 2.264967635381496
+      }
+    ]
+  },
+  "demo_forecasts": {
+    "origin": "2024 Q4",
+    "target": "2025 Q1",
+    "n": 212,
+    "staff_records_missing_or_excluded_at_origin": 0,
+    "negative_before_clipping": 0
+  },
+  "limitations": [
+    "All scenario observations and forecasts are synthetic; no actual country or hospital performance is forecast.",
+    "The test evaluates later quarters in known fictional regions, not generalization to unseen regions or countries.",
+    "The 2025 Q1 scenario target is outside observed data; no realized outcome comparison is possible.",
+    "Workforce survey publication timing is unknown; only strictly earlier Q4 surveys are used, potentially making inputs stale.",
+    "Feature coefficients/importances are associations, not causal effects or operational prescriptions."
+  ]
+}

@@ -4,12 +4,14 @@ __pycache__/
 .pytest_cache/
 .streamlit/secrets.toml
 models/*
+!models/waiting_time_model.joblib
 reports/*.html
 reports/*.png
 reports/*.jpg
 reports/*.jpeg
 reports/*.pdf
 !reports/data_audit.json
+!reports/figures/model_*.html
 
 # Incomplete external API response
 jmp_healthcare_estimates_country_incomplete_response.csv

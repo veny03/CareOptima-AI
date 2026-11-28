@@ -1,0 +1,25 @@
+feature,standardized_coefficient
+numeric__elective_wait_weeks,2.765018109265797
+numeric__wait_lag_1,1.5973188462023786
+numeric__wait_mean_4q,0.5981810776002324
+numeric__icu_occupancy_pct,0.5114100671790843
+categorical__income_group_Low income,0.506960107032454
+numeric__wait_lag_2,-0.5010944111364991
+categorical__income_group_High income,-0.48565335779330654
+numeric__wait_change_1q,0.36991749413351827
+numeric__beds_per_1000,0.3058065006018817
+numeric__avg_length_of_stay_days,-0.2917703933764111
+numeric__burnout_index,-0.24959134152738352
+numeric__respiratory_illness_pct,0.22955028675532874
+numeric__ed_4hr_pct,0.20761491869626478
+numeric__doctors_per_1000,-0.14851623394910407
+categorical__income_group_Upper middle income,-0.12290546830726655
+categorical__income_group_Lower middle income,0.10159871906811131
+numeric__cardiovascular_prevalence_pct,-0.05293603499218914
+numeric__nurses_per_1000,-0.04232275745998683
+numeric__cancer_incidence_per_100k,-0.03799688310760178
+numeric__international_recruit_pct,-0.030100316974616438
+numeric__diabetes_prevalence_pct,0.02930531682978029
+numeric__health_spend_per_capita_usd,0.010429201335933452
+numeric__readmission_30d_pct,-0.009710114057710488
+numeric__vacancy_rate_pct,-0.008125157910642417
