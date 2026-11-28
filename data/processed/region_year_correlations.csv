@@ -1,0 +1,5 @@
+comparison,x,y,n,pearson_r,pearson_p,spearman_rho,spearman_p
+Annual region-year vacancy vs mean elective wait,vacancy_rate_pct,elective_wait_weeks,1484,0.34123031352126254,8.765864369566128e-42,0.3843766776207549,1.9137864651892744e-53
+Annual region-year burnout vs mean elective wait,burnout_index,elective_wait_weeks,1484,0.3478388229971109,1.869413206763947e-43,0.36983236467753644,2.5949947176390717e-49
+Annual region-year doctor density vs mean length of stay,doctors_per_1000,avg_length_of_stay_days,1484,0.11505871985616517,8.854666336542723e-06,0.258122889743648,5.14505617033808e-24
+Annual region-year nurse density vs mean length of stay,nurses_per_1000,avg_length_of_stay_days,1484,0.14475582536062725,2.12854971219323e-08,0.21933278654183197,1.2693452483826508e-17

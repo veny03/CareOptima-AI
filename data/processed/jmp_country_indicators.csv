@@ -1,0 +1,672 @@
+iso3,year,residence_type,service_type,indicator,service_level,coverage_pct,estimate_population,data_class,coverage_is_waste_quantity,country
+BRA,2006,total,Sanitation,basic_sanitation_service_pct,Basic service,12.010893421054,22418705.628747,Real-world JMP country reference; not synthetic regions,False,Brazil
+BRA,2007,total,Sanitation,basic_sanitation_service_pct,Basic service,15.029334375001,28338158.644622,Real-world JMP country reference; not synthetic regions,False,Brazil
+BRA,2008,total,Sanitation,basic_sanitation_service_pct,Basic service,18.047775328948,34357062.96474,Real-world JMP country reference; not synthetic regions,False,Brazil
+BRA,2009,total,Sanitation,basic_sanitation_service_pct,Basic service,21.066216282896,40463977.703078,Real-world JMP country reference; not synthetic regions,False,Brazil
+BRA,2010,total,Sanitation,basic_sanitation_service_pct,Basic service,24.084657236843,46652445.901649,Real-world JMP country reference; not synthetic regions,False,Brazil
+BRA,2011,total,Sanitation,basic_sanitation_service_pct,Basic service,27.103098190791,52928213.207644,Real-world JMP country reference; not synthetic regions,False,Brazil
+BRA,2012,total,Sanitation,basic_sanitation_service_pct,Basic service,30.121539144738,59302115.142718,Real-world JMP country reference; not synthetic regions,False,Brazil
+BRA,2013,total,Sanitation,basic_sanitation_service_pct,Basic service,33.139980098686,65775669.120209,Real-world JMP country reference; not synthetic regions,False,Brazil
+BRA,2014,total,Sanitation,basic_sanitation_service_pct,Basic service,36.158421052633,72347622.684355,Real-world JMP country reference; not synthetic regions,False,Brazil
+BRA,2015,total,Sanitation,basic_sanitation_service_pct,Basic service,39.17686200658,79010144.872675,Real-world JMP country reference; not synthetic regions,False,Brazil
+BRA,2016,total,Sanitation,basic_sanitation_service_pct,Basic service,42.195302960527,85748498.87297,Real-world JMP country reference; not synthetic regions,False,Brazil
+BRA,2017,total,Sanitation,basic_sanitation_service_pct,Basic service,45.213743914474,92554091.406407,Real-world JMP country reference; not synthetic regions,False,Brazil
+BRA,2018,total,Sanitation,basic_sanitation_service_pct,Basic service,45.213743914474,93188808.72554,Real-world JMP country reference; not synthetic regions,False,Brazil
+BRA,2019,total,Sanitation,basic_sanitation_service_pct,Basic service,45.213743914474,93798380.420995,Real-world JMP country reference; not synthetic regions,False,Brazil
+BRA,2020,total,Sanitation,basic_sanitation_service_pct,Basic service,45.213743914474,94343378.751666,Real-world JMP country reference; not synthetic regions,False,Brazil
+BRA,2021,total,Sanitation,basic_sanitation_service_pct,Basic service,45.213743914474,94745533.301188,Real-world JMP country reference; not synthetic regions,False,Brazil
+BRA,2008,total,Water,basic_water_service_pct,Basic service,88.8849,169207786.0154,Real-world JMP country reference; not synthetic regions,False,Brazil
+BRA,2009,total,Water,basic_water_service_pct,Basic service,88.8849,170730071.47755,Real-world JMP country reference; not synthetic regions,False,Brazil
+BRA,2010,total,Water,basic_water_service_pct,Basic service,88.8849,172171766.77857,Real-world JMP country reference; not synthetic regions,False,Brazil
+BRA,2011,total,Water,basic_water_service_pct,Basic service,88.8849,173578640.53117,Real-world JMP country reference; not synthetic regions,False,Brazil
+BRA,2012,total,Water,basic_water_service_pct,Basic service,88.8849,174993135.27509,Real-world JMP country reference; not synthetic regions,False,Brazil
+BRA,2013,total,Water,basic_water_service_pct,Basic service,88.8849,176417238.4767,Real-world JMP country reference; not synthetic regions,False,Brazil
+BRA,2014,total,Water,basic_water_service_pct,Basic service,88.8849,177845465.04882,Real-world JMP country reference; not synthetic regions,False,Brazil
+BRA,2015,total,Water,basic_water_service_pct,Basic service,88.8849,179259094.94267,Real-world JMP country reference; not synthetic regions,False,Brazil
+BRA,2016,total,Water,basic_water_service_pct,Basic service,88.8849,180630217.41079,Real-world JMP country reference; not synthetic regions,False,Brazil
+CHN,2014,total,Hygiene,basic_hygiene_service_pct,Basic service,35.7,495498854.004,Real-world JMP country reference; not synthetic regions,False,China
+CHN,2015,total,Hygiene,basic_hygiene_service_pct,Basic service,35.7,498419900.118,Real-world JMP country reference; not synthetic regions,False,China
+CHN,2016,total,Hygiene,basic_hygiene_service_pct,Basic service,35.7,501246789.624,Real-world JMP country reference; not synthetic regions,False,China
+CHN,2017,total,Hygiene,basic_hygiene_service_pct,Basic service,35.7,504210637.539,Real-world JMP country reference; not synthetic regions,False,China
+CHN,2018,total,Hygiene,basic_hygiene_service_pct,Basic service,35.7,506586197.292,Real-world JMP country reference; not synthetic regions,False,China
+CHN,2019,total,Hygiene,basic_hygiene_service_pct,Basic service,35.7,508196767.449,Real-world JMP country reference; not synthetic regions,False,China
+CHN,2020,total,Hygiene,basic_hygiene_service_pct,Basic service,35.7,509119875.201,Real-world JMP country reference; not synthetic regions,False,China
+CHN,2021,total,Hygiene,basic_hygiene_service_pct,Basic service,35.7,509238104.319,Real-world JMP country reference; not synthetic regions,False,China
+CHN,2022,total,Hygiene,basic_hygiene_service_pct,Basic service,35.7,508789106.133,Real-world JMP country reference; not synthetic regions,False,China
+CHN,2014,total,Water,basic_water_service_pct,Basic service,90.5,1256096534.66,Real-world JMP country reference; not synthetic regions,False,China
+CHN,2015,total,Water,basic_water_service_pct,Basic service,90.5,1263501427.47,Real-world JMP country reference; not synthetic regions,False,China
+CHN,2016,total,Water,basic_water_service_pct,Basic service,90.5,1270667631.96,Real-world JMP country reference; not synthetic regions,False,China
+CHN,2017,total,Water,basic_water_service_pct,Basic service,90.5,1278181027.935,Real-world JMP country reference; not synthetic regions,False,China
+CHN,2018,total,Water,basic_water_service_pct,Basic service,90.5,1284203105.18,Real-world JMP country reference; not synthetic regions,False,China
+CHN,2019,total,Water,basic_water_service_pct,Basic service,90.5,1288285923.085,Real-world JMP country reference; not synthetic regions,False,China
+CHN,2020,total,Water,basic_water_service_pct,Basic service,90.5,1290626014.165,Real-world JMP country reference; not synthetic regions,False,China
+CHN,2021,total,Water,basic_water_service_pct,Basic service,90.5,1290925726.635,Real-world JMP country reference; not synthetic regions,False,China
+CHN,2022,total,Water,basic_water_service_pct,Basic service,90.5,1289787509.945,Real-world JMP country reference; not synthetic regions,False,China
+EGY,2021,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,84.25,93481279.24,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2022,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,84.25,94880875.625,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2023,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,84.25,96496387.91,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2024,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,84.25,98183482.365,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2025,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,84.25,99723349.945,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2000,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,6.2648368069822,4578548.4757833,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2001,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,9.7748155030813,7297098.1040567,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2002,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,13.284794199179,10128212.449681,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2003,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,16.794772895278,13075326.577516,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2004,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,20.304751591377,16137697.372328,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2005,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,23.814730287475,19313985.363034,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2006,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,27.324708983574,22597644.447993,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2007,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,30.834687679672,25986310.766968,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2008,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,34.34466637577,29489975.659756,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2009,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,37.85464507187,33123433.739879,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2010,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,41.364623767968,36895619.598606,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2011,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,44.874602464067,40877648.098608,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2012,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,48.384581160165,45075560.622313,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2013,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,51.894559856264,49472927.724688,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2014,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,55.404538552362,54035300.70503,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2015,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,58.91451724846,58677293.231598,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2016,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,62.42449594456,63451122.338169,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2017,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,65.934474640658,68371450.406027,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2018,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,69.444453336757,73390352.453138,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2019,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,72.954432032855,78464795.552299,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2020,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,76.464410728953,83587165.404225,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2021,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,79.974389425052,88737189.672306,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2022,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,83.48436812115,94018634.401598,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2023,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,86.99434681725,99639646.723494,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2024,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,90.504325513348,105472164.36791,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2025,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,94.014304209446,111280965.67969,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2000,total,Hygiene,basic_hygiene_service_pct,Basic service,0.0,0.0,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2001,total,Hygiene,basic_hygiene_service_pct,Basic service,2.5333180698162,1891173.3401415,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2002,total,Hygiene,basic_hygiene_service_pct,Basic service,5.8795518480501,4482519.588421,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2003,total,Hygiene,basic_hygiene_service_pct,Basic service,9.2257856262841,7182601.4409362,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2004,total,Hygiene,basic_hygiene_service_pct,Basic service,12.572019404518,9991919.5561747,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2005,total,Hygiene,basic_hygiene_service_pct,Basic service,15.918253182753,12909863.150474,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2006,total,Hygiene,basic_hygiene_service_pct,Basic service,19.264486960987,15931808.352618,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2007,total,Hygiene,basic_hygiene_service_pct,Basic service,22.610720739221,19055461.884307,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2008,total,Hygiene,basic_hygiene_service_pct,Basic service,25.956954517455,22287884.486808,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2009,total,Hygiene,basic_hygiene_service_pct,Basic service,29.303188295688,25640769.158888,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2010,total,Hygiene,basic_hygiene_service_pct,Basic service,32.649422073923,29122002.02064,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2011,total,Hygiene,basic_hygiene_service_pct,Basic service,35.995655852157,32789544.022842,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2012,total,Hygiene,basic_hygiene_service_pct,Basic service,39.341889630391,36651298.585406,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2013,total,Hygiene,basic_hygiene_service_pct,Basic service,42.688123408625,40696104.754467,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2014,total,Hygiene,basic_hygiene_service_pct,Basic service,46.034357186859,44896688.941896,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2015,total,Hygiene,basic_hygiene_service_pct,Basic service,49.380590965094,49181756.065125,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2016,total,Hygiene,basic_hygiene_service_pct,Basic service,52.726824743328,53593964.303106,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2017,total,Hygiene,basic_hygiene_service_pct,Basic service,56.073058521562,58145550.726162,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2018,total,Hygiene,basic_hygiene_service_pct,Basic service,59.419292299795,62795552.342405,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2019,total,Hygiene,basic_hygiene_service_pct,Basic service,62.765526078029,67506305.432234,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2020,total,Hygiene,basic_hygiene_service_pct,Basic service,66.111759856264,72270152.265457,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2021,total,Hygiene,basic_hygiene_service_pct,Basic service,69.457993634498,77068511.553669,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2022,total,Hygiene,basic_hygiene_service_pct,Basic service,72.804227412732,81990846.838239,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2023,total,Hygiene,basic_hygiene_service_pct,Basic service,76.150461190966,87219518.606633,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2024,total,Hygiene,basic_hygiene_service_pct,Basic service,79.4966949692,92644063.484679,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2025,total,Hygiene,basic_hygiene_service_pct,Basic service,82.842928747434,98057856.070612,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2021,total,Sanitation,basic_sanitation_service_pct,Basic service,77.5,85991681.2,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2022,total,Sanitation,basic_sanitation_service_pct,Basic service,77.5,87279143.75,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2023,total,Sanitation,basic_sanitation_service_pct,Basic service,77.5,88765223.3,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2024,total,Sanitation,basic_sanitation_service_pct,Basic service,77.5,90317149.95,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2025,total,Sanitation,basic_sanitation_service_pct,Basic service,77.5,91733645.35,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2021,total,Water,basic_water_service_pct,Basic service,94.5,104854372.56,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2022,total,Water,basic_water_service_pct,Basic service,94.5,106424246.25,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2023,total,Water,basic_water_service_pct,Basic service,94.5,108236304.54,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2024,total,Water,basic_water_service_pct,Basic service,94.5,110128653.81,Real-world JMP country reference; not synthetic regions,False,Egypt
+EGY,2025,total,Water,basic_water_service_pct,Basic service,94.5,111855864.33,Real-world JMP country reference; not synthetic regions,False,Egypt
+ETH,2008,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,50.391871153846,43107054.958834,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2009,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,50.391871153846,44348694.538666,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2010,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,50.391871153846,45624051.319487,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2011,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,50.391871153846,46940012.862246,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2012,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,50.391871153846,48274791.233613,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2013,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,52.639123228744,51817295.443727,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2014,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,54.886375303643,55498693.195168,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2015,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,57.133627378542,59343061.308331,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2016,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,56.823150298005,60640621.588529,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2017,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,56.067157988358,61486879.162542,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2018,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,31.7789,35803428.199928,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2019,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,31.7789,36780067.206187,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2020,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,31.7789,37790727.749419,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2021,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,31.7789,38814299.741932,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2022,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,31.7789,39845747.181443,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2023,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,31.7789,40896804.108988,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2024,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,31.7789,41967141.295163,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2025,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,31.7789,43051527.615239,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2010,total,Sanitation,basic_sanitation_service_pct,Basic service,58.0731,52578521.773734,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2011,total,Sanitation,basic_sanitation_service_pct,Basic service,58.0731,54095075.22807,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2012,total,Sanitation,basic_sanitation_service_pct,Basic service,58.0731,55633313.758677,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2013,total,Sanitation,basic_sanitation_service_pct,Basic service,58.0731,57166434.306981,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2014,total,Sanitation,basic_sanitation_service_pct,Basic service,58.0731,58720969.31091,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2015,total,Sanitation,basic_sanitation_service_pct,Basic service,58.66155,60930070.744977,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2016,total,Sanitation,basic_sanitation_service_pct,Basic service,59.25,63230510.985,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2017,total,Sanitation,basic_sanitation_service_pct,Basic service,59.83845,65622722.399944,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2018,total,Sanitation,basic_sanitation_service_pct,Basic service,39.0328,43975973.121856,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2019,total,Sanitation,basic_sanitation_service_pct,Basic service,39.0328,45175541.231624,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2020,total,Sanitation,basic_sanitation_service_pct,Basic service,39.0328,46416896.686088,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2021,total,Sanitation,basic_sanitation_service_pct,Basic service,39.0328,47674110.776864,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2022,total,Sanitation,basic_sanitation_service_pct,Basic service,39.0328,48940997.976136,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2023,total,Sanitation,basic_sanitation_service_pct,Basic service,39.0328,50231970.754976,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2024,total,Sanitation,basic_sanitation_service_pct,Basic service,39.0328,51546624.733576,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2025,total,Sanitation,basic_sanitation_service_pct,Basic service,39.0328,52878534.722728,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2010,total,Water,basic_water_service_pct,Basic service,17.1445,15522375.53273,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2011,total,Water,basic_water_service_pct,Basic service,17.1445,15970096.60665,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2012,total,Water,basic_water_service_pct,Basic service,17.1445,16424219.608315,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2013,total,Water,basic_water_service_pct,Basic service,17.1445,16876831.665195,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2014,total,Water,basic_water_service_pct,Basic service,17.1445,17335765.75645,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2015,total,Water,basic_water_service_pct,Basic service,23.572249999999,24483820.494314,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2016,total,Water,basic_water_service_pct,Basic service,30.0,32015448.6,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2017,total,Water,basic_water_service_pct,Basic service,36.427750000001,39949031.532478,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2018,total,Water,basic_water_service_pct,Basic service,42.8555,48282785.66036,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2019,total,Water,basic_water_service_pct,Basic service,49.28325,57039143.807348,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2020,total,Water,basic_water_service_pct,Basic service,55.710999999999,66250223.690809,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2021,total,Water,basic_water_service_pct,Basic service,55.385268877039,67646785.366419,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2022,total,Water,basic_water_service_pct,Basic service,55.385268877039,69444424.484508,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2023,total,Water,basic_water_service_pct,Basic service,55.385268877039,71276239.636611,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2024,total,Water,basic_water_service_pct,Basic service,55.385268877039,73141657.031341,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+ETH,2025,total,Water,basic_water_service_pct,Basic service,55.385268877039,75031559.699589,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+IND,2020,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,78.105263157895,1095518241.7789,Real-world JMP country reference; not synthetic regions,False,India
+IND,2021,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,78.105263157895,1104567674.56,Real-world JMP country reference; not synthetic regions,False,India
+IND,2022,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,78.105263157895,1113330550.8463,Real-world JMP country reference; not synthetic regions,False,India
+IND,2023,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,78.105263157895,1123208042.3495,Real-world JMP country reference; not synthetic regions,False,India
+IND,2024,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,78.105263157895,1133257217.8126,Real-world JMP country reference; not synthetic regions,False,India
+IND,2025,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,78.105263157895,1143356020.5789,Real-world JMP country reference; not synthetic regions,False,India
+IND,2020,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,89.46,1254781789.947,Real-world JMP country reference; not synthetic regions,False,India
+IND,2021,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,89.46,1265146805.3616,Real-world JMP country reference; not synthetic regions,False,India
+IND,2022,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,89.46,1275183605.4552,Real-world JMP country reference; not synthetic regions,False,India
+IND,2023,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,89.46,1286497060.5816,Real-world JMP country reference; not synthetic regions,False,India
+IND,2024,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,89.46,1298007158.6286,Real-world JMP country reference; not synthetic regions,False,India
+IND,2025,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,89.46,1309574098.665,Real-world JMP country reference; not synthetic regions,False,India
+IND,2020,total,Hygiene,basic_hygiene_service_pct,Basic service,84.011071480144,1178354154.3396,Real-world JMP country reference; not synthetic regions,False,India
+IND,2021,total,Hygiene,basic_hygiene_service_pct,Basic service,87.746498555956,1240914401.1819,Real-world JMP country reference; not synthetic regions,False,India
+IND,2022,total,Hygiene,basic_hygiene_service_pct,Basic service,91.481925631769,1304004602.7398,Real-world JMP country reference; not synthetic regions,False,India
+IND,2023,total,Hygiene,basic_hygiene_service_pct,Basic service,94.204425711275,1354725204.2403,Real-world JMP country reference; not synthetic regions,False,India
+IND,2024,total,Hygiene,basic_hygiene_service_pct,Basic service,94.204425711275,1366845729.3509,Real-world JMP country reference; not synthetic regions,False,India
+IND,2025,total,Hygiene,basic_hygiene_service_pct,Basic service,94.204425711275,1379026111.0116,Real-world JMP country reference; not synthetic regions,False,India
+IND,2020,total,Sanitation,basic_sanitation_service_pct,Basic service,72.947368421053,1023172697.5105,Real-world JMP country reference; not synthetic regions,False,India
+IND,2021,total,Sanitation,basic_sanitation_service_pct,Basic service,72.947368421053,1031624526.24,Real-world JMP country reference; not synthetic regions,False,India
+IND,2022,total,Sanitation,basic_sanitation_service_pct,Basic service,72.947368421053,1039808722.0168,Real-world JMP country reference; not synthetic regions,False,India
+IND,2023,total,Sanitation,basic_sanitation_service_pct,Basic service,72.947368421053,1049033926.3453,Real-world JMP country reference; not synthetic regions,False,India
+IND,2024,total,Sanitation,basic_sanitation_service_pct,Basic service,72.947368421053,1058419477.0137,Real-world JMP country reference; not synthetic regions,False,India
+IND,2025,total,Sanitation,basic_sanitation_service_pct,Basic service,72.947368421053,1067851377.7105,Real-world JMP country reference; not synthetic regions,False,India
+IND,2020,total,Water,basic_water_service_pct,Basic service,97.052631578947,1361277383.9895,Real-world JMP country reference; not synthetic regions,False,India
+IND,2021,total,Water,basic_water_service_pct,Basic service,97.052631578947,1372522096.96,Real-world JMP country reference; not synthetic regions,False,India
+IND,2022,total,Water,basic_water_service_pct,Basic service,97.052631578947,1383410738.3832,Real-world JMP country reference; not synthetic regions,False,India
+IND,2023,total,Water,basic_water_service_pct,Basic service,97.052631578947,1395684386.8547,Real-world JMP country reference; not synthetic regions,False,India
+IND,2024,total,Water,basic_water_service_pct,Basic service,97.052631578947,1408171367.6863,Real-world JMP country reference; not synthetic regions,False,India
+IND,2025,total,Water,basic_water_service_pct,Basic service,97.052631578947,1420720014.7895,Real-world JMP country reference; not synthetic regions,False,India
+ITA,2015,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,72.8448,44125967.789568,Real-world JMP country reference; not synthetic regions,False,Italy
+ITA,2016,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,72.8448,44055156.087936,Real-world JMP country reference; not synthetic regions,False,Italy
+ITA,2017,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,72.8448,43991206.366464,Real-world JMP country reference; not synthetic regions,False,Italy
+ITA,2018,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,72.8448,43909022.863104,Real-world JMP country reference; not synthetic regions,False,Italy
+ITA,2019,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,72.8448,43801677.308928,Real-world JMP country reference; not synthetic regions,False,Italy
+ITA,2020,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,72.8448,43643336.752512,Real-world JMP country reference; not synthetic regions,False,Italy
+ITA,2021,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,72.8448,43509725.5488,Real-world JMP country reference; not synthetic regions,False,Italy
+ITA,2022,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,72.8448,43429425.08352,Real-world JMP country reference; not synthetic regions,False,Italy
+ITA,2023,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,72.8448,43342257.538944,Real-world JMP country reference; not synthetic regions,False,Italy
+ITA,2015,total,Water,basic_water_service_pct,Basic service,98.7,59787836.892,Real-world JMP country reference; not synthetic regions,False,Italy
+ITA,2016,total,Water,basic_water_service_pct,Basic service,98.7,59691891.609,Real-world JMP country reference; not synthetic regions,False,Italy
+ITA,2017,total,Water,basic_water_service_pct,Basic service,98.7,59605243.866,Real-world JMP country reference; not synthetic regions,False,Italy
+ITA,2018,total,Water,basic_water_service_pct,Basic service,98.7,59493890.526,Real-world JMP country reference; not synthetic regions,False,Italy
+ITA,2019,total,Water,basic_water_service_pct,Basic service,98.7,59348444.232,Real-world JMP country reference; not synthetic regions,False,Italy
+ITA,2020,total,Water,basic_water_service_pct,Basic service,98.7,59133903.003,Real-world JMP country reference; not synthetic regions,False,Italy
+ITA,2021,total,Water,basic_water_service_pct,Basic service,98.7,58952868.45,Real-world JMP country reference; not synthetic regions,False,Italy
+ITA,2022,total,Water,basic_water_service_pct,Basic service,98.7,58844066.505,Real-world JMP country reference; not synthetic regions,False,Italy
+ITA,2023,total,Water,basic_water_service_pct,Basic service,98.7,58725960.111,Real-world JMP country reference; not synthetic regions,False,Italy
+JPN,2000,total,Water,basic_water_service_pct,Basic service,100.0,127027789.0,Real-world JMP country reference; not synthetic regions,False,Japan
+JPN,2001,total,Water,basic_water_service_pct,Basic service,100.0,127260148.0,Real-world JMP country reference; not synthetic regions,False,Japan
+JPN,2002,total,Water,basic_water_service_pct,Basic service,100.0,127484598.0,Real-world JMP country reference; not synthetic regions,False,Japan
+JPN,2003,total,Water,basic_water_service_pct,Basic service,100.0,127671252.0,Real-world JMP country reference; not synthetic regions,False,Japan
+JPN,2004,total,Water,basic_water_service_pct,Basic service,100.0,127815774.0,Real-world JMP country reference; not synthetic regions,False,Japan
+JPN,2005,total,Water,basic_water_service_pct,Basic service,100.0,127913330.0,Real-world JMP country reference; not synthetic regions,False,Japan
+JPN,2006,total,Water,basic_water_service_pct,Basic service,100.0,127997247.0,Real-world JMP country reference; not synthetic regions,False,Japan
+JPN,2007,total,Water,basic_water_service_pct,Basic service,100.0,128087682.0,Real-world JMP country reference; not synthetic regions,False,Japan
+JPN,2008,total,Water,basic_water_service_pct,Basic service,100.0,128155990.0,Real-world JMP country reference; not synthetic regions,False,Japan
+JPN,2009,total,Water,basic_water_service_pct,Basic service,100.0,128192470.0,Real-world JMP country reference; not synthetic regions,False,Japan
+JPN,2010,total,Water,basic_water_service_pct,Basic service,100.0,128185275.0,Real-world JMP country reference; not synthetic regions,False,Japan
+JPN,2011,total,Water,basic_water_service_pct,Basic service,100.0,128096432.0,Real-world JMP country reference; not synthetic regions,False,Japan
+JPN,2012,total,Water,basic_water_service_pct,Basic service,100.0,127928285.0,Real-world JMP country reference; not synthetic regions,False,Japan
+JPN,2013,total,Water,basic_water_service_pct,Basic service,100.0,127723646.0,Real-world JMP country reference; not synthetic regions,False,Japan
+JPN,2014,total,Water,basic_water_service_pct,Basic service,100.0,127486604.0,Real-world JMP country reference; not synthetic regions,False,Japan
+JPN,2015,total,Water,basic_water_service_pct,Basic service,100.0,127275872.0,Real-world JMP country reference; not synthetic regions,False,Japan
+JPN,2016,total,Water,basic_water_service_pct,Basic service,100.0,127159951.0,Real-world JMP country reference; not synthetic regions,False,Japan
+JPN,2017,total,Water,basic_water_service_pct,Basic service,100.0,127064690.0,Real-world JMP country reference; not synthetic regions,False,Japan
+JPN,2018,total,Water,basic_water_service_pct,Basic service,100.0,126913432.0,Real-world JMP country reference; not synthetic regions,False,Japan
+JPN,2019,total,Water,basic_water_service_pct,Basic service,100.0,126699424.0,Real-world JMP country reference; not synthetic regions,False,Japan
+JPN,2020,total,Water,basic_water_service_pct,Basic service,100.0,126304543.0,Real-world JMP country reference; not synthetic regions,False,Japan
+JPN,2021,total,Water,basic_water_service_pct,Basic service,100.0,125679338.0,Real-world JMP country reference; not synthetic regions,False,Japan
+JPN,2022,total,Water,basic_water_service_pct,Basic service,100.0,124997578.0,Real-world JMP country reference; not synthetic regions,False,Japan
+JPN,2023,total,Water,basic_water_service_pct,Basic service,100.0,124370947.0,Real-world JMP country reference; not synthetic regions,False,Japan
+JPN,2024,total,Water,basic_water_service_pct,Basic service,100.0,123753041.0,Real-world JMP country reference; not synthetic regions,False,Japan
+JPN,2025,total,Water,basic_water_service_pct,Basic service,100.0,123103479.0,Real-world JMP country reference; not synthetic regions,False,Japan
+KEN,2014,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,7.7391,3563966.99304,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2015,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,7.7391,3644228.115666,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2016,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,7.7391,3725578.516617,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2017,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,7.7391,3807464.308506,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2018,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,7.7391,3885578.217837,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2019,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,7.7391,3962638.061748,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2020,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,7.7391,4041151.695594,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2021,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,7.7391,4118684.475906,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2022,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,7.7391,4198652.13186,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2000,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,22.4095,6866918.4345501,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2001,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,22.4095,7085697.9011501,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2002,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,22.4095,7312176.8237601,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2003,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,23.8132875,8013700.6131312,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2004,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,25.217075,8753717.9824413,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2005,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,26.6208625,9529332.7854745,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2006,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,28.02465,10342219.077972,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2007,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,29.4284375,11193503.192747,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2008,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,30.832225,12088190.35461,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2009,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,32.2360125,13026215.153871,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2010,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,33.6398,13993674.405268,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2011,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,35.0435875,14984098.694188,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2012,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,36.447375,15996134.375546,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2013,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,37.8511625,17028023.364945,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2014,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,39.25495,18077469.74628,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2015,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,40.6587375,19145600.178959,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2016,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,42.062525,20248767.879297,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2017,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,43.4663125,21384454.712579,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2018,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,44.8701,22527979.118007,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2019,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,46.2738875,23693539.025539,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2020,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,47.677675,24896010.798184,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2021,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,47.677675,25373661.00319,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2022,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,47.677675,25866311.558305,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2023,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,47.677675,26384349.99858,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2024,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,47.677675,26905915.633252,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2025,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,62.250571241851,35814304.919672,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2012,total,Hygiene,basic_hygiene_service_pct,Basic service,45.2606,19864109.267618,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2013,total,Hygiene,basic_hygiene_service_pct,Basic service,45.2606,20361291.527346,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2014,total,Hygiene,basic_hygiene_service_pct,Basic service,45.2606,20843158.05264,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2015,total,Hygiene,basic_hygiene_service_pct,Basic service,45.2606,21312549.398756,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2016,total,Hygiene,basic_hygiene_service_pct,Basic service,45.2606,21788311.174322,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2017,total,Hygiene,basic_hygiene_service_pct,Basic service,45.2606,22267204.078196,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2018,total,Hygiene,basic_hygiene_service_pct,Basic service,45.2606,22724037.870842,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2019,total,Hygiene,basic_hygiene_service_pct,Basic service,45.2606,23174707.169768,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2020,total,Hygiene,basic_hygiene_service_pct,Basic service,45.2606,23633878.672404,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2021,total,Hygiene,basic_hygiene_service_pct,Basic service,45.2606,24087313.846596,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2022,total,Hygiene,basic_hygiene_service_pct,Basic service,45.2606,24554988.91076,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2023,total,Hygiene,basic_hygiene_service_pct,Basic service,45.2606,25046764.791818,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2024,total,Hygiene,basic_hygiene_service_pct,Basic service,45.2606,25541889.052064,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2012,total,Sanitation,basic_sanitation_service_pct,Basic service,0.0,0.0,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2013,total,Sanitation,basic_sanitation_service_pct,Basic service,0.0,0.0,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2014,total,Sanitation,basic_sanitation_service_pct,Basic service,0.0,0.0,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2015,total,Sanitation,basic_sanitation_service_pct,Basic service,0.0,0.0,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2016,total,Sanitation,basic_sanitation_service_pct,Basic service,0.0,0.0,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2017,total,Sanitation,basic_sanitation_service_pct,Basic service,1.5456999999997,760449.86906184,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2018,total,Sanitation,basic_sanitation_service_pct,Basic service,3.7547500000001,1885151.3500825,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2019,total,Sanitation,basic_sanitation_service_pct,Basic service,5.9637999999995,3053634.2562638,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2020,total,Sanitation,basic_sanitation_service_pct,Basic service,8.1728499999999,4267644.381819,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2021,total,Sanitation,basic_sanitation_service_pct,Basic service,10.3819,5525160.5949542,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2022,total,Sanitation,basic_sanitation_service_pct,Basic service,12.59095,6830900.1123699,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2023,total,Sanitation,basic_sanitation_service_pct,Basic service,14.8,8190172.4440001,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2024,total,Sanitation,basic_sanitation_service_pct,Basic service,17.00905,9598707.6614318,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2006,total,Water,basic_water_service_pct,Basic service,66.752603024193,24634385.960257,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2007,total,Water,basic_water_service_pct,Basic service,67.641363346774,25728305.030937,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2008,total,Water,basic_water_service_pct,Basic service,68.530123669355,26868160.826541,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2009,total,Water,basic_water_service_pct,Basic service,69.418883991935,28051401.165718,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2010,total,Water,basic_water_service_pct,Basic service,70.307644314516,29246971.823219,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2011,total,Water,basic_water_service_pct,Basic service,71.196404637097,30442486.910155,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2012,total,Water,basic_water_service_pct,Basic service,72.085164959677,31636955.615553,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2013,total,Water,basic_water_service_pct,Basic service,72.973925282258,32828627.251225,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2014,total,Water,basic_water_service_pct,Basic service,73.862685604839,34014830.343701,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2015,total,Water,basic_water_service_pct,Basic service,74.751445927419,35199354.050909,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2016,total,Water,basic_water_service_pct,Basic service,75.64020625,36412958.534904,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2017,total,Water,basic_water_service_pct,Basic service,76.52896657258,37650541.896596,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2018,total,Water,basic_water_service_pct,Basic service,77.412367582418,38866510.223338,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2019,total,Water,basic_water_service_pct,Basic service,75.702020329671,38761575.261926,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2020,total,Water,basic_water_service_pct,Basic service,73.991673076923,38636479.062765,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2021,total,Water,basic_water_service_pct,Basic service,72.281325824176,38467518.777369,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2022,total,Water,basic_water_service_pct,Basic service,70.570978571429,38286491.921073,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2023,total,Water,basic_water_service_pct,Basic service,68.860631318681,38106786.831264,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2024,total,Water,basic_water_service_pct,Basic service,67.150284065934,37894882.20277,Real-world JMP country reference; not synthetic regions,False,Kenya
+KEN,2025,total,Water,basic_water_service_pct,Basic service,65.439936813187,37649226.411852,Real-world JMP country reference; not synthetic regions,False,Kenya
+MEX,2000,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,25.934076923077,25577626.521489,Real-world JMP country reference; not synthetic regions,False,Mexico
+MEX,2001,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,25.934076923077,25959777.333967,Real-world JMP country reference; not synthetic regions,False,Mexico
+MEX,2002,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,25.934076923077,26335698.262486,Real-world JMP country reference; not synthetic regions,False,Mexico
+MEX,2003,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,25.934076923077,26706527.294342,Real-world JMP country reference; not synthetic regions,False,Mexico
+MEX,2004,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,25.934076923077,27073654.236718,Real-world JMP country reference; not synthetic regions,False,Mexico
+MEX,2005,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,25.934076923077,27441236.840825,Real-world JMP country reference; not synthetic regions,False,Mexico
+MEX,2006,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,25.934076923077,27815248.24326,Real-world JMP country reference; not synthetic regions,False,Mexico
+MEX,2000,total,Water,basic_water_service_pct,Basic service,98.13187956044,96783107.904459,Real-world JMP country reference; not synthetic regions,False,Mexico
+MEX,2001,total,Water,basic_water_service_pct,Basic service,98.13187956044,98229127.271765,Real-world JMP country reference; not synthetic regions,False,Mexico
+MEX,2002,total,Water,basic_water_service_pct,Basic service,98.13187956044,99651573.398964,Real-world JMP country reference; not synthetic regions,False,Mexico
+MEX,2003,total,Water,basic_water_service_pct,Basic service,98.13187956044,101054752.31293,Real-world JMP country reference; not synthetic regions,False,Mexico
+MEX,2004,total,Water,basic_water_service_pct,Basic service,98.13187956044,102443922.90109,Real-world JMP country reference; not synthetic regions,False,Mexico
+MEX,2005,total,Water,basic_water_service_pct,Basic service,98.13187956044,103834817.66637,Real-world JMP country reference; not synthetic regions,False,Mexico
+MEX,2006,total,Water,basic_water_service_pct,Basic service,98.13187956044,105250038.34328,Real-world JMP country reference; not synthetic regions,False,Mexico
+MWI,2013,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,19.7802,3196839.528432,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2014,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,19.7802,3287773.459476,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2015,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,19.7802,3379563.279774,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2016,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,19.7802,3472955.889678,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2017,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,19.7802,3568291.70643,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2018,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,19.7802,3664891.477962,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2019,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,19.7802,3763331.797104,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2020,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,19.7802,3863842.114176,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2021,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,19.7802,3965387.726916,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2008,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,49.628826582279,6936332.2516344,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2009,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,49.628826582279,7144460.6616725,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2010,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,49.628826582279,7358199.6105557,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2011,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,49.628826582279,7575851.2961267,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2012,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,49.628826582279,7796478.7261395,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2013,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,47.438432911393,7666912.2404227,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2014,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,45.248039240507,7520920.0366158,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2015,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,43.057645569621,7356651.4939492,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2016,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,40.867251898734,7175365.4248523,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2017,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,38.676858227848,6977194.9952579,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2018,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,36.486464556962,6760241.7071503,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2019,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,34.296070886076,6525085.3925291,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2020,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,32.105677215191,6271487.0288568,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2021,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,29.915283544304,5997194.0735581,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2022,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,27.724889873418,5702657.1863629,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2023,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,25.534496202532,5388923.154854,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2024,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,23.344102531646,5055232.1673612,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2025,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,21.15370886076,4699533.3449571,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2011,total,Hygiene,basic_hygiene_service_pct,Basic service,19.698299999999,3006949.8286259,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2012,total,Hygiene,basic_hygiene_service_pct,Basic service,19.698299999999,3094519.6061909,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2013,total,Hygiene,basic_hygiene_service_pct,Basic service,19.698299999999,3183603.0011279,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2014,total,Hygiene,basic_hygiene_service_pct,Basic service,19.698299999999,3274160.4198539,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2015,total,Hygiene,basic_hygiene_service_pct,Basic service,19.698299999999,3365570.1840208,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2016,total,Hygiene,basic_hygiene_service_pct,Basic service,23.585399999999,4141062.9741058,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2017,total,Hygiene,basic_hygiene_service_pct,Basic service,27.472499999999,4955960.7033748,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2018,total,Hygiene,basic_hygiene_service_pct,Basic service,31.359599999999,5810332.0892758,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2019,total,Hygiene,basic_hygiene_service_pct,Basic service,35.246699999999,6705949.7301838,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2020,total,Hygiene,basic_hygiene_service_pct,Basic service,39.133799999999,7644352.6621437,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2021,total,Hygiene,basic_hygiene_service_pct,Basic service,43.0209,8624510.8169219,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2022,total,Hygiene,basic_hygiene_service_pct,Basic service,46.907999999999,9648378.9302399,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2023,total,Hygiene,basic_hygiene_service_pct,Basic service,50.795099999999,10720042.736382,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2024,total,Hygiene,basic_hygiene_service_pct,Basic service,54.682199999999,11841586.801092,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2025,total,Hygiene,basic_hygiene_service_pct,Basic service,58.569299999999,13011825.97116,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2011,total,Sanitation,basic_sanitation_service_pct,Basic service,0.11792857142837,18001.822372826,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2012,total,Sanitation,basic_sanitation_service_pct,Basic service,0.11792857142837,18526.079733539,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2013,total,Sanitation,basic_sanitation_service_pct,Basic service,0.11792857142837,19059.398725681,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2014,total,Sanitation,basic_sanitation_service_pct,Basic service,0.11792857142837,19601.542312823,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2015,total,Sanitation,basic_sanitation_service_pct,Basic service,0.11792857142837,20148.78866925,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2016,total,Sanitation,basic_sanitation_service_pct,Basic service,1.7073142857143,299765.78619544,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2017,total,Sanitation,basic_sanitation_service_pct,Basic service,3.2966999999999,594715.28440498,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2018,total,Sanitation,basic_sanitation_service_pct,Basic service,4.8860857142859,905297.91887231,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2019,total,Sanitation,basic_sanitation_service_pct,Basic service,6.4754714285714,1232007.1348308,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2020,total,Sanitation,basic_sanitation_service_pct,Basic service,8.0648571428569,1575380.1616457,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2021,total,Sanitation,basic_sanitation_service_pct,Basic service,9.6542428571429,1935410.973518,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2022,total,Sanitation,basic_sanitation_service_pct,Basic service,11.243628571428,2312671.3781874,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2023,total,Sanitation,basic_sanitation_service_pct,Basic service,12.833014285714,2708341.189986,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2024,total,Sanitation,basic_sanitation_service_pct,Basic service,14.4224,3123211.968064,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2025,total,Sanitation,basic_sanitation_service_pct,Basic service,16.011785714286,3557197.5284286,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2008,total,Water,basic_water_service_pct,Basic service,75.887310759494,10606327.760706,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2009,total,Water,basic_water_service_pct,Basic service,75.887310759494,10924576.375838,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2010,total,Water,basic_water_service_pct,Basic service,75.887310759494,11251404.051451,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2011,total,Water,basic_water_service_pct,Basic service,75.887310759494,11584214.682645,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2012,total,Water,basic_water_service_pct,Basic service,75.887310759494,11921575.516992,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2013,total,Water,basic_water_service_pct,Basic service,76.117353797468,12301946.664816,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2014,total,Water,basic_water_service_pct,Basic service,76.347396835443,12690111.577014,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2015,total,Water,basic_water_service_pct,Basic service,76.577439873418,13083705.111945,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2016,total,Water,basic_water_service_pct,Basic service,76.807482911392,13485657.382052,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2017,total,Water,basic_water_service_pct,Basic service,77.037525949367,13897350.124317,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2018,total,Water,basic_water_service_pct,Basic service,77.267568987342,14316197.768706,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2019,total,Water,basic_water_service_pct,Basic service,77.497612025316,14744503.469859,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2020,total,Water,basic_water_service_pct,Basic service,77.727655063291,15183233.08509,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2021,total,Water,basic_water_service_pct,Basic service,77.957698101266,15628380.869222,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2022,total,Water,basic_water_service_pct,Basic service,78.18774113924,16082223.804274,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2023,total,Water,basic_water_service_pct,Basic service,78.417784177215,16549667.146479,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2024,total,Water,basic_water_service_pct,Basic service,78.64782721519,17031411.916235,Real-world JMP country reference; not synthetic regions,False,Malawi
+MWI,2025,total,Water,basic_water_service_pct,Basic service,78.877870253165,17523602.308887,Real-world JMP country reference; not synthetic regions,False,Malawi
+NGA,2010,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,37.857073430962,63086119.720495,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2011,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,37.857073430962,64879300.260548,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2012,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,37.857073430962,66704399.613494,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2013,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,38.825645815899,70293615.490839,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2014,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,39.794218200837,73976223.983724,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2015,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,40.762790585774,77723178.335102,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2016,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,41.731362970711,81561319.850388,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2017,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,37.66906440678,75434025.964346,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2018,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,32.165130932204,65918818.876579,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2019,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,26.661197457628,55851380.392388,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2020,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,21.15726398305,45275736.927816,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2021,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,15.653330508474,34207111.395388,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2022,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,10.149397033898,22648470.419741,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2023,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,4.6454635593218,10586219.167884,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2024,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,4.6454635593218,10809040.36051,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2025,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,4.6454635593218,11034266.556075,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2011,total,Hygiene,basic_hygiene_service_pct,Basic service,43.122466666666,73903110.021016,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2012,total,Hygiene,basic_hygiene_service_pct,Basic service,43.122466666666,75982055.350857,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2013,total,Hygiene,basic_hygiene_service_pct,Basic service,43.122466666666,78072985.707859,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2014,total,Hygiene,basic_hygiene_service_pct,Basic service,43.122466666666,80163335.205235,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2015,total,Hygiene,basic_hygiene_service_pct,Basic service,43.122466666666,82222417.033256,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2016,total,Hygiene,basic_hygiene_service_pct,Basic service,41.045641666667,80221120.762075,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2017,total,Hygiene,basic_hygiene_service_pct,Basic service,38.968816666666,78036839.367427,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2018,total,Hygiene,basic_hygiene_service_pct,Basic service,36.891991666666,75605988.41637,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2019,total,Hygiene,basic_hygiene_service_pct,Basic service,34.815166666666,72932775.056884,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2020,total,Hygiene,basic_hygiene_service_pct,Basic service,32.738341666666,70058800.889397,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2021,total,Hygiene,basic_hygiene_service_pct,Basic service,30.661516666666,67004393.448436,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2022,total,Hygiene,basic_hygiene_service_pct,Basic service,28.584691666666,63786995.573003,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2023,total,Hygiene,basic_hygiene_service_pct,Basic service,26.507866666666,60406907.216672,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2024,total,Hygiene,basic_hygiene_service_pct,Basic service,26.507866666666,61678365.788934,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2025,total,Hygiene,basic_hygiene_service_pct,Basic service,26.507866666666,62963547.748849,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2011,total,Sanitation,basic_sanitation_service_pct,Basic service,1.6346090909083,2801386.48887,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2012,total,Sanitation,basic_sanitation_service_pct,Basic service,1.6346090909083,2880191.4181411,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2013,total,Sanitation,basic_sanitation_service_pct,Basic service,1.6346090909083,2959450.6543168,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2014,total,Sanitation,basic_sanitation_service_pct,Basic service,1.6346090909083,3038687.872308,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2015,total,Sanitation,basic_sanitation_service_pct,Basic service,1.6346090909083,3116739.8515935,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2016,total,Sanitation,basic_sanitation_service_pct,Basic service,5.7828636363629,11302242.656862,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2017,total,Sanitation,basic_sanitation_service_pct,Basic service,9.9311181818175,19887518.80568,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2018,total,Sanitation,basic_sanitation_service_pct,Basic service,14.079372727272,28854091.179081,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2019,total,Sanitation,basic_sanitation_service_pct,Basic service,18.227627272727,38184261.831362,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2020,total,Sanitation,basic_sanitation_service_pct,Basic service,22.375881818181,47883532.555981,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2021,total,Sanitation,basic_sanitation_service_pct,Basic service,26.524136363636,57963005.81312,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2022,total,Sanitation,basic_sanitation_service_pct,Basic service,29.012891666667,64742527.709676,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2023,total,Sanitation,basic_sanitation_service_pct,Basic service,28.875566666667,65802491.705439,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2024,total,Sanitation,basic_sanitation_service_pct,Basic service,28.875566666667,67187517.789542,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2025,total,Sanitation,basic_sanitation_service_pct,Basic service,28.875566666667,68587493.043265,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2008,total,Water,basic_water_service_pct,Basic service,27.051521428572,42631848.98257,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2009,total,Water,basic_water_service_pct,Basic service,27.051521428572,43836845.478845,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2010,total,Water,basic_water_service_pct,Basic service,27.051521428572,45079436.01548,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2011,total,Water,basic_water_service_pct,Basic service,27.051521428572,46360788.67717,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2012,total,Water,basic_water_service_pct,Basic service,30.396107755102,53558131.536202,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2013,total,Water,basic_water_service_pct,Basic service,33.740694081633,61087338.69913,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2014,total,Water,basic_water_service_pct,Basic service,37.085280408163,68940392.197875,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2015,total,Water,basic_water_service_pct,Basic service,40.429866734694,77088386.175938,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2016,total,Water,basic_water_service_pct,Basic service,43.774453061224,85554410.71762,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2017,total,Water,basic_water_service_pct,Basic service,47.119039387755,94358033.483603,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2018,total,Water,basic_water_service_pct,Basic service,50.295341666667,103074647.03466,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2019,total,Water,basic_water_service_pct,Basic service,51.190766666667,107237305.68448,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2020,total,Water,basic_water_service_pct,Basic service,52.086191666667,111462460.99501,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2021,total,Water,basic_water_service_pct,Basic service,52.981616666667,115780348.61292,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2022,total,Water,basic_water_service_pct,Basic service,53.877041666667,120227101.21746,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2023,total,Water,basic_water_service_pct,Basic service,54.772466666667,124817110.08914,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2024,total,Water,basic_water_service_pct,Basic service,54.772466666667,127444289.52772,Real-world JMP country reference; not synthetic regions,False,Nigeria
+NGA,2025,total,Water,basic_water_service_pct,Basic service,54.772466666667,130099825.22002,Real-world JMP country reference; not synthetic regions,False,Nigeria
+RWA,2019,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,10.8319,1383894.700857,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2020,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,10.8319,1415278.398003,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2021,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,10.8319,1446628.40794,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2022,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,10.8319,1478665.91857,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2023,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,10.8319,1511534.452568,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2024,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,10.8319,1544257.080873,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2025,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,10.8319,1578136.33946,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2001,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,50.7657375,4207004.3864183,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2002,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,50.7657375,4264413.3283275,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2003,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,50.7657375,4359190.4219531,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2004,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,50.7657375,4475935.8808245,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2005,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,50.7657375,4596597.916344,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2006,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,50.28991875,4676583.2577626,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2007,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,49.8141,4757213.174553,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2008,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,49.33828125,4837257.3203438,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2009,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,48.8624625,4915774.813338,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2010,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,48.38664375,4992318.0976939,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2011,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,47.910825,5065962.7135973,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2012,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,47.43500625,5137164.2162188,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2013,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,46.9591875,5209342.3306125,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2014,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,46.48336875,5282721.9038514,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2015,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,46.00755,5355288.941661,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2016,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,45.53173125,5427010.3707557,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2017,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,45.0559125,5497749.4767975,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2018,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,44.58009375,5567160.3242963,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2019,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,44.104275,5634807.6014033,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2020,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,43.62845625,5700422.9792413,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2021,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,43.1526375,5763146.9349825,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2022,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,42.67681875,5825825.3306081,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2023,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,42.201,5888926.72872,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2024,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,41.72518125,5948578.4207777,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2025,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,41.2493625,6009759.8704575,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2019,total,Hygiene,basic_hygiene_service_pct,Basic service,46.4471,5934129.336513,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2020,total,Hygiene,basic_hygiene_service_pct,Basic service,46.4471,6068702.377227,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2021,total,Hygiene,basic_hygiene_service_pct,Basic service,46.4471,6203130.96746,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2022,total,Hygiene,basic_hygiene_service_pct,Basic service,46.4471,6340507.55513,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2023,total,Hygiene,basic_hygiene_service_pct,Basic service,46.4471,6481447.564312,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2024,total,Hygiene,basic_hygiene_service_pct,Basic service,46.4471,6621761.931057,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2025,total,Hygiene,basic_hygiene_service_pct,Basic service,46.4471,6767035.91914,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2019,total,Sanitation,basic_sanitation_service_pct,Basic service,11.3518,1450317.660354,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2020,total,Sanitation,basic_sanitation_service_pct,Basic service,11.3518,1483207.684566,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2021,total,Sanitation,basic_sanitation_service_pct,Basic service,11.3518,1516062.40468,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2022,total,Sanitation,basic_sanitation_service_pct,Basic service,11.3518,1549637.62354,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2023,total,Sanitation,basic_sanitation_service_pct,Basic service,11.3518,1584083.752496,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2024,total,Sanitation,basic_sanitation_service_pct,Basic service,11.3518,1618376.972706,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2025,total,Sanitation,basic_sanitation_service_pct,Basic service,11.3518,1653882.33812,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2003,total,Water,basic_water_service_pct,Basic service,68.73449,5902144.7381875,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2004,total,Water,basic_water_service_pct,Basic service,69.693685,6144783.4843014,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2005,total,Water,basic_water_service_pct,Basic service,70.65288,6397284.8024064,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2006,total,Water,basic_water_service_pct,Basic service,71.612075,6659383.0199545,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2007,total,Water,basic_water_service_pct,Basic service,72.57127,6930507.6622491,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2008,total,Water,basic_water_service_pct,Basic service,73.530465,7209123.8502462,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2009,total,Water,basic_water_service_pct,Basic service,74.48966,7493981.5913312,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2010,total,Water,basic_water_service_pct,Basic service,75.448855,7784476.3570067,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2011,total,Water,basic_water_service_pct,Basic service,76.40805,8079183.1975065,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2019,total,Water,basic_water_service_pct,Basic service,80.5026,10285095.093678,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2020,total,Water,basic_water_service_pct,Basic service,80.5026,10518338.496762,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2021,total,Water,basic_water_service_pct,Basic service,80.5026,10751331.53676,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2022,total,Water,basic_water_service_pct,Basic service,80.5026,10989434.07678,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2023,total,Water,basic_water_service_pct,Basic service,80.5026,11233712.776272,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2024,total,Water,basic_water_service_pct,Basic service,80.5026,11476907.105742,Real-world JMP country reference; not synthetic regions,False,Rwanda
+RWA,2025,total,Water,basic_water_service_pct,Basic service,80.5026,11728697.50284,Real-world JMP country reference; not synthetic regions,False,Rwanda
+TUR,2017,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,95.5882,79418176.999884,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2018,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,95.5882,80691705.279658,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2019,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,95.5882,81591862.226704,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2020,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,91.17648,78495374.338042,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2021,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,86.764719999999,75213084.693941,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2022,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,82.35296,71695229.446301,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2023,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,77.941199999999,68019676.504823,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2024,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,77.941199999999,68178133.302659,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2025,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,77.941199999999,68343073.249511,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2000,total,Water,basic_water_service_pct,Basic service,100.0,65425961.0,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2001,total,Water,basic_water_service_pct,Basic service,100.0,66245128.0,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2002,total,Water,basic_water_service_pct,Basic service,100.0,67048795.0,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2003,total,Water,basic_water_service_pct,Basic service,100.0,67831730.0,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2004,total,Water,basic_water_service_pct,Basic service,100.0,68592617.0,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2005,total,Water,basic_water_service_pct,Basic service,100.0,69329557.0,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2006,total,Water,basic_water_service_pct,Basic service,100.0,70045349.0,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2007,total,Water,basic_water_service_pct,Basic service,100.0,70750586.0,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2008,total,Water,basic_water_service_pct,Basic service,100.0,71562338.0,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2009,total,Water,basic_water_service_pct,Basic service,100.0,72464848.0,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2010,total,Water,basic_water_service_pct,Basic service,100.0,73346769.0,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2011,total,Water,basic_water_service_pct,Basic service,100.0,74215203.0,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2012,total,Water,basic_water_service_pct,Basic service,100.0,75197198.0,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2013,total,Water,basic_water_service_pct,Basic service,100.0,76403031.0,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2014,total,Water,basic_water_service_pct,Basic service,100.0,78036154.0,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2015,total,Water,basic_water_service_pct,Basic service,100.0,80014226.0,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2016,total,Water,basic_water_service_pct,Basic service,100.0,81652088.0,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2017,total,Water,basic_water_service_pct,Basic service,100.0,83083662.0,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2018,total,Water,basic_water_service_pct,Basic service,100.0,84415969.0,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2019,total,Water,basic_water_service_pct,Basic service,100.0,85357672.0,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2020,total,Water,basic_water_service_pct,Basic service,100.0,86091692.0,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2021,total,Water,basic_water_service_pct,Basic service,100.0,86686253.0,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2022,total,Water,basic_water_service_pct,Basic service,100.0,87058473.0,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2023,total,Water,basic_water_service_pct,Basic service,100.0,87270502.0,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2024,total,Water,basic_water_service_pct,Basic service,100.0,87473805.0,Real-world JMP country reference; not synthetic regions,False,Türkiye
+TUR,2025,total,Water,basic_water_service_pct,Basic service,100.0,87685426.0,Real-world JMP country reference; not synthetic regions,False,Türkiye
+UGA,2017,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,28.3,11370200.804,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2018,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,28.3,11763130.173,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2019,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,28.3,12168897.271,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2020,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,28.3,12581374.016,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2021,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,28.3,12992793.19,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2022,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,28.3,13389499.76,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2023,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,28.3,13769818.083,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2024,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,28.3,14154271.036,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2025,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,28.3,14541925.002,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2001,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,19.375874611399,4794691.1535029,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2002,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,20.78409507772,5306775.9768706,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2003,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,22.192315544041,5848146.510637,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2004,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,22.643309172662,6148680.7857869,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2005,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,22.643309172662,6331813.983115,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2006,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,23.612723741007,6799048.3823673,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2007,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,24.582138309353,7289447.176067,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2008,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,25.551552877698,7803330.0334075,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2009,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,26.520967446043,8341149.5181159,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2010,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,27.490382014388,8904355.2073242,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2011,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,28.459796582734,9492635.3734984,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2012,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,29.429211151079,10105237.132891,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2013,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,30.398625719424,10741975.137896,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2014,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,31.36804028777,11416567.336471,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2015,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,32.337454856115,12136714.407097,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2016,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,33.306869424461,12922782.894438,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2017,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,34.276283992806,13771315.611771,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2018,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,35.245698561151,14650167.498698,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2019,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,36.215113129496,15572367.184823,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2020,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,37.184527697842,16531181.999112,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2021,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,38.153942266187,17516829.72607,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2022,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,39.123356834532,18510324.273723,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2023,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,40.092771402878,19507779.81134,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2024,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,41.062185971223,20537290.090718,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2025,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,42.031600539568,21597893.383761,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2003,total,Hygiene,basic_hygiene_service_pct,Basic service,17.497660262726,4611005.1295322,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2004,total,Hygiene,basic_hygiene_service_pct,Basic service,17.497660262726,4751404.7806909,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2005,total,Hygiene,basic_hygiene_service_pct,Basic service,17.497660262726,4892921.3075042,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2006,total,Hygiene,basic_hygiene_service_pct,Basic service,17.497660262726,5038276.8209791,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2007,total,Hygiene,basic_hygiene_service_pct,Basic service,17.497660262726,5188656.4376452,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2008,total,Hygiene,basic_hygiene_service_pct,Basic service,17.968314449918,5487442.9146393,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2009,total,Hygiene,basic_hygiene_service_pct,Basic service,18.43896863711,5799267.8689001,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2010,total,Hygiene,basic_hygiene_service_pct,Basic service,18.909622824302,6124978.4879665,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2011,total,Hygiene,basic_hygiene_service_pct,Basic service,19.380277011494,6464203.0231207,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2012,total,Hygiene,basic_hygiene_service_pct,Basic service,19.850931198686,6816301.1927716,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2013,total,Hygiene,basic_hygiene_service_pct,Basic service,20.321585385879,7181047.1628738,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2014,total,Hygiene,basic_hygiene_service_pct,Basic service,20.792239573071,7567447.6627904,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2015,total,Hygiene,basic_hygiene_service_pct,Basic service,21.262893760263,7980271.4896704,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2016,total,Hygiene,basic_hygiene_service_pct,Basic service,21.733547947455,8432432.3031259,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2017,total,Hygiene,basic_hygiene_service_pct,Basic service,22.204202134647,8921068.4439414,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2018,total,Hygiene,basic_hygiene_service_pct,Basic service,22.674856321839,9424992.4582285,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2019,total,Hygiene,basic_hygiene_service_pct,Basic service,23.145510509031,9952485.5006803,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2020,total,Hygiene,basic_hygiene_service_pct,Basic service,23.616164696223,10499074.23557,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2021,total,Hygiene,basic_hygiene_service_pct,Basic service,24.086818883415,11058482.556792,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2022,total,Hygiene,basic_hygiene_service_pct,Basic service,24.557473070608,11618808.472972,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2023,total,Hygiene,basic_hygiene_service_pct,Basic service,24.557473070608,11948831.687648,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2024,total,Hygiene,basic_hygiene_service_pct,Basic service,24.557473070608,12282442.74914,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2025,total,Hygiene,basic_hygiene_service_pct,Basic service,24.557473070608,12618831.50641,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2009,total,Sanitation,basic_sanitation_service_pct,Basic service,11.7207,3686295.055257,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2010,total,Sanitation,basic_sanitation_service_pct,Basic service,11.7207,3796428.730014,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2011,total,Sanitation,basic_sanitation_service_pct,Basic service,11.7207,3909386.038608,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2012,total,Sanitation,basic_sanitation_service_pct,Basic service,11.7207,4024588.095666,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2013,total,Sanitation,basic_sanitation_service_pct,Basic service,11.7207,4141748.681694,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2014,total,Sanitation,basic_sanitation_service_pct,Basic service,11.7207,4265811.939573,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2015,total,Sanitation,basic_sanitation_service_pct,Basic service,4.4,1651383.624,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2016,total,Sanitation,basic_sanitation_service_pct,Basic service,4.4,1707162.688,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2017,total,Sanitation,basic_sanitation_service_pct,Basic service,4.4,1767805.072,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2018,total,Sanitation,basic_sanitation_service_pct,Basic service,4.4,1828896.564,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2019,total,Sanitation,basic_sanitation_service_pct,Basic service,4.4,1891984.028,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2020,total,Sanitation,basic_sanitation_service_pct,Basic service,4.4,1956114.688,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2021,total,Sanitation,basic_sanitation_service_pct,Basic service,4.4,2020080.92,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2022,total,Sanitation,basic_sanitation_service_pct,Basic service,4.4,2081759.68,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2023,total,Sanitation,basic_sanitation_service_pct,Basic service,4.4,2140890.444,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2024,total,Sanitation,basic_sanitation_service_pct,Basic service,4.4,2200664.048,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2025,total,Sanitation,basic_sanitation_service_pct,Basic service,4.4,2260935.336,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2003,total,Water,basic_water_service_pct,Basic service,29.482829219144,7769351.7145371,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2004,total,Water,basic_water_service_pct,Basic service,29.482829219144,8005919.2827369,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2005,total,Water,basic_water_service_pct,Basic service,29.482829219144,8244368.7399257,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2006,total,Water,basic_water_service_pct,Basic service,29.482829219144,8489286.7298452,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2007,total,Water,basic_water_service_pct,Basic service,29.482829219144,8742670.1245185,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2008,total,Water,basic_water_service_pct,Basic service,31.848626196474,9726428.0770439,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2009,total,Water,basic_water_service_pct,Basic service,34.214423173804,10760829.896172,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2010,total,Water,basic_water_service_pct,Basic service,36.580220151133,11848626.680318,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2011,total,Water,basic_water_service_pct,Basic service,38.946017128464,12990266.419361,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2012,total,Water,basic_water_service_pct,Basic service,41.311814105794,14185418.555252,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2013,total,Water,basic_water_service_pct,Basic service,43.677611083123,15434375.77304,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2014,total,Water,basic_water_service_pct,Basic service,46.043408060454,16757746.537572,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2015,total,Water,basic_water_service_pct,Basic service,48.409205037783,18168674.647785,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2016,total,Water,basic_water_service_pct,Basic service,50.775002015113,19700270.209847,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2017,total,Water,basic_water_service_pct,Basic service,53.140798992444,21350584.997494,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2018,total,Water,basic_water_service_pct,Basic service,55.506595969773,23071777.874649,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2019,total,Water,basic_water_service_pct,Basic service,57.872392947103,24884918.890468,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2020,total,Water,basic_water_service_pct,Basic service,60.238189924434,26780183.656754,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2021,total,Water,basic_water_service_pct,Basic service,62.603986901763,28742072.603678,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2022,total,Water,basic_water_service_pct,Basic service,64.969783879093,30738971.931321,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2023,total,Water,basic_water_service_pct,Basic service,67.335580856423,32763204.908342,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2024,total,Water,basic_water_service_pct,Basic service,69.701377833753,34861208.248819,Real-world JMP country reference; not synthetic regions,False,Uganda
+UGA,2025,total,Water,basic_water_service_pct,Basic service,72.067174811084,37031641.38547,Real-world JMP country reference; not synthetic regions,False,Uganda
+ZAF,2015,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,71.0,40273711.27,Real-world JMP country reference; not synthetic regions,False,South Africa
+ZAF,2016,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,71.0,40654281.21,Real-world JMP country reference; not synthetic regions,False,South Africa
+ZAF,2017,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,71.0,40920965.02,Real-world JMP country reference; not synthetic regions,False,South Africa
+ZAF,2018,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,71.0,41615230.71,Real-world JMP country reference; not synthetic regions,False,South Africa
+ZAF,2019,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,71.0,42307398.35,Real-world JMP country reference; not synthetic regions,False,South Africa
+ZAF,2020,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,71.0,42999290.51,Real-world JMP country reference; not synthetic regions,False,South Africa
+ZAF,2021,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,71.0,43666848.13,Real-world JMP country reference; not synthetic regions,False,South Africa
+ZAF,2022,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,71.0,44288671.1,Real-world JMP country reference; not synthetic regions,False,South Africa
+ZAF,2023,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,71.0,44880792.64,Real-world JMP country reference; not synthetic regions,False,South Africa

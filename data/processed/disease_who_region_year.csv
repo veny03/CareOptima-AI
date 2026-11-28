@@ -1,0 +1,43 @@
+who_region,year,cardiovascular_prevalence_pct,diabetes_prevalence_pct,cancer_incidence_per_100k,aggregation
+African Region,2018,2.587857142857143,4.437946428571428,86.64196428571428,Equal-country mean; country reporting and age structure differ
+African Region,2019,2.7074107142857144,4.560535714285714,85.79642857142858,Equal-country mean; country reporting and age structure differ
+African Region,2020,2.8614285714285717,4.680892857142857,85.60178571428571,Equal-country mean; country reporting and age structure differ
+African Region,2021,2.9884821428571433,4.795714285714285,84.58749999999999,Equal-country mean; country reporting and age structure differ
+African Region,2022,3.1335714285714285,4.941696428571428,85.15625,Equal-country mean; country reporting and age structure differ
+African Region,2023,3.279642857142857,5.065803571428572,84.33303571428571,Equal-country mean; country reporting and age structure differ
+African Region,2024,3.4258035714285713,5.175982142857143,84.16339285714285,Equal-country mean; country reporting and age structure differ
+Eastern Mediterranean Region,2018,6.064375,20.818125000000002,129.2375,Equal-country mean; country reporting and age structure differ
+Eastern Mediterranean Region,2019,6.204375,20.802500000000002,128.63125,Equal-country mean; country reporting and age structure differ
+Eastern Mediterranean Region,2020,6.326875,21.0025,128.8375,Equal-country mean; country reporting and age structure differ
+Eastern Mediterranean Region,2021,6.500625,21.056875,129.325,Equal-country mean; country reporting and age structure differ
+Eastern Mediterranean Region,2022,6.62125,21.1875,130.19375,Equal-country mean; country reporting and age structure differ
+Eastern Mediterranean Region,2023,6.7475000000000005,21.34875,130.00625,Equal-country mean; country reporting and age structure differ
+Eastern Mediterranean Region,2024,6.859375,21.479375,130.2625,Equal-country mean; country reporting and age structure differ
+European Region,2018,10.173504464285713,6.447849702380952,625.5985863095239,Equal-country mean; country reporting and age structure differ
+European Region,2019,10.338601190476192,6.558757440476191,629.7259672619048,Equal-country mean; country reporting and age structure differ
+European Region,2020,10.47279017857143,6.6734374999999995,632.7095238095238,Equal-country mean; country reporting and age structure differ
+European Region,2021,10.6228125,6.792247023809524,636.4095238095239,Equal-country mean; country reporting and age structure differ
+European Region,2022,10.784255952380951,6.91203869047619,640.0791666666667,Equal-country mean; country reporting and age structure differ
+European Region,2023,10.931049107142856,7.042299107142857,643.8610863095238,Equal-country mean; country reporting and age structure differ
+European Region,2024,11.07828869047619,7.142767857142857,648.641369047619,Equal-country mean; country reporting and age structure differ
+Region of the Americas,2018,7.335598958333333,11.080755208333333,451.946875,Equal-country mean; country reporting and age structure differ
+Region of the Americas,2019,7.482083333333334,11.195807291666666,454.87473958333334,Equal-country mean; country reporting and age structure differ
+Region of the Americas,2020,7.639166666666666,11.343515625,457.7669270833333,Equal-country mean; country reporting and age structure differ
+Region of the Americas,2021,7.755520833333334,11.4253125,461.484375,Equal-country mean; country reporting and age structure differ
+Region of the Americas,2022,7.9142447916666665,11.594635416666666,464.8911458333333,Equal-country mean; country reporting and age structure differ
+Region of the Americas,2023,8.072734375,11.695,467.08958333333334,Equal-country mean; country reporting and age structure differ
+Region of the Americas,2024,8.207161458333333,11.833177083333332,469.97552083333335,Equal-country mean; country reporting and age structure differ
+South-East Asia Region,2018,4.45,9.7175,97.11875,Equal-country mean; country reporting and age structure differ
+South-East Asia Region,2019,4.588125,9.860625,97.19375,Equal-country mean; country reporting and age structure differ
+South-East Asia Region,2020,4.865,9.991875,98.625,Equal-country mean; country reporting and age structure differ
+South-East Asia Region,2021,5.030625,10.095,99.81875,Equal-country mean; country reporting and age structure differ
+South-East Asia Region,2022,5.18625,10.223125,100.35,Equal-country mean; country reporting and age structure differ
+South-East Asia Region,2023,5.394375,10.366875,103.0625,Equal-country mean; country reporting and age structure differ
+South-East Asia Region,2024,5.598125,10.49,103.39375,Equal-country mean; country reporting and age structure differ
+Western Pacific Region,2018,8.758125,7.367875000000001,614.49125,Equal-country mean; country reporting and age structure differ
+Western Pacific Region,2019,8.9163125,7.492437499999999,618.4993750000001,Equal-country mean; country reporting and age structure differ
+Western Pacific Region,2020,9.0266875,7.608812499999999,623.2774999999999,Equal-country mean; country reporting and age structure differ
+Western Pacific Region,2021,9.182500000000001,7.7124375,626.9350000000001,Equal-country mean; country reporting and age structure differ
+Western Pacific Region,2022,9.363312500000001,7.882124999999999,631.571875,Equal-country mean; country reporting and age structure differ
+Western Pacific Region,2023,9.5129375,8.0029375,634.2825,Equal-country mean; country reporting and age structure differ
+Western Pacific Region,2024,9.5891875,8.092375,639.60375,Equal-country mean; country reporting and age structure differ

@@ -1,0 +1,29 @@
+income_group,year,health_spend_per_capita_usd,elective_wait_weeks,icu_occupancy_pct,ed_4hr_pct,aggregation
+High income,2018,5490.8432017543855,8.579660087719299,73.46694078947368,83.35597587719299,Equal-country mean; nominal USD per capita; not inflation-adjusted or PPP
+High income,2019,5687.885416666667,8.549561403508772,73.67730263157895,83.44687499999999,Equal-country mean; nominal USD per capita; not inflation-adjusted or PPP
+High income,2020,5889.330043859649,12.02017543859649,81.03634868421052,82.97472587719298,Equal-country mean; nominal USD per capita; not inflation-adjusted or PPP
+High income,2021,6097.510416666667,16.187554824561403,81.52286184210527,74.52938596491228,Equal-country mean; nominal USD per capita; not inflation-adjusted or PPP
+High income,2022,6323.049890350878,13.706743421052632,77.60816885964911,67.64780701754387,Equal-country mean; nominal USD per capita; not inflation-adjusted or PPP
+High income,2023,6531.7796052631575,11.957236842105264,74.16277412280702,71.73059210526316,Equal-country mean; nominal USD per capita; not inflation-adjusted or PPP
+High income,2024,6769.702302631579,10.930098684210526,73.43212719298245,74.13700657894738,Equal-country mean; nominal USD per capita; not inflation-adjusted or PPP
+Low income,2018,34.53125,10.5375,62.9203125,67.5140625,Equal-country mean; nominal USD per capita; not inflation-adjusted or PPP
+Low income,2019,35.40625,10.3734375,62.528125,66.93125,Equal-country mean; nominal USD per capita; not inflation-adjusted or PPP
+Low income,2020,36.71875,14.1015625,74.51875,67.153125,Equal-country mean; nominal USD per capita; not inflation-adjusted or PPP
+Low income,2021,38.078125,19.603125,75.19375,54.60625,Equal-country mean; nominal USD per capita; not inflation-adjusted or PPP
+Low income,2022,39.546875,17.295312499999998,65.36875,46.225,Equal-country mean; nominal USD per capita; not inflation-adjusted or PPP
+Low income,2023,40.859375,15.321875,62.165625,51.440625000000004,Equal-country mean; nominal USD per capita; not inflation-adjusted or PPP
+Low income,2024,42.421875,13.775,61.7046875,54.3265625,Equal-country mean; nominal USD per capita; not inflation-adjusted or PPP
+Lower middle income,2018,77.46875,9.7328125,63.434374999999996,73.8453125,Equal-country mean; nominal USD per capita; not inflation-adjusted or PPP
+Lower middle income,2019,80.40625,9.88125,63.5140625,73.9296875,Equal-country mean; nominal USD per capita; not inflation-adjusted or PPP
+Lower middle income,2020,83.015625,13.334375,77.8640625,73.5078125,Equal-country mean; nominal USD per capita; not inflation-adjusted or PPP
+Lower middle income,2021,86.109375,18.4828125,77.9671875,64.8234375,Equal-country mean; nominal USD per capita; not inflation-adjusted or PPP
+Lower middle income,2022,89.953125,15.9515625,68.021875,57.978125,Equal-country mean; nominal USD per capita; not inflation-adjusted or PPP
+Lower middle income,2023,92.828125,13.915624999999999,64.734375,62.2203125,Equal-country mean; nominal USD per capita; not inflation-adjusted or PPP
+Lower middle income,2024,96.15625,12.9,63.9234375,63.915625,Equal-country mean; nominal USD per capita; not inflation-adjusted or PPP
+Upper middle income,2018,571.4625,11.515,72.89625,80.095,Equal-country mean; nominal USD per capita; not inflation-adjusted or PPP
+Upper middle income,2019,591.75,11.68,72.5075,80.03875000000001,Equal-country mean; nominal USD per capita; not inflation-adjusted or PPP
+Upper middle income,2020,608.775,15.326249999999998,79.91375000000001,79.455,Equal-country mean; nominal USD per capita; not inflation-adjusted or PPP
+Upper middle income,2021,632.025,21.361250000000002,80.21124999999999,70.3175,Equal-country mean; nominal USD per capita; not inflation-adjusted or PPP
+Upper middle income,2022,657.6375,18.855,76.66,63.06624999999999,Equal-country mean; nominal USD per capita; not inflation-adjusted or PPP
+Upper middle income,2023,677.5125,16.39,73.635,66.9225,Equal-country mean; nominal USD per capita; not inflation-adjusted or PPP
+Upper middle income,2024,703.75,14.846250000000001,72.40875,69.68125,Equal-country mean; nominal USD per capita; not inflation-adjusted or PPP

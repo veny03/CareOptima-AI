@@ -1,0 +1,3 @@
+comparison,x,y,n,pearson_r,pearson_p,spearman_rho,spearman_p
+"Country-year beds per 1,000 vs capacity strain",beds_per_1000,capacity_strain_index,224,-0.014890055187403807,0.824610165212247,-0.09214931248629997,0.1693254399662193
+Country-year length of stay vs readmission,avg_length_of_stay_days,readmission_30d_pct,224,0.2333260135955067,0.0004294452400712418,0.21613900931293556,0.0011325699749870231

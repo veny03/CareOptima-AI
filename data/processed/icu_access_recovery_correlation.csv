@@ -1,0 +1,2 @@
+comparison,x,y,n,pearson_r,pearson_p,spearman_rho,spearman_p
+Country ICU occupancy improvement vs elective wait recovery achieved,acute_to_post_improvement_pp,recovery_achieved_weeks,32,0.37320582709602124,0.03539021875161204,0.39076246334310843,0.027015122539470107

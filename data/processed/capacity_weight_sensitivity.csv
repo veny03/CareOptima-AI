@@ -1,0 +1,5 @@
+pandemic_phase,capacity_strain_index,capacity_strain_icu_emphasis,capacity_strain_ed_emphasis,capacity_strain_wait_emphasis,method
+Acute Pandemic,78.96660975084495,80.32145249891222,75.2397479414712,81.33862881215141,Fixed pre-pandemic reference; equal and alternate component weights
+Post-Pandemic,70.37582983927324,65.13759561281199,74.30847971920612,71.6814141858016,Fixed pre-pandemic reference; equal and alternate component weights
+Pre-Pandemic,50.0,50.0,50.0,50.0,Fixed pre-pandemic reference; equal and alternate component weights
+Recovery,82.37492253734689,78.46158552865789,85.01540806336774,83.64777402001504,Fixed pre-pandemic reference; equal and alternate component weights

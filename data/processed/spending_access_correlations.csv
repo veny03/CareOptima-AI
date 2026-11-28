@@ -1,0 +1,5 @@
+comparison,x,y,n,pearson_r,pearson_p,spearman_rho,spearman_p
+Country-year spending vs ed_4hr_pct,health_spend_per_capita_usd,ed_4hr_pct,224,0.4011496927680942,4.5446054205749434e-10,0.39744767970310824,6.774434857929006e-10
+Country-year spending vs elective_wait_weeks,health_spend_per_capita_usd,elective_wait_weeks,224,-0.34872068256334754,8.36138817844796e-08,-0.3539431742169917,5.181017867982736e-08
+Country-year spending vs avg_length_of_stay_days,health_spend_per_capita_usd,avg_length_of_stay_days,224,0.15388352252572343,0.021224187928511364,0.364162013281629,1.980090724377519e-08
+Country-year spending vs readmission_30d_pct,health_spend_per_capita_usd,readmission_30d_pct,224,-0.079843234033877,0.23396795519403465,-0.04961163833208546,0.46001635395493257

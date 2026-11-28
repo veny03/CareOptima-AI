@@ -1,0 +1,225 @@
+iso3,country_name,who_region,income_group,year,cardiovascular_prevalence_pct,diabetes_prevalence_pct,cancer_incidence_per_100k
+GBR,United Kingdom,European Region,High income,2018,10.24375,6.493333333333333,671.7020833333333
+GBR,United Kingdom,European Region,High income,2019,10.370416666666666,6.553541666666667,674.2229166666667
+GBR,United Kingdom,European Region,High income,2020,10.55625,6.570625,678.4208333333333
+GBR,United Kingdom,European Region,High income,2021,10.669375,6.647083333333334,680.5395833333333
+GBR,United Kingdom,European Region,High income,2022,10.807708333333332,6.789166666666667,682.8395833333334
+GBR,United Kingdom,European Region,High income,2023,10.878124999999999,6.954999999999999,689.8645833333334
+GBR,United Kingdom,European Region,High income,2024,11.083541666666667,7.0225,691.6604166666666
+IRL,Ireland,European Region,High income,2018,7.4696875,4.6290625,604.69375
+IRL,Ireland,European Region,High income,2019,7.6203125,4.7615625,610.46875
+IRL,Ireland,European Region,High income,2020,7.77375,4.8621875,612.659375
+IRL,Ireland,European Region,High income,2021,7.8971875,5.04,616.7875
+IRL,Ireland,European Region,High income,2022,8.031875,5.1315625,618.33125
+IRL,Ireland,European Region,High income,2023,8.1815625,5.2840625,624.784375
+IRL,Ireland,European Region,High income,2024,8.254375,5.359375,626.953125
+FRA,France,European Region,High income,2018,9.7403125,5.3303125,733.140625
+FRA,France,European Region,High income,2019,9.905,5.4896875000000005,739.825
+FRA,France,European Region,High income,2020,10.1253125,5.6025,740.328125
+FRA,France,European Region,High income,2021,10.2421875,5.6771875,747.6875
+FRA,France,European Region,High income,2022,10.340625,5.776875,748.884375
+FRA,France,European Region,High income,2023,10.4915625,5.953125,752.30625
+FRA,France,European Region,High income,2024,10.710625,6.02125,761.84375
+DEU,Germany,European Region,High income,2018,12.503125,6.96375,749.796875
+DEU,Germany,European Region,High income,2019,12.595,6.9878124999999995,751.2375
+DEU,Germany,European Region,High income,2020,12.760625,7.16625,754.046875
+DEU,Germany,European Region,High income,2021,12.855,7.3190625,756.196875
+DEU,Germany,European Region,High income,2022,13.0346875,7.543125,761.109375
+DEU,Germany,European Region,High income,2023,13.2003125,7.65,760.41875
+DEU,Germany,European Region,High income,2024,13.2790625,7.754375,766.696875
+NLD,Netherlands,European Region,High income,2018,9.645624999999999,4.3184375,709.28125
+NLD,Netherlands,European Region,High income,2019,9.78,4.470625,711.434375
+NLD,Netherlands,European Region,High income,2020,9.9203125,4.5625,713.109375
+NLD,Netherlands,European Region,High income,2021,10.0875,4.6815625,717.65625
+NLD,Netherlands,European Region,High income,2022,10.2971875,4.8015625,718.525
+NLD,Netherlands,European Region,High income,2023,10.47,5.0268749999999995,720.259375
+NLD,Netherlands,European Region,High income,2024,10.6015625,5.1203125,721.428125
+AUT,Austria,European Region,High income,2018,11.2546875,6.4334375,563.353125
+AUT,Austria,European Region,High income,2019,11.3840625,6.5653125,569.665625
+AUT,Austria,European Region,High income,2020,11.48625,6.780625,575.578125
+AUT,Austria,European Region,High income,2021,11.67625,6.76375,578.9875
+AUT,Austria,European Region,High income,2022,11.858125,6.9578125,584.3125
+AUT,Austria,European Region,High income,2023,11.967812499999999,7.05125,588.4375
+AUT,Austria,European Region,High income,2024,12.108437499999999,7.201875,593.36875
+CHE,Switzerland,European Region,High income,2018,9.6603125,4.5209375,558.4125
+CHE,Switzerland,European Region,High income,2019,9.7584375,4.63875,564.884375
+CHE,Switzerland,European Region,High income,2020,9.963125,4.74,567.590625
+CHE,Switzerland,European Region,High income,2021,10.0978125,4.90125,574.11875
+CHE,Switzerland,European Region,High income,2022,10.2153125,5.05625,580.51875
+CHE,Switzerland,European Region,High income,2023,10.3775,5.1903125,583.36875
+CHE,Switzerland,European Region,High income,2024,10.4428125,5.2265625,592.75625
+SWE,Sweden,European Region,High income,2018,11.0134375,5.2,605.7875
+SWE,Sweden,European Region,High income,2019,11.288125,5.37125,611.89375
+SWE,Sweden,European Region,High income,2020,11.3378125,5.4371875,616.778125
+SWE,Sweden,European Region,High income,2021,11.4959375,5.529375,618.14375
+SWE,Sweden,European Region,High income,2022,11.645,5.6671875,624.15
+SWE,Sweden,European Region,High income,2023,11.81125,5.84625,628.8625
+SWE,Sweden,European Region,High income,2024,11.9921875,5.8740625,633.9125
+NOR,Norway,European Region,High income,2018,9.7509375,3.5271875,630.509375
+NOR,Norway,European Region,High income,2019,9.8128125,3.640625,637.071875
+NOR,Norway,European Region,High income,2020,9.9390625,3.775625,643.609375
+NOR,Norway,European Region,High income,2021,10.101875,3.8609375,649.76875
+NOR,Norway,European Region,High income,2022,10.240625,3.960625,652.375
+NOR,Norway,European Region,High income,2023,10.39,4.1196874999999995,661.24375
+NOR,Norway,European Region,High income,2024,10.4471875,4.193125,668.45
+DNK,Denmark,European Region,High income,2018,10.283125,5.1596875,739.8875
+DNK,Denmark,European Region,High income,2019,10.4965625,5.3521875,742.040625
+DNK,Denmark,European Region,High income,2020,10.63375,5.4090625,741.790625
+DNK,Denmark,European Region,High income,2021,10.765625,5.5378125,745.58125
+DNK,Denmark,European Region,High income,2022,11.046875,5.668125,748.921875
+DNK,Denmark,European Region,High income,2023,11.2215625,5.716875,750.146875
+DNK,Denmark,European Region,High income,2024,11.3509375,5.84,753.003125
+FIN,Finland,European Region,High income,2018,12.9253125,6.3834375,630.08125
+FIN,Finland,European Region,High income,2019,13.0940625,6.4428125000000005,636.79375
+FIN,Finland,European Region,High income,2020,13.17125,6.6365625,639.69375
+FIN,Finland,European Region,High income,2021,13.3175,6.7078125,643.765625
+FIN,Finland,European Region,High income,2022,13.5109375,6.7834375,651.721875
+FIN,Finland,European Region,High income,2023,13.6084375,6.8825,657.925
+FIN,Finland,European Region,High income,2024,13.87875,7.024375,664.08125
+ESP,Spain,European Region,High income,2018,9.580625,10.243125,605.634375
+ESP,Spain,European Region,High income,2019,9.8246875,10.279375,603.15625
+ESP,Spain,European Region,High income,2020,9.8871875,10.376875,605.496875
+ESP,Spain,European Region,High income,2021,10.074375,10.5471875,604.75625
+ESP,Spain,European Region,High income,2022,10.265625,10.6178125,606.215625
+ESP,Spain,European Region,High income,2023,10.4028125,10.71625,608.125
+ESP,Spain,European Region,High income,2024,10.5784375,10.835625,607.371875
+ITA,Italy,European Region,High income,2018,12.099375,6.5584375,678.7
+ITA,Italy,European Region,High income,2019,12.2734375,6.7246875,685.70625
+ITA,Italy,European Region,High income,2020,12.360625,6.844375,689.0125
+ITA,Italy,European Region,High income,2021,12.531875,7.0534375,694.08125
+ITA,Italy,European Region,High income,2022,12.7275,7.170625,698.528125
+ITA,Italy,European Region,High income,2023,12.874375,7.205625,702.0625
+ITA,Italy,European Region,High income,2024,13.025,7.3990625,707.434375
+USA,United States,Region of the Americas,High income,2018,9.698333333333332,10.778958333333334,679.9875000000001
+USA,United States,Region of the Americas,High income,2019,9.803958333333334,10.862916666666665,682.0270833333333
+USA,United States,Region of the Americas,High income,2020,10.045416666666666,10.928125,681.9958333333333
+USA,United States,Region of the Americas,High income,2021,10.180833333333334,11.068125,687.43125
+USA,United States,Region of the Americas,High income,2022,10.373541666666666,11.149791666666667,688.5395833333333
+USA,United States,Region of the Americas,High income,2023,10.50625,11.199375000000002,692.9208333333332
+USA,United States,Region of the Americas,High income,2024,10.725208333333333,11.302083333333334,694.3958333333334
+CAN,Canada,Region of the Americas,High income,2018,8.6559375,7.6765625,706.45625
+CAN,Canada,Region of the Americas,High income,2019,8.815,7.7671875,707.584375
+CAN,Canada,Region of the Americas,High income,2020,8.9025,8.0040625,713.534375
+CAN,Canada,Region of the Americas,High income,2021,9.055625,8.06875,714.1
+CAN,Canada,Region of the Americas,High income,2022,9.2121875,8.113125,720.76875
+CAN,Canada,Region of the Americas,High income,2023,9.3196875,8.19,721.6
+CAN,Canada,Region of the Americas,High income,2024,9.4396875,8.344375,724.15625
+AUS,Australia,Western Pacific Region,High income,2018,8.2340625,6.296875,783.36875
+AUS,Australia,Western Pacific Region,High income,2019,8.4153125,6.483125,787.60625
+AUS,Australia,Western Pacific Region,High income,2020,8.508125,6.658125,791.725
+AUS,Australia,Western Pacific Region,High income,2021,8.7271875,6.726875,793.584375
+AUS,Australia,Western Pacific Region,High income,2022,8.8903125,6.84875,797.4875
+AUS,Australia,Western Pacific Region,High income,2023,9.041875,7.0009375,799.596875
+AUS,Australia,Western Pacific Region,High income,2024,9.1340625,7.134375,801.36875
+NZL,New Zealand,Western Pacific Region,High income,2018,8.3003125,6.38875,648.571875
+NZL,New Zealand,Western Pacific Region,High income,2019,8.48375,6.4784375,651.653125
+NZL,New Zealand,Western Pacific Region,High income,2020,8.5359375,6.575,655.684375
+NZL,New Zealand,Western Pacific Region,High income,2021,8.7034375,6.695625,662.0875
+NZL,New Zealand,Western Pacific Region,High income,2022,8.8696875,6.904375,663.15
+NZL,New Zealand,Western Pacific Region,High income,2023,9.0965625,6.9546875,669.75
+NZL,New Zealand,Western Pacific Region,High income,2024,9.14875,7.0834375,674.778125
+JPN,Japan,Western Pacific Region,High income,2018,11.7409375,6.6796875,823.0875
+JPN,Japan,Western Pacific Region,High income,2019,11.88,6.8296875,827.2
+JPN,Japan,Western Pacific Region,High income,2020,12.033125,6.9174999999999995,835.56875
+JPN,Japan,Western Pacific Region,High income,2021,12.2296875,7.0940625,841.628125
+JPN,Japan,Western Pacific Region,High income,2022,12.434375,7.2234375,850.009375
+JPN,Japan,Western Pacific Region,High income,2023,12.5728125,7.37875,853.978125
+JPN,Japan,Western Pacific Region,High income,2024,12.69625,7.40875,861.478125
+KOR,South Korea,Western Pacific Region,High income,2018,7.4646875,6.7453125,500.315625
+KOR,South Korea,Western Pacific Region,High income,2019,7.5962499999999995,6.7859375,505.61875
+KOR,South Korea,Western Pacific Region,High income,2020,7.704375,6.8828125,511.603125
+KOR,South Korea,Western Pacific Region,High income,2021,7.8140625,6.949375,513.54375
+KOR,South Korea,Western Pacific Region,High income,2022,7.9771875,7.0753125,522.56875
+KOR,South Korea,Western Pacific Region,High income,2023,8.1384375,7.2421875,523.2
+KOR,South Korea,Western Pacific Region,High income,2024,8.205,7.3115625,531.69375
+BRA,Brazil,Region of the Americas,Upper middle income,2018,6.09125,9.065,276.7375
+BRA,Brazil,Region of the Americas,Upper middle income,2019,6.27,9.140625,282.175
+BRA,Brazil,Region of the Americas,Upper middle income,2020,6.378125,9.3675,283.63125
+BRA,Brazil,Region of the Americas,Upper middle income,2021,6.480625,9.46125,288.81875
+BRA,Brazil,Region of the Americas,Upper middle income,2022,6.625,9.629999999999999,290.45625
+BRA,Brazil,Region of the Americas,Upper middle income,2023,6.815,9.798125,292.63125
+BRA,Brazil,Region of the Americas,Upper middle income,2024,6.8875,10.016875,298.00625
+MEX,Mexico,Region of the Americas,Upper middle income,2018,4.896875,16.802500000000002,144.60625
+MEX,Mexico,Region of the Americas,Upper middle income,2019,5.039375,17.0125,147.7125
+MEX,Mexico,Region of the Americas,Upper middle income,2020,5.230625,17.074375,151.90625
+MEX,Mexico,Region of the Americas,Upper middle income,2021,5.305,17.103125,155.5875
+MEX,Mexico,Region of the Americas,Upper middle income,2022,5.44625,17.485625,159.8
+MEX,Mexico,Region of the Americas,Upper middle income,2023,5.65,17.5925,161.20625
+MEX,Mexico,Region of the Americas,Upper middle income,2024,5.77625,17.669375,163.34375
+TUR,Türkiye,European Region,Upper middle income,2018,6.25875,14.50875,277.4
+TUR,Türkiye,European Region,Upper middle income,2019,6.5375,14.544375,277.7625
+TUR,Türkiye,European Region,Upper middle income,2020,6.70375,14.66375,279.81875
+TUR,Türkiye,European Region,Upper middle income,2021,6.906875,14.825,281.6625
+TUR,Türkiye,European Region,Upper middle income,2022,6.9575,14.844375,284.675
+TUR,Türkiye,European Region,Upper middle income,2023,7.159375,14.994375,286.25
+TUR,Türkiye,European Region,Upper middle income,2024,7.343125,15.12625,292.01875
+CHN,China,Western Pacific Region,Upper middle income,2018,8.050625,10.72875,317.1125
+CHN,China,Western Pacific Region,Upper middle income,2019,8.20625,10.885,320.41875
+CHN,China,Western Pacific Region,Upper middle income,2020,8.351875,11.010625,321.80625
+CHN,China,Western Pacific Region,Upper middle income,2021,8.438125,11.09625,323.83125
+CHN,China,Western Pacific Region,Upper middle income,2022,8.645,11.35875,324.64375
+CHN,China,Western Pacific Region,Upper middle income,2023,8.715,11.438125,324.8875
+CHN,China,Western Pacific Region,Upper middle income,2024,8.761875,11.52375,328.7
+ZAF,South Africa,African Region,Upper middle income,2018,4.054375,11.0875,179.21875
+ZAF,South Africa,African Region,Upper middle income,2019,4.13625,11.285625,183.85
+ZAF,South Africa,African Region,Upper middle income,2020,4.306875,11.384375,182.24375
+ZAF,South Africa,African Region,Upper middle income,2021,4.355,11.4475,183.06875
+ZAF,South Africa,African Region,Upper middle income,2022,4.5475,11.675625,187.73125
+ZAF,South Africa,African Region,Upper middle income,2023,4.605625,11.781875,189.29375
+ZAF,South Africa,African Region,Upper middle income,2024,4.8275,11.8775,189.23125
+IND,India,South-East Asia Region,Lower middle income,2018,4.45,9.7175,97.11875
+IND,India,South-East Asia Region,Lower middle income,2019,4.588125,9.860625,97.19375
+IND,India,South-East Asia Region,Lower middle income,2020,4.865,9.991875,98.625
+IND,India,South-East Asia Region,Lower middle income,2021,5.030625,10.095,99.81875
+IND,India,South-East Asia Region,Lower middle income,2022,5.18625,10.223125,100.35
+IND,India,South-East Asia Region,Lower middle income,2023,5.394375,10.366875,103.0625
+IND,India,South-East Asia Region,Lower middle income,2024,5.598125,10.49,103.39375
+NGA,Nigeria,African Region,Lower middle income,2018,2.760625,3.683125,61.39375
+NGA,Nigeria,African Region,Lower middle income,2019,2.830625,3.825625,59.78125
+NGA,Nigeria,African Region,Lower middle income,2020,2.9725,3.979375,63.01875
+NGA,Nigeria,African Region,Lower middle income,2021,3.08375,4.05625,64.3125
+NGA,Nigeria,African Region,Lower middle income,2022,3.211875,4.2225,65.7375
+NGA,Nigeria,African Region,Lower middle income,2023,3.34875,4.374375,65.925
+NGA,Nigeria,African Region,Lower middle income,2024,3.443125,4.505625,67.7375
+KEN,Kenya,African Region,Lower middle income,2018,2.54625,3.1975,57.30625
+KEN,Kenya,African Region,Lower middle income,2019,2.63375,3.265625,57.45
+KEN,Kenya,African Region,Lower middle income,2020,2.7475,3.44875,57.83125
+KEN,Kenya,African Region,Lower middle income,2021,2.88375,3.588125,58.175
+KEN,Kenya,African Region,Lower middle income,2022,2.98375,3.713125,57.3
+KEN,Kenya,African Region,Lower middle income,2023,3.15875,3.869375,56.84375
+KEN,Kenya,African Region,Lower middle income,2024,3.28375,3.959375,58.375
+EGY,Egypt,Eastern Mediterranean Region,Lower middle income,2018,6.064375,20.818125000000002,129.2375
+EGY,Egypt,Eastern Mediterranean Region,Lower middle income,2019,6.204375,20.802500000000002,128.63125
+EGY,Egypt,Eastern Mediterranean Region,Lower middle income,2020,6.326875,21.0025,128.8375
+EGY,Egypt,Eastern Mediterranean Region,Lower middle income,2021,6.500625,21.056875,129.325
+EGY,Egypt,Eastern Mediterranean Region,Lower middle income,2022,6.62125,21.1875,130.19375
+EGY,Egypt,Eastern Mediterranean Region,Lower middle income,2023,6.7475000000000005,21.34875,130.00625
+EGY,Egypt,Eastern Mediterranean Region,Lower middle income,2024,6.859375,21.479375,130.2625
+ETH,Ethiopia,African Region,Low income,2018,2.49375,3.35125,70.60625
+ETH,Ethiopia,African Region,Low income,2019,2.621875,3.456875,70.06875
+ETH,Ethiopia,African Region,Low income,2020,2.779375,3.603125,68.45625
+ETH,Ethiopia,African Region,Low income,2021,2.885,3.7375,67.2875
+ETH,Ethiopia,African Region,Low income,2022,2.981875,3.871875,66.44375
+ETH,Ethiopia,African Region,Low income,2023,3.1425,3.98,65.24375
+ETH,Ethiopia,African Region,Low income,2024,3.2725,4.09875,64.9125
+UGA,Uganda,African Region,Low income,2018,2.11875,1.34875,55.574999999999996
+UGA,Uganda,African Region,Low income,2019,2.29125,1.450625,51.9125
+UGA,Uganda,African Region,Low income,2020,2.490625,1.505625,51.5375
+UGA,Uganda,African Region,Low income,2021,2.675625,1.571875,48.925
+UGA,Uganda,African Region,Low income,2022,2.85375,1.66125,49.5
+UGA,Uganda,African Region,Low income,2023,3.015625,1.766875,47.44375
+UGA,Uganda,African Region,Low income,2024,3.178125,1.853125,46.85
+MWI,Malawi,African Region,Low income,2018,1.879375,5.54625,98.8
+MWI,Malawi,African Region,Low income,2019,1.995,5.67375,95.35625
+MWI,Malawi,African Region,Low income,2020,2.14875,5.764375,95.325
+MWI,Malawi,African Region,Low income,2021,2.28625,5.931875,91.00625
+MWI,Malawi,African Region,Low income,2022,2.45125,6.105625,91.075
+MWI,Malawi,African Region,Low income,2023,2.584375,6.243125,88.3375
+MWI,Malawi,African Region,Low income,2024,2.7575,6.3725000000000005,87.39375
+RWA,Rwanda,African Region,Low income,2018,2.261875,2.85125,83.59375
+RWA,Rwanda,African Region,Low income,2019,2.443125,2.965625,82.15625
+RWA,Rwanda,African Region,Low income,2020,2.584375,3.080625,80.8
+RWA,Rwanda,African Region,Low income,2021,2.75,3.236875,79.3375
+RWA,Rwanda,African Region,Low income,2022,2.905,3.341875,78.30625
+RWA,Rwanda,African Region,Low income,2023,3.101875,3.445,77.24375
+RWA,Rwanda,African Region,Low income,2024,3.218125,3.565,74.64375

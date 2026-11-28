@@ -1,0 +1,6 @@
+indicator,value,unit,reference_year,coverage_scope,source_url,source_publication_date,retrieval_date,interpretation
+Basic water services,85,percent of health care facilities,2025,Global estimate,https://data.unicef.org/resources/jmp-wash-in-health-care-facilities-2026/,2026-08-18,2026-11-28,Service availability; not water consumption
+Basic sanitation services,40,percent of health care facilities,2025,Global estimate,https://data.unicef.org/resources/jmp-wash-in-health-care-facilities-2026/,2026-08-18,2026-11-28,Service availability; not facility waste generation
+Basic hygiene services,72,percent of health care facilities,2025,Global estimate,https://data.unicef.org/resources/jmp-wash-in-health-care-facilities-2026/,2026-08-18,2026-11-28,Service availability; JMP healthcare-facility hygiene indicator
+Basic environmental cleaning services,59,percent of health care facilities,2025,Global estimate,https://data.unicef.org/resources/jmp-wash-in-health-care-facilities-2026/,2026-08-18,2026-11-28,Service availability; not an environmental footprint measure
+Basic health care waste management services,71,percent of health care facilities,2025,Global estimate,https://data.unicef.org/resources/jmp-wash-in-health-care-facilities-2026/,2026-08-18,2026-11-28,Management service coverage; not kilograms of waste generated

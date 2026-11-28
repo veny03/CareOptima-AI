@@ -1,0 +1,6 @@
+comparison,x,y,n,pearson_r,pearson_p,spearman_rho,spearman_p
+"Pooled region-year observations; descriptive, repeated regions",vacancy_rate_pct,burnout_index,1484,0.5798040531402182,4.959087051309547e-134,0.5950942772052635,7.165826419786227e-143
+Between-region means,vacancy_rate_pct,burnout_index,212,0.37144241395493083,2.4452432176695088e-08,0.29296343902095573,1.4515970946790695e-05
+Between-country means,vacancy_rate_pct,burnout_index,32,0.164366828643232,0.3686836508443244,-0.011730205278592375,0.9491946977277164
+Within-country demeaned observations,vacancy_rate_pct,burnout_index,1484,0.7272739635707309,1.6314155032593144e-244,0.7394087966651003,6.4732613172033615e-257
+Within-region demeaned observations,vacancy_rate_pct,burnout_index,1484,0.7586348889236927,4.711688409304286e-278,0.7817526550499972,2.8993967207353403e-306

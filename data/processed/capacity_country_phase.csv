@@ -1,0 +1,129 @@
+country_id,iso3,country_name,pandemic_phase,capacity_strain_index
+29,ETH,Ethiopia,Acute Pandemic,95.01477696249708
+27,KEN,Kenya,Acute Pandemic,94.6813853948288
+20,BRA,Brazil,Acute Pandemic,93.62989168413696
+8,SWE,Sweden,Acute Pandemic,91.664118914512
+26,NGA,Nigeria,Acute Pandemic,91.30161017936176
+25,IND,India,Acute Pandemic,90.7986111111111
+21,MEX,Mexico,Acute Pandemic,87.83885103657116
+6,AUT,Austria,Acute Pandemic,87.38899079897509
+30,UGA,Uganda,Acute Pandemic,86.1587904728628
+19,KOR,South Korea,Acute Pandemic,84.9355054740275
+5,NLD,Netherlands,Acute Pandemic,84.66580771022595
+24,ZAF,South Africa,Acute Pandemic,83.50585255066387
+13,ITA,Italy,Acute Pandemic,83.40139471232239
+4,DEU,Germany,Acute Pandemic,83.37045772187281
+22,TUR,Türkiye,Acute Pandemic,82.58720591660843
+10,DNK,Denmark,Acute Pandemic,82.10349697181458
+31,MWI,Malawi,Acute Pandemic,81.91969485208479
+32,RWA,Rwanda,Acute Pandemic,81.75955043093408
+1,GBR,United Kingdom,Acute Pandemic,81.57271527292491
+3,FRA,France,Acute Pandemic,81.50623107384114
+12,ESP,Spain,Acute Pandemic,81.1378989051945
+2,IRL,Ireland,Acute Pandemic,78.30716427905894
+7,CHE,Switzerland,Acute Pandemic,77.74756871651526
+16,AUS,Australia,Acute Pandemic,77.70280107151176
+28,EGY,Egypt,Acute Pandemic,73.70101036571162
+15,CAN,Canada,Acute Pandemic,71.04625262054508
+23,CHN,China,Acute Pandemic,70.56399953412533
+14,USA,United States,Acute Pandemic,69.76825161114994
+11,FIN,Finland,Acute Pandemic,66.41425722105753
+9,NOR,Norway,Acute Pandemic,63.85267441183322
+18,JPN,Japan,Acute Pandemic,62.25869147449336
+17,NZL,New Zealand,Acute Pandemic,51.36978074772886
+20,BRA,Brazil,Post-Pandemic,91.61616657931516
+1,GBR,United Kingdom,Post-Pandemic,88.56395949802004
+19,KOR,South Korea,Post-Pandemic,87.92570208770091
+12,ESP,Spain,Post-Pandemic,86.74959599930119
+3,FRA,France,Post-Pandemic,83.31791033368273
+13,ITA,Italy,Post-Pandemic,81.59708573549965
+24,ZAF,South Africa,Post-Pandemic,80.83125873515024
+16,AUS,Australia,Post-Pandemic,79.74100279524808
+27,KEN,Kenya,Post-Pandemic,78.25766509433963
+22,TUR,Türkiye,Post-Pandemic,76.93538172606569
+29,ETH,Ethiopia,Post-Pandemic,75.36360062893081
+6,AUT,Austria,Post-Pandemic,75.01760678721173
+23,CHN,China,Post-Pandemic,73.03786687631028
+25,IND,India,Post-Pandemic,72.90219907407408
+21,MEX,Mexico,Post-Pandemic,72.51894435709295
+30,UGA,Uganda,Post-Pandemic,70.99002009084556
+8,SWE,Sweden,Post-Pandemic,70.98619846261356
+26,NGA,Nigeria,Post-Pandemic,69.75563417190776
+5,NLD,Netherlands,Post-Pandemic,68.76323921208945
+10,DNK,Denmark,Post-Pandemic,67.76279153563941
+31,MWI,Malawi,Post-Pandemic,67.45146532145353
+7,CHE,Switzerland,Post-Pandemic,67.34923676624737
+4,DEU,Germany,Post-Pandemic,65.63359866352201
+2,IRL,Ireland,Post-Pandemic,65.37017928895877
+18,JPN,Japan,Post-Pandemic,63.83333879280224
+32,RWA,Rwanda,Post-Pandemic,60.50183438155136
+15,CAN,Canada,Post-Pandemic,59.215992968204056
+28,EGY,Egypt,Post-Pandemic,55.977572501747034
+11,FIN,Finland,Post-Pandemic,53.64992793501048
+17,NZL,New Zealand,Post-Pandemic,52.716222265897976
+14,USA,United States,Post-Pandemic,52.47332139529467
+9,NOR,Norway,Post-Pandemic,50.704135001747034
+20,BRA,Brazil,Pre-Pandemic,81.45187902787484
+19,KOR,South Korea,Pre-Pandemic,69.8992788648187
+29,ETH,Ethiopia,Pre-Pandemic,66.93236081993945
+27,KEN,Kenya,Pre-Pandemic,66.31895915831974
+16,AUS,Australia,Pre-Pandemic,65.31065591272615
+8,SWE,Sweden,Pre-Pandemic,64.67480976783912
+24,ZAF,South Africa,Pre-Pandemic,64.30235266713254
+30,UGA,Uganda,Pre-Pandemic,63.469601677148844
+13,ITA,Italy,Pre-Pandemic,61.272590069104744
+25,IND,India,Pre-Pandemic,60.398225793928106
+31,MWI,Malawi,Pre-Pandemic,59.589011180992316
+26,NGA,Nigeria,Pre-Pandemic,59.226987731966766
+21,MEX,Mexico,Pre-Pandemic,59.168753397002874
+12,ESP,Spain,Pre-Pandemic,57.14547422160106
+23,CHN,China,Pre-Pandemic,56.09131143722338
+22,TUR,Türkiye,Pre-Pandemic,55.53978375650283
+3,FRA,France,Pre-Pandemic,55.157620933302276
+1,GBR,United Kingdom,Pre-Pandemic,51.44388798302146
+10,DNK,Denmark,Pre-Pandemic,50.91694813261899
+6,AUT,Austria,Pre-Pandemic,49.09724648652846
+4,DEU,Germany,Pre-Pandemic,48.41687533970028
+32,RWA,Rwanda,Pre-Pandemic,48.10762675673577
+18,JPN,Japan,Pre-Pandemic,45.64043209876544
+5,NLD,Netherlands,Pre-Pandemic,43.536716748194735
+7,CHE,Switzerland,Pre-Pandemic,42.6584701840205
+28,EGY,Egypt,Pre-Pandemic,38.925042705178974
+11,FIN,Finland,Pre-Pandemic,37.48616934544608
+17,NZL,New Zealand,Pre-Pandemic,37.15544685146362
+2,IRL,Ireland,Pre-Pandemic,33.57694696793229
+9,NOR,Norway,Pre-Pandemic,29.984495108315862
+14,USA,United States,Pre-Pandemic,28.76112922845977
+15,CAN,Canada,Pre-Pandemic,23.001349095426665
+19,KOR,South Korea,Recovery,98.97252795248077
+20,BRA,Brazil,Recovery,95.77568134171908
+12,ESP,Spain,Recovery,94.54402515723271
+1,GBR,United Kingdom,Recovery,94.09663987887258
+3,FRA,France,Recovery,91.51816911250873
+16,AUS,Australia,Recovery,91.12377707896576
+23,CHN,China,Recovery,90.90932914046121
+13,ITA,Italy,Recovery,89.26930468204054
+24,ZAF,South Africa,Recovery,87.74283717679944
+6,AUT,Austria,Recovery,87.70877009084556
+22,TUR,Türkiye,Recovery,85.04018169112508
+27,KEN,Kenya,Recovery,84.14744933612857
+4,DEU,Germany,Recovery,83.81835255066387
+29,ETH,Ethiopia,Recovery,83.73820754716981
+10,DNK,Denmark,Recovery,81.82040531097135
+21,MEX,Mexico,Recovery,81.05433263452132
+5,NLD,Netherlands,Recovery,80.72698287910552
+26,NGA,Nigeria,Recovery,80.64465408805032
+8,SWE,Sweden,Recovery,80.61997728860936
+25,IND,India,Recovery,80.42321802935011
+18,JPN,Japan,Recovery,79.95195667365479
+15,CAN,Canada,Recovery,79.24855870020964
+7,CHE,Switzerland,Recovery,78.67575122292104
+9,NOR,Norway,Recovery,78.60608839972048
+2,IRL,Ireland,Recovery,76.68195317959469
+30,UGA,Uganda,Recovery,74.47327044025158
+11,FIN,Finland,Recovery,72.06105870020966
+31,MWI,Malawi,Recovery,70.26991614255766
+14,USA,United States,Recovery,69.4914686699278
+17,NZL,New Zealand,Recovery,68.81376659678547
+32,RWA,Rwanda,Recovery,68.67793501048217
+28,EGY,Egypt,Recovery,63.88670510132774

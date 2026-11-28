@@ -1,0 +1,29 @@
+income_group,year,cancer_incidence_per_100k,aggregation,income_band
+High income,2018,664.3561951754385,Equal-country mean of synthetic crude incidence values,High income
+High income,2019,668.4258223684211,Equal-country mean of synthetic crude incidence values,High income
+High income,2020,672.0118969298246,Equal-country mean of synthetic crude incidence values,High income
+High income,2021,675.8129385964912,Equal-country mean of synthetic crude incidence values,High income
+High income,2022,679.9451206140351,Equal-country mean of synthetic crude incidence values,High income
+High income,2023,683.6237390350877,Equal-country mean of synthetic crude incidence values,High income
+High income,2024,688.2542763157894,Equal-country mean of synthetic crude incidence values,High income
+Low income,2018,77.14375,Equal-country mean of synthetic crude incidence values,Low income
+Low income,2019,74.8734375,Equal-country mean of synthetic crude incidence values,Low income
+Low income,2020,74.0296875,Equal-country mean of synthetic crude incidence values,Low income
+Low income,2021,71.6390625,Equal-country mean of synthetic crude incidence values,Low income
+Low income,2022,71.33125,Equal-country mean of synthetic crude incidence values,Low income
+Low income,2023,69.5671875,Equal-country mean of synthetic crude incidence values,Low income
+Low income,2024,68.45,Equal-country mean of synthetic crude incidence values,Low income
+Lower middle income,2018,86.2640625,Equal-country mean of synthetic crude incidence values,Lower middle income
+Lower middle income,2019,85.7640625,Equal-country mean of synthetic crude incidence values,Lower middle income
+Lower middle income,2020,87.078125,Equal-country mean of synthetic crude incidence values,Lower middle income
+Lower middle income,2021,87.90781249999999,Equal-country mean of synthetic crude incidence values,Lower middle income
+Lower middle income,2022,88.39531249999999,Equal-country mean of synthetic crude incidence values,Lower middle income
+Lower middle income,2023,88.959375,Equal-country mean of synthetic crude incidence values,Lower middle income
+Lower middle income,2024,89.94218749999999,Equal-country mean of synthetic crude incidence values,Lower middle income
+Upper middle income,2018,239.01500000000001,Equal-country mean of synthetic crude incidence values,Upper middle income
+Upper middle income,2019,242.38375000000002,Equal-country mean of synthetic crude incidence values,Upper middle income
+Upper middle income,2020,243.88125,Equal-country mean of synthetic crude incidence values,Upper middle income
+Upper middle income,2021,246.59375,Equal-country mean of synthetic crude incidence values,Upper middle income
+Upper middle income,2022,249.46125,Equal-country mean of synthetic crude incidence values,Upper middle income
+Upper middle income,2023,250.85375,Equal-country mean of synthetic crude incidence values,Upper middle income
+Upper middle income,2024,254.26,Equal-country mean of synthetic crude incidence values,Upper middle income

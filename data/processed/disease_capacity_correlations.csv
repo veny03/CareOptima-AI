@@ -1,0 +1,4 @@
+comparison,x,y,n,pearson_r,pearson_p,spearman_rho,spearman_p
+Synthetic cardiovascular indicator vs capacity strain,cardiovascular_prevalence_pct,capacity_strain_index,1484,-0.08199987984569977,0.0015694700256341412,-0.03770811322895097,0.14652623412894675
+Synthetic diabetes indicator vs capacity strain,diabetes_prevalence_pct,capacity_strain_index,1484,0.00680758733365959,0.7932992078375818,0.06494301198979392,0.01233840105413739
+Synthetic cancer incidence vs capacity strain,cancer_incidence_per_100k,capacity_strain_index,1484,-0.14235688618738587,3.6412153547075394e-08,-0.10722117323202052,3.48964041529351e-05

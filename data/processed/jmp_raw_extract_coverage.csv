@@ -1,0 +1,33 @@
+iso3,country_name,has_any_raw_extract_record
+GBR,United Kingdom,True
+IRL,Ireland,True
+FRA,France,True
+DEU,Germany,True
+NLD,Netherlands,True
+AUT,Austria,True
+CHE,Switzerland,True
+SWE,Sweden,False
+NOR,Norway,True
+DNK,Denmark,True
+FIN,Finland,True
+ESP,Spain,True
+ITA,Italy,True
+USA,United States,True
+CAN,Canada,False
+AUS,Australia,False
+NZL,New Zealand,False
+JPN,Japan,True
+KOR,South Korea,True
+BRA,Brazil,True
+MEX,Mexico,True
+TUR,Türkiye,True
+CHN,China,True
+ZAF,South Africa,True
+IND,India,True
+NGA,Nigeria,True
+KEN,Kenya,True
+EGY,Egypt,True
+ETH,Ethiopia,True
+UGA,Uganda,True
+MWI,Malawi,True
+RWA,Rwanda,True

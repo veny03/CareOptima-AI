@@ -1,0 +1,50 @@
+iso3,year,residence_type,service_type,indicator,service_level,coverage_pct,estimate_population,data_class,coverage_is_waste_quantity,country
+EGY,2025,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,84.25,99723349.945,Real-world JMP country reference; not synthetic regions,False,Egypt
+IND,2025,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,78.105263157895,1143356020.5789,Real-world JMP country reference; not synthetic regions,False,India
+KEN,2022,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,7.7391,4198652.13186,Real-world JMP country reference; not synthetic regions,False,Kenya
+MWI,2021,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,19.7802,3965387.726916,Real-world JMP country reference; not synthetic regions,False,Malawi
+RWA,2025,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,10.8319,1578136.33946,Real-world JMP country reference; not synthetic regions,False,Rwanda
+UGA,2025,total,Environmental cleaning,basic_environmental_cleaning_service_pct,Basic service,28.3,14541925.002,Real-world JMP country reference; not synthetic regions,False,Uganda
+EGY,2025,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,94.014304209446,111280965.67969,Real-world JMP country reference; not synthetic regions,False,Egypt
+ETH,2025,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,31.7789,43051527.615239,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+IND,2025,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,89.46,1309574098.665,Real-world JMP country reference; not synthetic regions,False,India
+ITA,2023,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,72.8448,43342257.538944,Real-world JMP country reference; not synthetic regions,False,Italy
+KEN,2025,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,62.250571241851,35814304.919672,Real-world JMP country reference; not synthetic regions,False,Kenya
+MEX,2006,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,25.934076923077,27815248.24326,Real-world JMP country reference; not synthetic regions,False,Mexico
+MWI,2025,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,21.15370886076,4699533.3449571,Real-world JMP country reference; not synthetic regions,False,Malawi
+NGA,2025,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,4.6454635593218,11034266.556075,Real-world JMP country reference; not synthetic regions,False,Nigeria
+RWA,2025,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,41.2493625,6009759.8704575,Real-world JMP country reference; not synthetic regions,False,Rwanda
+TUR,2025,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,77.941199999999,68343073.249511,Real-world JMP country reference; not synthetic regions,False,Türkiye
+UGA,2025,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,42.031600539568,21597893.383761,Real-world JMP country reference; not synthetic regions,False,Uganda
+ZAF,2023,total,Health care waste,basic_health_care_waste_management_service_pct,Basic service,71.0,44880792.64,Real-world JMP country reference; not synthetic regions,False,South Africa
+CHN,2022,total,Hygiene,basic_hygiene_service_pct,Basic service,35.7,508789106.133,Real-world JMP country reference; not synthetic regions,False,China
+EGY,2025,total,Hygiene,basic_hygiene_service_pct,Basic service,82.842928747434,98057856.070612,Real-world JMP country reference; not synthetic regions,False,Egypt
+IND,2025,total,Hygiene,basic_hygiene_service_pct,Basic service,94.204425711275,1379026111.0116,Real-world JMP country reference; not synthetic regions,False,India
+KEN,2024,total,Hygiene,basic_hygiene_service_pct,Basic service,45.2606,25541889.052064,Real-world JMP country reference; not synthetic regions,False,Kenya
+MWI,2025,total,Hygiene,basic_hygiene_service_pct,Basic service,58.569299999999,13011825.97116,Real-world JMP country reference; not synthetic regions,False,Malawi
+NGA,2025,total,Hygiene,basic_hygiene_service_pct,Basic service,26.507866666666,62963547.748849,Real-world JMP country reference; not synthetic regions,False,Nigeria
+RWA,2025,total,Hygiene,basic_hygiene_service_pct,Basic service,46.4471,6767035.91914,Real-world JMP country reference; not synthetic regions,False,Rwanda
+UGA,2025,total,Hygiene,basic_hygiene_service_pct,Basic service,24.557473070608,12618831.50641,Real-world JMP country reference; not synthetic regions,False,Uganda
+BRA,2021,total,Sanitation,basic_sanitation_service_pct,Basic service,45.213743914474,94745533.301188,Real-world JMP country reference; not synthetic regions,False,Brazil
+EGY,2025,total,Sanitation,basic_sanitation_service_pct,Basic service,77.5,91733645.35,Real-world JMP country reference; not synthetic regions,False,Egypt
+ETH,2025,total,Sanitation,basic_sanitation_service_pct,Basic service,39.0328,52878534.722728,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+IND,2025,total,Sanitation,basic_sanitation_service_pct,Basic service,72.947368421053,1067851377.7105,Real-world JMP country reference; not synthetic regions,False,India
+KEN,2024,total,Sanitation,basic_sanitation_service_pct,Basic service,17.00905,9598707.6614318,Real-world JMP country reference; not synthetic regions,False,Kenya
+MWI,2025,total,Sanitation,basic_sanitation_service_pct,Basic service,16.011785714286,3557197.5284286,Real-world JMP country reference; not synthetic regions,False,Malawi
+NGA,2025,total,Sanitation,basic_sanitation_service_pct,Basic service,28.875566666667,68587493.043265,Real-world JMP country reference; not synthetic regions,False,Nigeria
+RWA,2025,total,Sanitation,basic_sanitation_service_pct,Basic service,11.3518,1653882.33812,Real-world JMP country reference; not synthetic regions,False,Rwanda
+UGA,2025,total,Sanitation,basic_sanitation_service_pct,Basic service,4.4,2260935.336,Real-world JMP country reference; not synthetic regions,False,Uganda
+BRA,2016,total,Water,basic_water_service_pct,Basic service,88.8849,180630217.41079,Real-world JMP country reference; not synthetic regions,False,Brazil
+CHN,2022,total,Water,basic_water_service_pct,Basic service,90.5,1289787509.945,Real-world JMP country reference; not synthetic regions,False,China
+EGY,2025,total,Water,basic_water_service_pct,Basic service,94.5,111855864.33,Real-world JMP country reference; not synthetic regions,False,Egypt
+ETH,2025,total,Water,basic_water_service_pct,Basic service,55.385268877039,75031559.699589,Real-world JMP country reference; not synthetic regions,False,Ethiopia
+IND,2025,total,Water,basic_water_service_pct,Basic service,97.052631578947,1420720014.7895,Real-world JMP country reference; not synthetic regions,False,India
+ITA,2023,total,Water,basic_water_service_pct,Basic service,98.7,58725960.111,Real-world JMP country reference; not synthetic regions,False,Italy
+JPN,2025,total,Water,basic_water_service_pct,Basic service,100.0,123103479.0,Real-world JMP country reference; not synthetic regions,False,Japan
+KEN,2025,total,Water,basic_water_service_pct,Basic service,65.439936813187,37649226.411852,Real-world JMP country reference; not synthetic regions,False,Kenya
+MEX,2006,total,Water,basic_water_service_pct,Basic service,98.13187956044,105250038.34328,Real-world JMP country reference; not synthetic regions,False,Mexico
+MWI,2025,total,Water,basic_water_service_pct,Basic service,78.877870253165,17523602.308887,Real-world JMP country reference; not synthetic regions,False,Malawi
+NGA,2025,total,Water,basic_water_service_pct,Basic service,54.772466666667,130099825.22002,Real-world JMP country reference; not synthetic regions,False,Nigeria
+RWA,2025,total,Water,basic_water_service_pct,Basic service,80.5026,11728697.50284,Real-world JMP country reference; not synthetic regions,False,Rwanda
+TUR,2025,total,Water,basic_water_service_pct,Basic service,100.0,87685426.0,Real-world JMP country reference; not synthetic regions,False,Türkiye
+UGA,2025,total,Water,basic_water_service_pct,Basic service,72.067174811084,37031641.38547,Real-world JMP country reference; not synthetic regions,False,Uganda
