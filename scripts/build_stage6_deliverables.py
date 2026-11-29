@@ -51,6 +51,7 @@ from src.scenarios import calculate_capacity_scenario, calculate_inventory_scena
 REPORTS = ROOT / "reports"
 PRESENTATIONS = ROOT / "presentations"
 PRESENTATIONS.mkdir(exist_ok=True)
+SCREENSHOTS = ROOT / "assets" / "screenshots"
 
 TEAL = "103A43"
 ACCENT = "16877C"
@@ -865,7 +866,7 @@ def _pptx(e: dict[str, Any]) -> None:
         if i < len(flow) - 1:
             _text(s, x + 1.73, 2.7, .32, .3, "→", 15, ACCENT, True, PP_ALIGN.CENTER)
     _text(s, .85, 3.85, 11.6, 1.05, "Select scope → understand pressure → review a bounded forecast → test a facility scenario → assign an owner → download the briefing.", 18, SLATE, True, PP_ALIGN.CENTER)
-    _text(s, 1.15, 5.35, 11.0, .62, "SCREENSHOT INSERTION REQUIRED: replace this labelled workflow diagram with a clean, current application screenshot before submission. No clean live-app capture was available.", 11, RED, True, PP_ALIGN.CENTER)
+    _text(s, 1.15, 5.35, 11.0, .62, "Application screenshot evidence is embedded on this slide in the final builder path.", 11, TEAL, True, PP_ALIGN.CENTER)
     _text(s, .9, 6.35, 11.5, .32, "Existing Stage 5B application · synthetic, external reference and hypothetical inputs stay distinct.", 9, MUTED)
 
     s = _slide_base(prs, 5, "Predictive intelligence")
@@ -918,6 +919,102 @@ def _pptx(e: dict[str, Any]) -> None:
     prs.save(PRESENTATIONS / "CareOptima_AI_pitch_deck.pptx")
 
 
+def _pptx(e: dict[str, Any]) -> None:
+    """Build the final deck with the supplied application screenshots."""
+    prs = Presentation()
+    prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
+    prs.core_properties.title = "CareOptima AI | Board pitch"
+    prs.core_properties.subject = "Healthcare capacity, supplies and sustainability decision support"
+    notes = [
+        "CareOptima is an evidence-to-decision workflow, not an autonomous control. Synthetic challenge outcomes, external references and hypothetical scenarios are separated.",
+        "Source: official challenge brief and synthetic hackathon dataset. The supplied scenario includes no actual supply, procurement, waste-mass or utility-use measurements.",
+        "Source: verified processed analytical outputs. Results are synthetic, country-level averages of regional observations and not actual country or provider outcomes.",
+        "Screenshot source: assets/screenshots/executive_overview.png. Scenario shown is All countries, 2018-2024; it is a product view, not a new analytical result.",
+        "Screenshot source: assets/screenshots/capacity_early_warning.png. France FRA-R01, 2024 Q4 to 2025 Q1 demonstration. Train through 2022, validate 2023, test 2024.",
+        "Screenshot sources: assets/screenshots/resource_planner.png and procurement_planner.png. Their displayed scenarios differ from the report's tested illustrations; captions identify the visible values.",
+        "Screenshot source: assets/screenshots/action_centre.png. Brazil BRA-R03 is the automatically selected priority region in the captured latest-Q4 view; this is separate from fixed global report findings.",
+        "Close: sponsor local validation with responsible clinical, operations, procurement, analytics and sustainability owners. Maintain human review and appropriate source attribution.",
+    ]
+    s = _slide_base(prs, 1, "CareOptima AI")
+    _text(s, .75, 1.25, 11.8, .38, "10ALYTICS GLOBAL HACKATHON  |  HEALTH TRACK - SDG 12", 12, ACCENT, True)
+    _text(s, .75, 1.95, 11.7, 1.2, "Deliver more care.\nWaste fewer resources.", 34, TEAL, True)
+    _text(s, .8, 4.05, 10.9, .9, "CareOptima AI turns healthcare operations signals into\nclear forecasts, practical scenarios and accountable action.", 20, SLATE)
+    _text(s, .8, 5.55, 11.5, .62, "A human-centred decision-support product - not an autonomous clinical or purchasing system.", 14, ACCENT, True)
+    _text(s, .8, 6.35, 11.5, .34, "Synthetic challenge outcomes | external JMP/WHO context | hypothetical facility inputs", 10, RED, True)
+
+    s = _slide_base(prs, 2, "The operating challenge")
+    _slide_title(s, "Decision-makers face connected pressures", "Capacity, access and essential resources must be managed together - with evidence people can trust")
+    for i, (label, detail, color) in enumerate([
+        ("Capacity pressure", "ICU strain and constrained throughput", RED),
+        ("Access delays", "Elective waits rose in the scenario", AMBER),
+        ("Supply continuity", "Stock, demand and lead-time blind spots", ACCENT),
+        ("Avoidable resource use", "Waste and utilities need local measurement", GREEN),
+    ]):
+        x = .72 + i * 3.13
+        card = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(2.25), Inches(2.82), Inches(2.05))
+        card.fill.solid(); card.fill.fore_color.rgb = _ppt_color(WHITE); card.line.color.rgb = _ppt_color("D7E2E8")
+        _text(s, x + .18, 2.55, 2.45, .5, label, 16, color, True)
+        _text(s, x + .18, 3.2, 2.45, .84, detail, 12, SLATE)
+    _text(s, .9, 4.85, 11.6, .8, "The challenge dataset has no actual stock, procurement, admissions, waste-mass, water or energy records. The product combines synthetic analysis with transparent user-entered planning tools - not invented measurements.", 15, TEAL, True)
+    _text(s, .9, 6.0, 11.6, .35, "Source: official hackathon challenge brief; all challenge performance values are synthetic.", 9, MUTED)
+
+    s = _slide_base(prs, 3, "Evidence")
+    _slide_title(s, "The scenario shows persistent access pressure", "Fixed global results from verified synthetic outputs - not actual country performance")
+    _kpi(s, .68, 1.95, 2.9, f"+{e['icu_delta_pp']:.3f} pp", "Acute ICU occupancy", "vs pre-pandemic", RED)
+    _kpi(s, 3.83, 1.95, 2.9, f"+{e['wait_change_weeks']:.3f} weeks", "Elective waits", "2019 -> 2021", RED)
+    _kpi(s, 6.98, 1.95, 2.9, f"{e['strict_recovered']}/{e['country_count']}", "At/below 2019 baseline", "by 2024", AMBER)
+    cats = e["recovery"]["recovery_category"].value_counts()
+    _bar(s, 1.0, 4.05, 7.2, 1.8, ["Partial recovery", "Substantial recovery", "Worsened"], [cats.get("partial_recovery", 0), cats.get("substantial_recovery", 0), cats.get("worsened", 0)], 32, " countries", [AMBER, GREEN, RED])
+    _text(s, 8.75, 4.12, 3.6, 1.55, "Management implication\nReconcile local waiting lists and review pathway constraints with safety and quality safeguards.", 14, TEAL, True)
+    _text(s, .9, 6.2, 11.5, .35, "Country counts are integer counts; waits are equal-country means of regional medians, not pooled patient medians.", 9, MUTED)
+
+    s = _slide_base(prs, 4, "The product")
+    _slide_title(s, "One workflow from signal to accountable action", "Executive Overview keeps the evidence boundary visible before a user moves into planning")
+    s.shapes.add_picture(str(SCREENSHOTS / "executive_overview.png"), Inches(.72), Inches(1.72), width=Inches(7.65))
+    _text(s, 8.7, 1.95, 3.75, .45, "EXECUTIVE OVERVIEW", 11, ACCENT, True)
+    _text(s, 8.7, 2.45, 3.72, 1.18, "Start with the fixed synthetic-data findings, then move to a selected region, a bounded forecast, a facility scenario and a human-reviewed action.", 16, SLATE, True)
+    _text(s, 8.7, 4.0, 3.72, 1.18, "The application labels simulated challenge outcomes, external reference indicators and user-entered assumptions separately.", 13, TEAL)
+    _text(s, .9, 6.72, 11.5, .25, "Screenshot scenario: All countries | 2018-2024 | synthetic challenge view.", 8, MUTED)
+
+    s = _slide_base(prs, 5, "Predictive intelligence")
+    _slide_title(s, "A bounded forecast, shown in the application", "Capacity Early Warning makes the 2025 Q1 demonstration boundary explicit")
+    s.shapes.add_picture(str(SCREENSHOTS / "capacity_early_warning.png"), Inches(.72), Inches(1.72), width=Inches(7.38))
+    mt = e["model_test"]
+    _kpi(s, 8.45, 1.95, 3.9, f"{e['model_test_improvement_pct']:.3f}%", "MAE improvement", "vs persistence | held-out 2024", GREEN)
+    _text(s, 8.55, 3.52, 3.68, .98, f"Test MAE: Random Forest {mt['Random Forest']['mae_weeks']:.3f} weeks vs persistence {mt['Persistence']['mae_weeks']:.3f} weeks.", 12, SLATE, True)
+    top = e["rf_importance"].sort_values("mae_increase_mean", ascending=False).head(3)
+    top_names = ", ".join({"elective_wait_weeks": "current wait", "wait_lag_1": "recent wait history", "wait_mean_4q": "rolling wait mean"}.get(v, v) for v in top["feature"].tolist())
+    _text(s, 8.55, 4.72, 3.7, .82, f"Leading predictors: {top_names}.", 12, TEAL, True)
+    _text(s, .95, 6.72, 11.5, .25, "Train <=2022 | validate 2023 | test 2024 (n=848). Screenshot: France FRA-R01, 2024 Q4 -> 2025 Q1 demonstration; no observed 2025 target.", 8, RED, True)
+
+    s = _slide_base(prs, 6, "Sustainable operations")
+    _slide_title(s, "Resource and procurement results, kept in context", "The screenshots show illustrative app scenarios; the report's tested illustrations use different inputs")
+    s.shapes.add_picture(str(SCREENSHOTS / "resource_planner.png"), Inches(.55), Inches(1.58), width=Inches(5.95))
+    s.shapes.add_picture(str(SCREENSHOTS / "procurement_planner.png"), Inches(6.85), Inches(1.58), width=Inches(5.95))
+    _text(s, .65, 6.28, 5.8, .48, "APP SCREENSHOT | resource planner: 5,600 -> 5,000 bed-days; conditional factors are not supplied in the capture.", 8, TEAL, True)
+    _text(s, 6.95, 6.28, 5.75, .48, "APP SCREENSHOT | procurement planner: 250 usable units; 10.0 days cover; 275 reorder point; 75 projected at delivery.", 8, TEAL, True)
+    _text(s, .65, 6.85, 11.6, .22, "Scenario distinction: report illustration is 500 admissions, 5.0 -> 4.5 days (2,500 -> 2,250 bed-days; 25,000 L / 75 kg only with hypothetical factors); its high-risk inventory example is 45 units, 10/day, 5-day lead time (-5 projected).", 7, MUTED)
+
+    s = _slide_base(prs, 7, "From insight to impact")
+    _slide_title(s, "Make every signal actionable - and measurable", "Action Centre cards turn evidence into an accountable human review")
+    s.shapes.add_picture(str(SCREENSHOTS / "action_centre.png"), Inches(.45), Inches(1.58), width=Inches(7.05))
+    _text(s, 7.85, 1.95, 4.25, .42, "ACTION CENTRE", 11, ACCENT, True)
+    _text(s, 7.85, 2.48, 4.25, 1.24, "Priority, evidence, recommended investigation, responsible stakeholder, monitoring indicator and limitations are visible together.", 15, SLATE, True)
+    _text(s, 7.85, 4.15, 4.25, 1.12, "The screenshot shows Brazil as the automatically selected priority region for the latest Q4 scope. This dynamic selection is separate from the report's fixed global findings.", 12, TEAL)
+    _text(s, 7.85, 5.68, 4.25, .68, "Prompts support review; they do not authorize discharge, staffing or purchasing actions.", 11, RED, True)
+    _text(s, .85, 6.72, 11.5, .25, "Screenshot scenario: Brazil BRA-R03 | 2024 Q4 | synthetic fictional-region evidence.", 8, MUTED)
+
+    s = _slide_base(prs, 8, "Responsible implementation")
+    _text(s, .9, 1.5, 11.5, .65, "CareOptima AI", 18, ACCENT, True)
+    _text(s, .9, 2.2, 11.5, 1.2, "Better decisions begin\nwith better local evidence.", 32, TEAL, True)
+    _text(s, .95, 4.25, 11.3, .8, "Sponsor a focused validation pilot with clinical operations, pharmacy/procurement, analytics and sustainability owners.", 19, SLATE)
+    _text(s, .95, 5.35, 11.3, .75, "Establish trusted baselines. Test forecasts in shadow mode. Measure safety, access and resource outcomes. Keep people accountable.", 14, TEAL, True)
+    _text(s, .95, 6.35, 11.3, .32, "Synthetic challenge outcomes | real-world JMP/WHO references | hypothetical facility scenarios", 9, RED, True)
+    for slide, note in zip(prs.slides, notes):
+        slide.notes_slide.notes_text_frame.text = note
+    prs.save(PRESENTATIONS / "CareOptima_AI_pitch_deck.pptx")
+
+
 def _supporting_materials(e: dict[str, Any]) -> None:
     (REPORTS / "analytical_report.md").write_text(_markdown(e), encoding="utf-8")
     (PRESENTATIONS / "presentation_script.md").write_text(f"""# Five-minute presentation script
@@ -934,7 +1031,7 @@ The challenge is not one metric. It is capacity and access alongside supply cont
 In this scenario, acute-phase ICU occupancy rose {e['icu_delta_pp']:.3f} percentage points against the pre-pandemic phase. The equal-country mean of regional median elective waits increased {e['wait_change_weeks']:.3f} weeks from 2019 to 2021. By 2024, {e['strict_recovered']} of {e['country_count']} countries had returned to or below their own 2019 baseline; the recovery categories were {e['recovery_counts'].get('partial_recovery', 0)} partial, {e['recovery_counts'].get('substantial_recovery', 0)} substantial and {e['recovery_counts'].get('worsened', 0)} worsened. These are synthetic country-group summaries, not actual national outcomes or pooled patient waits. The management response is to reconcile local waiting lists and pathway constraints, with safety and quality controls.
 
 ### Slide 4 — The product journey (about 35 seconds)
-CareOptima takes a user from the Executive Overview into performance intelligence, then a selected-region forecast, a resource or procurement scenario, and finally structured management actions and a downloadable briefing. The Action Centre records priority, issue, evidence, action, owner, monitoring indicator and limitations. It is a workflow for making review accountable — not an automatic decision engine. The slide uses a labelled workflow diagram; before submission, insert a clean current screenshot from the running application.
+CareOptima takes a user from the Executive Overview into performance intelligence, then a selected-region forecast, a resource or procurement scenario, and finally structured management actions and a downloadable briefing. The Action Centre records priority, issue, evidence, action, owner, monitoring indicator and limitations. It is a workflow for making review accountable — not an automatic decision engine. Slide 4 uses the supplied Executive Overview application screenshot and labels its visible scenario separately from the report findings.
 
 ### Slide 5 — Predictive intelligence, honestly evaluated (about 45 seconds)
 The model predicts the next quarter’s elective wait for the same fictional region. We used a chronological split: train through 2022, choose between models on 2023 validation data, and evaluate once on the held-out 2024 period. The selected Random Forest achieved an MAE of {e['model_test']['Random Forest']['mae_weeks']:.3f} weeks, compared with {e['model_test']['Persistence']['mae_weeks']:.3f} for persistence — an {e['model_test_improvement_pct']:.3f}% reduction in test MAE. Current wait and recent wait history are the most influential predictors in validation permutation analysis. This is a modest improvement on known synthetic regions, not proof of generalization. The app’s 2025 Q1 view is a demonstration projection with no observed target in the supplied data.
@@ -1011,12 +1108,32 @@ CareOptima helps decision-makers ask better operational questions and make the r
 """, encoding="utf-8")
 
 
+def _remove_developer_placeholders() -> None:
+    """Keep generated speaker materials submission-facing, not build-facing."""
+    script_path = PRESENTATIONS / "presentation_script.md"
+    script = script_path.read_text(encoding="utf-8")
+    script = script.replace(
+        "Slide 4 uses the supplied Executive Overview application screenshot; the visible scenario is labelled separately from the report findings.",
+        "The slide uses the supplied Executive Overview application screenshot; the visible scenario is labelled separately from the report findings.",
+    )
+    script_path.write_text(script, encoding="utf-8")
+
+    checklist_path = PRESENTATIONS / "submission_checklist.md"
+    checklist = checklist_path.read_text(encoding="utf-8")
+    checklist = checklist.replace(
+        "- [ ] Replace the labelled slide-4 workflow diagram with a clean, current application screenshot; do not use PDF print captures.",
+        "- [x] Embed the supplied final application screenshots on Slides 4-7; retain visible scenario labels and do not use PDF print captures.",
+    )
+    checklist_path.write_text(checklist, encoding="utf-8")
+
+
 def main() -> None:
     e = load_stage6_evidence()
     md = _markdown(e)
     _supporting_materials(e)
     _pdf(e, md)
     _pptx(e)
+    _remove_developer_placeholders()
     print(json.dumps({
         "report_markdown": str(REPORTS / "analytical_report.md"),
         "report_pdf": str(REPORTS / "analytical_report.pdf"),

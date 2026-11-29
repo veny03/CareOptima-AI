@@ -81,12 +81,18 @@ def test_generated_stage6_deliverables_exist_and_deck_has_eight_slides():
     assert len(deck.slides) == 8
     assert all(slide.notes_slide.notes_text_frame.text.strip() for slide in deck.slides)
     slide4 = " ".join(shape.text for shape in deck.slides[3].shapes if shape.has_text_frame)
-    assert "SCREENSHOT INSERTION REQUIRED" in slide4
+    assert "SCREENSHOT INSERTION REQUIRED" not in slide4
+    assert "EXECUTIVE OVERVIEW" in slide4
     slide5 = " ".join(shape.text for shape in deck.slides[4].shapes if shape.has_text_frame)
     assert "8.043%" in slide5
     assert "1.094" in slide5 and "1.006" in slide5
     slide6 = " ".join(shape.text for shape in deck.slides[5].shapes if shape.has_text_frame)
-    assert "25,000" in slide6 and "75 kg" in slide6
+    assert "5,600" in slide6 and "5,000" in slide6
+    assert "250 usable units" in slide6 and "2,500" in slide6 and "25,000" in slide6
+    slide7 = " ".join(shape.text for shape in deck.slides[6].shapes if shape.has_text_frame)
+    assert "ACTION CENTRE" in slide7
+    picture_count = sum(1 for slide in deck.slides for shape in slide.shapes if shape.shape_type == 13)
+    assert picture_count >= 5
     for filename in [
         "presentation_script.md",
         "demo_walkthrough.md",

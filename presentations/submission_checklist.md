@@ -3,7 +3,7 @@
 ## Deliverables
 - [ ] Open and proof the PDF analytical report; confirm synthetic-data and source labels.
 - [ ] Open the editable PPTX; confirm all 8 slides, metrics, charts, and footers render.
-- [ ] Replace the labelled slide-4 workflow diagram with a clean, current application screenshot; do not use PDF print captures.
+- [x] Embed the supplied final application screenshots on Slides 4-7; retain visible scenario labels and do not use PDF print captures.
 - [ ] Rehearse the presentation script and timed 3-minute demo; avoid unsupported impact claims.
 - [ ] Keep judge Q&A and evidence outputs available offline.
 - [ ] Confirm app launches locally from repository root with `.venv/Scripts/python.exe -m streamlit run app.py`.
