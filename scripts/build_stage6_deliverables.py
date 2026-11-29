@@ -964,10 +964,9 @@ def _presentation_pdf(e: dict[str, Any]) -> None:
         text(title, 42, 70, width - 84, 25, TEAL, True, 29)
         if subtitle:
             text(subtitle, 42, 108, width - 84, 11, SLATE, False, 14)
-        text(f"{number:02d} / 08", width - 82, height - 24, 48, 8, MUTED, True)
         c.setStrokeColor(colors.HexColor("#D7E2E8")); c.line(42, 28, width - 42, 28)
         text("Deliver more care. Waste fewer resources.", 42, height - 26, 260, 8, MUTED)
-        text(f"{number}", width - 58, height - 26, 20, 8, MUTED, True)
+        text(f"{number:02d} / 08", width - 82, height - 26, 48, 8, MUTED, True)
 
     def image(path: Path, x: float, top: float, w: float, h: float) -> None:
         c.drawImage(ImageReader(str(path)), x, height - top - h, width=w, height=h, preserveAspectRatio=True, anchor="c", mask="auto")
@@ -975,7 +974,7 @@ def _presentation_pdf(e: dict[str, Any]) -> None:
     # 1: Introduction
     slide(1, "Product introduction", "CapaciSus AI", "Healthcare Capacity & Sustainability Intelligence")
     text("Deliver more care.\nWaste fewer resources.", 54, 205, 520, 31, ACCENT, True, 38)
-    text("A human-centred decision-support product that turns healthcare operations signals into forecasts, bounded scenarios and accountable action.", 54, 330, 560, 16, SLATE, False, 22)
+    text("A human-centred decision-support product that turns healthcare operations signals into forecasts, practical scenarios and clear human review.", 54, 330, 560, 16, SLATE, False, 22)
     text("10ALYTICS GLOBAL HACKATHON  |  HEALTH TRACK · SDG 12", 54, 475, 600, 11, ACCENT, True)
     text("Synthetic challenge outcomes, real-world references and hypothetical facility inputs remain clearly separated.", 54, 535, 760, 10, RED, True)
     c.showPage()
@@ -988,7 +987,7 @@ def _presentation_pdf(e: dict[str, Any]) -> None:
         c.setFillColor(colors.white); c.roundRect(x, height - 270, 190, 105, 8, fill=1, stroke=0)
         text(label, x + 14, 205, 160, 14, color, True)
         text(detail, x + 14, 237, 160, 10, SLATE, False, 13)
-    text("The supplied challenge dataset does not contain measured stock, procurement, admissions, waste mass, water or energy records. CapaciSus AI makes the evidence boundary visible instead of inventing missing measurements.", 58, 355, 780, 15, TEAL, True, 20)
+    text("The supplied challenge dataset does not contain measured stock, procurement, admissions, waste mass, water or energy records. CapaciSus AI shows what is known and what still needs local data.", 58, 355, 780, 15, TEAL, True, 20)
     c.showPage()
 
     # 3: Evidence
@@ -1005,11 +1004,17 @@ def _presentation_pdf(e: dict[str, Any]) -> None:
     c.showPage()
 
     # 4: Solution screenshot
-    slide(4, "The solution", "One workflow from signal to accountable action", "Executive Overview keeps the evidence boundary visible before a user moves into planning.")
+    slide(4, "The solution", "One workflow from signal to clear human review", "The Executive Overview leads into six application workspaces.")
     image(SCREENSHOTS / "executive_overview.png", 42, 145, 520, 320)
-    text("EXECUTIVE OVERVIEW", 600, 185, 260, 11, ACCENT, True)
-    text("Select a scope, understand pressure, review a bounded forecast, test a facility scenario, assign an owner and download the briefing.", 600, 225, 300, 15, SLATE, True, 21)
-    text("The application labels simulated challenge outcomes, external reference indicators and user-entered assumptions separately.", 600, 350, 300, 12, TEAL, False, 17)
+    text("SIX APPLICATION WORKSPACES", 600, 185, 300, 11, ACCENT, True)
+    workspace_rows = [("Executive Overview", "Healthcare Performance"), ("Capacity Early Warning", "Sustainability Intelligence"), ("Resource & Procurement", "Action Centre")]
+    for row_no, pair in enumerate(workspace_rows):
+        for col_no, label in enumerate(pair):
+            x = 600 + col_no * 155
+            y = 225 + row_no * 78
+            c.setFillColor(colors.HexColor("#EAF3F2")); c.roundRect(x, height - y - 48, 140, 48, 6, fill=1, stroke=0)
+            text(label, x + 8, y + 15, 124, 9, TEAL, True, 11)
+    text("The app labels simulated results, external references and user-entered assumptions separately.", 600, 475, 300, 11, TEAL, False, 15)
     text("Screenshot scenario: All countries | 2018–2024 | synthetic challenge view", 42, 500, 800, 9, MUTED)
     c.showPage()
 
@@ -1027,13 +1032,17 @@ def _presentation_pdf(e: dict[str, Any]) -> None:
 
     # 6: Innovation
     slide(6, "Our innovation", "250 released bed-days, two alternative uses", "Illustrative calculator outputs make the decision trade-off explicit.")
-    image(SCREENSHOTS / "resource_planner.png", 42, 145, 480, 310)
-    text("CAPACITY REUSE", 575, 185, 230, 11, TEAL, True)
-    text("55 theoretical additional episodes", 575, 220, 300, 21, TEAL, True)
-    text("OR", 575, 285, 60, 12, MUTED, True)
-    text("RESOURCE AVOIDANCE", 575, 325, 260, 11, ACCENT, True)
-    text("25,000 litres of water\n75 kg of waste", 575, 365, 300, 21, ACCENT, True, 27)
-    text("The resource figures use explicitly hypothetical 100 L and 0.3 kg factors per released bed-day. They are not measured savings or WHO rates. Do not add the alternatives.", 575, 455, 300, 12, RED, True, 17)
+    text("TESTED CALCULATOR SCENARIO", 58, 175, 780, 11, ACCENT, True)
+    text("500 admissions  |  average stay 5.0 → 4.5 days", 58, 210, 780, 20, TEAL, True)
+    text("250 released bed-days", 58, 255, 780, 29, TEAL, True)
+    text("CAPACITY REUSE", 58, 315, 350, 11, TEAL, True)
+    text("55 theoretical additional episodes", 58, 350, 390, 21, TEAL, True)
+    text("OR — not both", 58, 405, 180, 12, MUTED, True)
+    text("POTENTIAL RESOURCE AVOIDANCE", 58, 440, 390, 11, ACCENT, True)
+    text("25,000 litres of water\n75 kg of waste", 58, 475, 390, 21, ACCENT, True, 27)
+    text("Fixed admissions with hypothetical 100 L water and 0.3 kg waste factors per released bed-day. These are not measured savings or WHO rates.", 500, 300, 350, 13, SLATE, True, 18)
+    text("Choose one pathway; do not add the alternatives. The capacity figure is not a discharge recommendation.", 500, 385, 350, 12, RED, True, 17)
+    text("The supplied Resource Planner screenshot shows a different 5,600-to-5,000 example, so it is not used here.", 500, 465, 350, 10, MUTED, True, 14)
     c.showPage()
 
     # 7: Action
@@ -1070,7 +1079,7 @@ def _pptx(e: dict[str, Any]) -> None:
         "Source: verified processed analytical outputs. Results are synthetic, country-level averages of regional observations and not actual country or provider outcomes.",
         "Screenshot source: assets/screenshots/executive_overview.png. Scenario shown is All countries, 2018-2024; it is a product view, not a new analytical result.",
         "Screenshot source: assets/screenshots/capacity_early_warning.png. France FRA-R01, 2024 Q4 to 2025 Q1 demonstration. Train through 2022, validate 2023, test 2024.",
-        "Screenshot sources: assets/screenshots/resource_planner.png and procurement_planner.png. Their displayed scenarios differ from the report's tested illustrations; captions identify the visible values.",
+        "Slide 6 uses a clean scenario panel rather than the supplied Resource Planner capture because that capture shows a different 5,600-to-5,000 bed-day example. The tested illustration is 500 admissions, LOS 5.0 to 4.5 days, and 250 released bed-days.",
         "Screenshot source: assets/screenshots/action_centre.png. Brazil BRA-R03 is the automatically selected priority region in the captured latest-Q4 view; this is separate from fixed global report findings.",
         "Close: sponsor local validation with responsible clinical, operations, procurement, analytics and sustainability owners. Maintain human review and appropriate source attribution.",
     ]
@@ -1109,11 +1118,17 @@ def _pptx(e: dict[str, Any]) -> None:
     _text(s, .9, 6.2, 11.5, .35, "Country counts are integer counts; waits are equal-country means of regional medians, not pooled patient medians.", 9, MUTED)
 
     s = _slide_base(prs, 4, "The product")
-    _slide_title(s, "One workflow from signal to accountable action", "Executive Overview keeps the evidence boundary visible before a user moves into planning")
+    _slide_title(s, "One workflow from signal to clear human review", "The Executive Overview leads into six application workspaces")
     s.shapes.add_picture(str(SCREENSHOTS / "executive_overview.png"), Inches(.72), Inches(1.72), width=Inches(7.65))
-    _text(s, 8.7, 1.95, 3.75, .45, "EXECUTIVE OVERVIEW", 11, ACCENT, True)
-    _text(s, 8.7, 2.45, 3.72, 1.18, "Start with the fixed synthetic-data findings, then move to a selected region, a bounded forecast, a facility scenario and a human-reviewed action.", 16, SLATE, True)
-    _text(s, 8.7, 4.0, 3.72, 1.18, "The application labels simulated challenge outcomes, external reference indicators and user-entered assumptions separately.", 13, TEAL)
+    _text(s, 8.7, 1.95, 3.75, .35, "SIX APPLICATION WORKSPACES", 10, ACCENT, True)
+    workspaces = ["Executive Overview", "Healthcare Performance", "Capacity Early Warning", "Sustainability Intelligence", "Resource & Procurement", "Action Centre"]
+    for i, label in enumerate(workspaces):
+        col, row = i % 2, i // 2
+        x, y = 8.7 + col * 1.92, 2.45 + row * 1.0
+        box = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(y), Inches(1.72), Inches(.72))
+        box.fill.solid(); box.fill.fore_color.rgb = _ppt_color(PALE); box.line.color.rgb = _ppt_color("D7E2E8")
+        _text(s, x + .06, y + .12, 1.6, .47, label, 9, TEAL, True, PP_ALIGN.CENTER)
+    _text(s, 8.7, 5.75, 3.75, .72, "The app keeps simulated results, external references and user-entered assumptions clearly labelled.", 11, SLATE)
     _text(s, .9, 6.72, 11.5, .25, "Screenshot scenario: All countries | 2018-2024 | synthetic challenge view.", 8, MUTED)
 
     s = _slide_base(prs, 5, "Predictive intelligence")
@@ -1128,14 +1143,16 @@ def _pptx(e: dict[str, Any]) -> None:
 
     s = _slide_base(prs, 6, "Sustainable operations")
     _slide_title(s, "Our innovation: one capacity decision, two alternatives", "A tested calculator makes the trade-off visible without claiming measured savings")
-    s.shapes.add_picture(str(SCREENSHOTS / "resource_planner.png"), Inches(.55), Inches(1.55), width=Inches(6.1))
-    _text(s, .78, 6.05, 5.8, .32, "APPLICATION VIEW | Resource Planner screenshot: 5,600 -> 5,000 illustrative bed-days.", 8, TEAL, True)
-    _kpi(s, 7.0, 1.92, 2.45, "55", "Theoretical episodes", "capacity reuse", TEAL)
-    _kpi(s, 9.75, 1.92, 2.45, "25,000 L", "Potential water avoidance", "hypothetical factor", ACCENT)
-    _kpi(s, 7.0, 3.35, 2.45, "75 kg", "Potential waste avoidance", "hypothetical factor", ACCENT)
-    _text(s, 9.75, 3.52, 2.45, .9, "250 released bed-days\nfrom 500 admissions\nwith LOS 5.0 -> 4.5 days", 12, SLATE, True)
-    _text(s, 7.0, 4.85, 5.15, .9, "OR — not both: reuse capacity for theoretical additional episodes, or estimate fixed-admission resource avoidance using explicitly entered 100 L and 0.3 kg per bed-day factors.", 12, TEAL, True)
-    _text(s, 7.0, 6.05, 5.15, .46, "The figures are hypothetical calculator outputs, not WHO rates, measured savings or a discharge recommendation. Procurement screening remains a separate scenario.", 9, RED, True)
+    _text(s, .8, 1.95, 5.8, .35, "TESTED CALCULATOR SCENARIO", 11, ACCENT, True)
+    _text(s, .8, 2.45, 5.8, .65, "500 admissions  |  average stay 5.0 → 4.5 days", 20, TEAL, True)
+    _text(s, .8, 3.35, 5.8, .6, "250 released bed-days", 27, TEAL, True)
+    _text(s, .8, 4.02, 5.8, .3, "Potential capacity reuse", 11, SLATE, True)
+    _text(s, .8, 4.45, 5.8, .6, "55 theoretical additional episodes", 19, TEAL, True)
+    _text(s, 7.0, 1.95, 5.15, .35, "OR — POTENTIAL RESOURCE AVOIDANCE", 11, ACCENT, True)
+    _text(s, 7.0, 2.45, 5.15, .7, "25,000 litres of water\n75 kg of waste", 23, ACCENT, True, PP_ALIGN.CENTER)
+    _text(s, 7.0, 3.55, 5.15, .85, "Fixed admissions and hypothetical factors of 100 L water and 0.3 kg waste per released bed-day.", 12, SLATE, False, PP_ALIGN.CENTER)
+    _text(s, 7.0, 4.75, 5.15, .75, "Choose one pathway — do not add the alternatives. These are hypothetical calculator outputs, not measured savings, WHO rates or a discharge recommendation.", 11, RED, True, PP_ALIGN.CENTER)
+    _text(s, .8, 6.1, 11.4, .38, "The supplied Resource Planner screenshot shows a different 5,600-to-5,000 example, so it is not used here.", 9, MUTED, True, PP_ALIGN.CENTER)
 
     s = _slide_base(prs, 7, "From insight to impact")
     _slide_title(s, "Make every signal actionable - and measurable", "Action Centre cards turn evidence into an accountable human review")
