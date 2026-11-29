@@ -17,6 +17,12 @@ def test_report_headlines_match_verified_outputs():
     assert round(evidence["model_test_improvement_pct"], 3) == 8.043
 
 
+def test_generated_report_uses_corrected_recovery_statement():
+    report = (ROOT / "reports" / "analytical_report.md").read_text(encoding="utf-8")
+    assert "None of the 32 simulated countries returned to or below their 2019 elective waiting-time baseline by 2024." in report
+    assert "had not strictly returned" not in report
+
+
 def test_capacity_example_uses_existing_calculator_with_no_resource_factors():
     result = load_stage6_evidence()["capacity_example"]
     assert result["baseline_occupied_bed_days"] == 2500
@@ -88,7 +94,9 @@ def test_generated_stage6_deliverables_exist_and_deck_has_eight_slides():
     assert "1.094" in slide5 and "1.006" in slide5
     slide6 = " ".join(shape.text for shape in deck.slides[5].shapes if shape.has_text_frame)
     assert "5,600" in slide6 and "5,000" in slide6
-    assert "250 usable units" in slide6 and "2,500" in slide6 and "25,000" in slide6
+    assert "250 units" in slide6 and "25,000" in slide6 and "75 kg" in slide6
+    slide1 = " ".join(shape.text for shape in deck.slides[0].shapes if shape.has_text_frame)
+    assert "CareOptima AI" in slide1 and "Deliver more care." in slide1
     slide7 = " ".join(shape.text for shape in deck.slides[6].shapes if shape.has_text_frame)
     assert "ACTION CENTRE" in slide7
     picture_count = sum(1 for slide in deck.slides for shape in slide.shapes if shape.shape_type == 13)

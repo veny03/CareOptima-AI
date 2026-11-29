@@ -2,7 +2,7 @@
 
 1. **Are these actual country or hospital outcomes?** No. All health performance, workforce and spend values and fictional subnational regions are synthetic. Country names/metadata provide scenario context only; see `reports/data_audit.json` and the official data dictionary.
 2. **How much did acute ICU occupancy change?** +10.152 percentage points, computed as equal-country means after equal regional averaging, acute pandemic vs pre-pandemic. It is ICU-only, not general inpatient occupancy.
-3. **What happened to elective waits?** The equal-country mean of regional median waits increased 8.277 weeks from 2019 to 2021. By 2024, 0/32 countries had returned to or below their 2019 equal-region mean. These are not pooled patient medians or real country results.
+3. **What happened to elective waits?** The equal-country mean of regional median waits increased 8.277 weeks from 2019 to 2021. None of the 32 simulated countries returned to or below their 2019 elective waiting-time baseline by 2024. These are not pooled patient medians or real country results.
 4. **Does the model beat a baseline?** Yes, for the held-out 2024 test: selected Random Forest MAE 1.006 weeks vs persistence 1.094; improvement 8.043% (n=848). Selection occurred using 2023 validation MAE. This is known-region synthetic evaluation, not unseen-country validation.
 5. **Is the 2025 projection accurate?** There is no observed 2025 Q1 target in this dataset to test it against. It is a demonstration projection from 2024 Q4, not a live forecast.
 6. **How does this measure waste reduction?** It does not measure it. No actual waste mass, water/energy consumption, procurement, or stock transactions exist in the challenge data. Scenario outputs require user-entered facility factors.

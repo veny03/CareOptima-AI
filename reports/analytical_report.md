@@ -19,7 +19,7 @@ Use the application as a **human-reviewed investigation and planning aid**: prio
 ### Four verified findings
 1. **ICU occupancy rose by 10.152 percentage points** from the pre-pandemic to acute-pandemic phase. This is an equal-country average of regional means in the synthetic data; ICU occupancy is not general-bed occupancy.
 2. **Average regional median elective waits increased by 8.277 weeks** between 2019 and 2021 (9.433 to 17.710 weeks). This is not a pooled patient median.
-3. **0 of 32 countries returned to or below** their equal-region mean 2019 wait baseline by 2024. The analytical categories were 26 partial, 5 substantial and 1 worsened. These are synthetic comparisons, not actual country outcomes.
+3. **None of the 32 simulated countries returned to or below their 2019 elective waiting-time baseline by 2024.** The analytical categories were 26 partial, 5 substantial and 1 worsened. These are synthetic comparisons, not actual country outcomes.
 4. The validation-selected **Random Forest** reduced held-out 2024 MAE by **8.043%** versus persistence (1.006 vs 1.094 weeks; n=848). The evaluation covers later quarters in known fictional regions; it is not a live 2026 forecast.
 
 The overview values above are fixed global analytical results. Country/region filters in the application change selected-scope views, but not held-out model metrics or external JMP references.
