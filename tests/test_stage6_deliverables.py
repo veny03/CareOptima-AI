@@ -26,6 +26,32 @@ def test_capacity_example_uses_existing_calculator_with_no_resource_factors():
     assert result["potential_water_avoided_litres_fixed_admissions"] == 0
 
 
+def test_similarity_count_uses_documented_distance_from_equal_country_mean():
+    evidence = load_stage6_evidence()
+    assert evidence["similar_wait_countries"] == 5
+    report = (ROOT / "reports" / "analytical_report.md").read_text(encoding="utf-8")
+    assert "5/32 countries" in report
+    assert "Stage 3 finding of 0/32" in report
+    assert "absolute difference" in report
+
+
+def test_alternative_resource_avoidance_is_calculated_by_existing_function():
+    result = load_stage6_evidence()["capacity_avoidance_example"]
+    assert result["bed_days_released"] == 250
+    assert result["potential_water_avoided_litres_fixed_admissions"] == 25_000
+    assert result["potential_waste_avoided_kg_fixed_admissions"] == 75
+    assert result["resource_factors_user_entered"] is True
+
+
+def test_capacity_strain_phase_summary_weights_countries_equally():
+    import pandas as pd
+
+    evidence = load_stage6_evidence()
+    country_phase = pd.read_csv(ROOT / "data" / "processed" / "capacity_country_phase.csv")
+    expected = country_phase.groupby("pandemic_phase")["capacity_strain_index"].mean()
+    assert evidence["capacity_phase"].equals(expected.reindex(evidence["capacity_phase"].index))
+
+
 def test_inventory_illustrations_compute_low_and_high_review_cases():
     evidence = load_stage6_evidence()
     low, high = evidence["inventory_low"], evidence["inventory_high"]
@@ -53,6 +79,14 @@ def test_generated_stage6_deliverables_exist_and_deck_has_eight_slides():
     assert (reports / "analytical_report.md").stat().st_size > 5000
     deck = Presentation(presentation / "CareOptima_AI_pitch_deck.pptx")
     assert len(deck.slides) == 8
+    assert all(slide.notes_slide.notes_text_frame.text.strip() for slide in deck.slides)
+    slide4 = " ".join(shape.text for shape in deck.slides[3].shapes if shape.has_text_frame)
+    assert "SCREENSHOT INSERTION REQUIRED" in slide4
+    slide5 = " ".join(shape.text for shape in deck.slides[4].shapes if shape.has_text_frame)
+    assert "8.043%" in slide5
+    assert "1.094" in slide5 and "1.006" in slide5
+    slide6 = " ".join(shape.text for shape in deck.slides[5].shapes if shape.has_text_frame)
+    assert "25,000" in slide6 and "75 kg" in slide6
     for filename in [
         "presentation_script.md",
         "demo_walkthrough.md",
@@ -60,3 +94,8 @@ def test_generated_stage6_deliverables_exist_and_deck_has_eight_slides():
         "submission_checklist.md",
     ]:
         assert (presentation / filename).is_file()
+    walkthrough = (presentation / "demo_walkthrough.md").read_text(encoding="utf-8")
+    assert "projected stock before delivery **−5**" in walkthrough
+    assert "Potential expiry exposure **10 units / $20**" in walkthrough
+    assert "Tick **Provide water factor**" in walkthrough
+    assert "Download selected-scope management brief (Markdown)" in walkthrough

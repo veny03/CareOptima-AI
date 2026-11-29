@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -40,6 +41,7 @@ from reportlab.platypus import (
     Table,
     TableStyle,
 )
+from reportlab.lib.utils import simpleSplit
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -103,6 +105,12 @@ def load_stage6_evidence() -> dict[str, Any]:
     burnout_peer = _csv("uk_vs_high_income_burnout.csv")
     nordic = _csv("nordic_wait_quarterly.csv")
     wait_country = _csv("wait_2019_2021.csv")
+    capacity_country_phase = _csv("capacity_country_phase.csv")
+    capacity_phase = capacity_country_phase.groupby("pandemic_phase", sort=False)["capacity_strain_index"].mean()
+    capacity_index = _csv("capacity_index.csv")
+    resource_correlations = _csv("resource_correlations.csv")
+    region_year_correlations = _csv("region_year_correlations.csv")
+    rf_importance = _csv("random_forest_permutation_importance_validation.csv")
     jmp = _csv("jmp_global_2025.csv")
     jmp_coverage = _json("reports/external_data_audit.json")["domain_coverage"]
     who = _csv("who_waste_reference.csv")
@@ -114,6 +122,13 @@ def load_stage6_evidence() -> dict[str, Any]:
         annual_admissions=500,
         current_los_days=5.0,
         proposed_los_days=4.5,
+    )
+    capacity_avoidance = calculate_capacity_scenario(
+        annual_admissions=500,
+        current_los_days=5.0,
+        proposed_los_days=4.5,
+        water_litres_per_bed_day=100,
+        waste_kg_per_bed_day=0.3,
     )
     inventory_low = calculate_inventory_scenario(
         "Illustrative essential supply", 140, 10, 5, 20, 2,
@@ -157,6 +172,16 @@ def load_stage6_evidence() -> dict[str, Any]:
         "burnout_peer": burnout_peer,
         "nordic": nordic,
         "similar_wait_countries": int((wait_country["change_2019_to_2021_weeks"].sub(wait_change).abs() <= 1).sum()),
+        "capacity_phase": capacity_phase,
+        "capacity_baseline_median": float(capacity_index.loc[capacity_index["pandemic_phase"].eq("Pre-Pandemic"), "capacity_strain_index"].median()),
+        "resource_correlations": resource_correlations,
+        "region_year_correlations": region_year_correlations,
+        "rf_importance": rf_importance,
+        "capacity_phase": capacity_phase,
+        "capacity_baseline_median": float(capacity_index.loc[capacity_index["pandemic_phase"].eq("Pre-Pandemic"), "capacity_strain_index"].median()),
+        "resource_correlations": resource_correlations,
+        "region_year_correlations": region_year_correlations,
+        "rf_importance": rf_importance,
         "jmp": jmp,
         "jmp_coverage": jmp_coverage,
         "who": who,
@@ -166,6 +191,8 @@ def load_stage6_evidence() -> dict[str, Any]:
         "data_audit": _json("reports/data_audit.json"),
         "external_audit": _json("reports/external_data_audit.json"),
         "capacity_example": capacity,
+        "capacity_avoidance_example": capacity_avoidance,
+        "capacity_avoidance_example": capacity_avoidance,
         "inventory_low": inventory_low,
         "inventory_high": inventory_high,
     }
@@ -202,10 +229,16 @@ def _markdown(e: dict[str, Any]) -> str:
     )
     return f"""# CareOptima AI — Healthcare capacity, supplies and sustainability
 
-**Board analytical report | 28 November 2026**  
+**Board analytical report | 29 November 2026**
+
 *Deliver more care. Waste fewer resources.*
 
 > **Data boundary.** The 2018–2024 performance, workforce and spending values and all named health-system regions are synthetic hackathon scenario data, not actual country or provider outcomes. JMP and WHO figures below are real-world external references and remain separate. Forecasts refer to a synthetic 2025 Q1 target. Calculator examples are hypothetical facility inputs, not observed effects.
+
+### Dataset and analytical design
+The synthetic challenge tables follow a star schema: country (32 rows), date (28 quarters), fictional health system (212 regions), quarterly health performance (5,936 region-quarter rows, 2018 Q1–2024 Q4), and workforce (1,484 region-year observations, annual Q4). Both facts link many-to-one to region, country and date. Workforce remains at annual survey grain; it is not replicated as four quarterly measurements. Analysis joins validated facts separately, aggregates quarterly performance to region-year only for matched annual workforce comparisons, and aggregates regions within each country before equal-country comparisons. Elective waits are means of regional medians, not pooled patient medians. No supply, procurement, waste mass, water or energy consumption observations are present.
+
+**Capacity Strain Index (synthetic derived measure).** ICU occupancy, elective wait and ED four-hour performance are each ranked against pooled pre-pandemic region-quarter observations (2018 Q1–2020 Q1) using empirical midrank percentiles; the ED component is reversed so higher scores mean more strain. The three component percentiles are equally weighted and averaged; no weights are renormalized when an input is missing. The phase mean score was {e['capacity_phase'].get('Pre-Pandemic', float('nan')):.1f} pre-pandemic, {e['capacity_phase'].get('Acute Pandemic', float('nan')):.1f} acute, {e['capacity_phase'].get('Recovery', float('nan')):.1f} recovery and {e['capacity_phase'].get('Post-Pandemic', float('nan')):.1f} post-pandemic. Country means first average their regions; the reported phase comparison then weights countries equally. This relative composite is not bed occupancy, an absolute capacity estimate or a clinical threshold.
 
 ## Executive decision
 
@@ -215,7 +248,7 @@ Use the application as a **human-reviewed investigation and planning aid**: prio
 ### Four verified findings
 1. **ICU occupancy rose by {e['icu_delta_pp']:.3f} percentage points** from the pre-pandemic to acute-pandemic phase. This is an equal-country average of regional means in the synthetic data; ICU occupancy is not general-bed occupancy.
 2. **Average regional median elective waits increased by {e['wait_change_weeks']:.3f} weeks** between 2019 and 2021 ({e['wait_2019_weeks']:.3f} to {e['wait_2021_weeks']:.3f} weeks). This is not a pooled patient median.
-3. **{e['strict_recovered']} of {e['country_count']} countries** had an equal-region mean 2024 wait at or below its 2019 baseline. The analytical categories were {e['recovery_counts'].get('partial_recovery', 0)} partial, {e['recovery_counts'].get('substantial_recovery', 0)} substantial and {e['recovery_counts'].get('worsened', 0)} worsened. These are synthetic comparisons, not actual country outcomes.
+3. **{e['strict_recovered']} of {e['country_count']} countries returned to or below** their equal-region mean 2019 wait baseline by 2024. The analytical categories were {e['recovery_counts'].get('partial_recovery', 0)} partial, {e['recovery_counts'].get('substantial_recovery', 0)} substantial and {e['recovery_counts'].get('worsened', 0)} worsened. These are synthetic comparisons, not actual country outcomes.
 4. The validation-selected **{s}** reduced held-out 2024 MAE by **{e['model_test_improvement_pct']:.3f}%** versus persistence ({m['mae_weeks']:.3f} vs {p['mae_weeks']:.3f} weeks; n={m['n']}). The evaluation covers later quarters in known fictional regions; it is not a live 2026 forecast.
 
 The overview values above are fixed global analytical results. Country/region filters in the application change selected-scope views, but not held-out model metrics or external JMP references.
@@ -228,7 +261,9 @@ During the acute-pandemic phase, mean synthetic ICU occupancy was {e['acute']['i
 **Operational interpretation:** use the app’s ICU, ED and elective signals to focus local review—not to infer ward capacity, clinical harm or causal pandemic effects. Confirm demand, case mix, staffing and safe capacity using provider records.
 
 ### 2. Elective access and recovery
-The global equal-country mean of country-level regional median waits increased from **{e['wait_2019_weeks']:.3f} weeks (2019)** to **{e['wait_2021_weeks']:.3f} weeks (2021)**, then the country recovery file records {e['strict_recovered']}/{e['country_count']} strictly back at the 2019 mean in 2024. Recovery is calculated as (2021–2024)/(2021–2019); categories are analytical conventions, not service standards. The UK synthetic 2024 wait mean is {e['uk_2024_gap_weeks']:.3f} weeks above its own 2019 baseline. Germany is {e['germany_2024_gap_weeks']:.3f} weeks above baseline, still not meeting the strict ≤2019 test. Neither represents a real national waiting list.
+The global equal-country mean of country-level regional median waits increased from **{e['wait_2019_weeks']:.3f} weeks (2019)** to **{e['wait_2021_weeks']:.3f} weeks (2021)**, then the country recovery file records {e['strict_recovered']}/{e['country_count']} countries returned to or below the 2019 mean in 2024. Recovery is calculated as (2021–2024)/(2021–2019); categories are analytical conventions, not service standards. The UK synthetic 2024 wait mean is {e['uk_2024_gap_weeks']:.3f} weeks above its own 2019 baseline. Germany is {e['germany_2024_gap_weeks']:.3f} weeks above baseline, still not meeting the strict ≤2019 test. Neither represents a real national waiting list.
+
+**Similarity convention reconciliation.** The official challenge asks how many countries moved by a similar amount without prescribing a numerical tolerance. We use the transparent convention proposed in `METHODOLOGY.md`: absolute difference between a country’s 2019–2021 change and the equal-country mean change is no more than one week. Recomputed from `wait_2019_2021.csv`, this is **{e['similar_wait_countries']}/{e['country_count']} countries**. The Stage 3 finding of 0/32 instead counted countries whose absolute change itself was ≤1 week, a different comparator; it did not implement the documented similarity question. This report corrects that interpretation and keeps the original Stage 3 artifact intact.
 
 **Operational interpretation:** use country/region trajectories to select questions for local waiting-list validation and pathway review. The average of regional medians is not a pooled patient median and has no patient-level denominator.
 
@@ -242,6 +277,8 @@ The analysis includes WHO-region time series for synthetic recorded cardiovascul
 
 ### 5. Forecast evidence
 Prediction unit: one fictional region-quarter, predicting that same region’s next consecutive quarter median elective wait. Split chronologically by target year: train through 2022 (n={e['model_split_counts']['train']}), validation 2023 (n={e['model_split_counts']['validation']}) and held-out test 2024 (n={e['model_split_counts']['test']}). Features use only values available at origin; workforce observations are strictly earlier than the origin. {s} was selected using validation MAE, then evaluated after refit on train + validation. Test MAE/RMSE are **{m['mae_weeks']:.3f}/{m['rmse_weeks']:.3f} weeks**, versus persistence **{p['mae_weeks']:.3f}/{p['rmse_weeks']:.3f} weeks** (test R² {m['r2']:.3f}). Capacity Early Warning uses a complete held-out actual-versus-predicted scatter and a chronological actual/predicted line for one selected region, avoiding connections across regions within a quarter. The 2025 Q1 demonstration forecast has no realized target for comparison. Risk cutoffs are relative training-distribution rules, not clinical standards; residual bounds are heuristic, not calibrated intervals.
+
+Validation permutation importance ranked current-quarter elective wait, recent wait history and rolling wait mean as the strongest Random Forest predictors. These are model diagnostics on synthetic validation data, not causal drivers or levers; feature importance can reflect correlation, and the model’s known-region test does not establish transfer to new providers or countries.
 
 ### 6. SDG 12: real-world sustainability context and data gaps
 The JMP 2025 global healthcare-facility estimates are **service availability**, not waste generated, resource consumption or environmental impact:
@@ -266,7 +303,9 @@ WHO’s {e['who'].set_index('reference_id').loc['waste_general_share','publicati
 
 **Capacity calculator example.** The tested calculator receives hypothetical inputs of 500 annual admissions, current stay 5.0 days and proposed stay 4.5 days. It computes {e['capacity_example']['baseline_occupied_bed_days']:,.0f} baseline bed-days, {e['capacity_example']['proposed_occupied_bed_days_fixed_admissions']:,.0f} proposed fixed-admission bed-days, **{e['capacity_example']['bed_days_released']:,.0f} bed-days released** ({e['capacity_example']['equivalent_full_year_beds']:.3f} bed-years), and a theoretical {e['capacity_example']['theoretical_additional_episodes']} additional episodes if released capacity is redeployed at 4.5 days each. No bed-day release is a safe discharge recommendation. The optional water, energy, waste and variable-cost factors were not supplied; their zero defaults are **not** measured zero use/savings. Fixed-admission avoided consumption and redeployed capacity are distinct alternatives.
 
-**Inventory calculator examples.** Both illustrative cases use constant demand of 10 units/day, 5-day lead time, 20-unit safety stock and $2/unit. In a low-risk hypothetical input (stock 140), coverage is {e['inventory_low']['coverage_days']:.1f} days; projected stock before delivery is {e['inventory_low']['projected_stock_before_delivery_units']:.0f}; the configured 70-unit reorder point does not trigger. In a high-risk input (stock 45), coverage is {e['inventory_high']['coverage_days']:.1f} days; projected stock at delivery is {e['inventory_high']['projected_stock_before_delivery_units']:.0f}; the reorder point gap is {e['inventory_high']['reorder_point_gap_units']:.0f} units; and the entered expiry lot has {e['inventory_high']['potential_expiry_exposure_units']:.0f} units of potential expiry exposure under FEFO. These are computed through the app’s tested function, not real stockouts or an optimized order quantity. The simple model omits open orders, uncertainty, pack sizes and clinical criticality.
+**Alternative resource-avoidance illustration (hypothetical user-entered marginal factors).** Keeping the same 500 admissions and 5.0-to-4.5-day LOS scenario, applying 100 litres of potentially avoidable water and 0.3 kg of potentially avoidable waste per released bed-day yields **{e['capacity_avoidance_example']['potential_water_avoided_litres_fixed_admissions']:,.0f} litres and {e['capacity_avoidance_example']['potential_waste_avoided_kg_fixed_admissions']:,.1f} kg**, respectively, through the existing tested calculator. These are not WHO measurements or actual facility rates. This fixed-admission resource-avoidance case is an alternative to reusing 250 bed-days for 55 additional theoretical episodes; do not add both benefits or treat either as measured.
+
+**Inventory calculator examples.** Both illustrative cases use constant demand of 10 units/day, 5-day lead time, 20-unit safety stock and $2/unit. In a low-risk hypothetical input (stock 140), coverage is {e['inventory_low']['coverage_days']:.1f} days; projected stock before delivery is {e['inventory_low']['projected_stock_before_delivery_units']:.0f}; the configured 70-unit reorder point does not trigger. In a high-risk input (stock 45), coverage is {e['inventory_high']['coverage_days']:.1f} days against 5 lead-time days, demand before replenishment is 50 units, and **projected stock before delivery is −5 units**; the threshold is 70 units, 25 above current stock. This is a potential shortage before replenishment under the entered assumptions, not an observed stockout. Expiry calculation inputs are a 20-unit lot expiring in 1 day, zero earlier-expiring units, demand 10/day, $2/unit and FEFO with no replenishment. The calculator therefore returns 10 units ($20) of potential expiry exposure. This is not measured waste or an optimized order quantity; uncertainty, open orders, pack sizes and clinical criticality are omitted.
 
 ### Recommended management actions
 1. **Validate the signal before acting:** link selected synthetic performance views to local wait-list, activity, staffing, case-mix and safety measures.
@@ -274,6 +313,15 @@ WHO’s {e['who'].set_index('reference_id').loc['waste_general_share','publicati
 3. **Build an operational inventory baseline:** record usable stock, demand, supplier lead-time variability, outstanding orders, expiry, pack sizes and item criticality. Use pharmacist/procurement review and FEFO; do not make an automatic order from the calculator.
 4. **Measure sustainability at source:** capture waste by stream and mass, segregation, water and energy consumption, and procurement/expiry losses at facility level before estimating footprint or savings. Use JMP service coverage only as external context.
 5. **Keep humans accountable:** Action Centre cards expose priority, detected issue, evidence, action, owner, monitoring measure and limitation; recommendations are investigation prompts.
+
+| Priority | Accountable owner | Evidence-led next action | Monitoring indicator |
+|---|---|---|---|
+| 1 · Validate access and capacity signals | Regional operations lead + clinical governance | Reconcile local waits, activity, case mix and safe capacity; no discharge target | Wait distribution, activity, readmissions and safety outcomes |
+| 2 · Verify supply and expiry risk | Pharmacy / procurement lead | Check usable stock, open orders, supplier variability, pack sizes and FEFO lots | Days of cover, fill rate, stockout and expiry events |
+| 3 · Establish environmental baseline | Facility sustainability + estates | Measure waste by stream/mass, water and energy at facility level | kg waste and L/kWh per defined activity denominator |
+| 4 · Validate model locally | Analytics lead + service owner | Shadow-test across periods/sites against persistence; review subgroup errors | MAE, bias, subgroup error, calibration and override rate |
+
+**Scalability and local validation pathway:** map local definitions and governance; validate completeness and safety; shadow-test across multiple periods and sites; review subgroup errors and workflow fit with clinical, procurement and sustainability teams; only then consider a monitored pilot with human override, audit trail and stop criteria. No transfer beyond known synthetic regions has been established.
 
 ## Methods, reproducibility and limitations
 Data grain and definitions follow `docs/DATA_DICTIONARY.md`; all five challenge analysis areas follow `METHODOLOGY.md`. Country comparison convention is equal regional observations within country then equal-country weighting unless specified. Performance is quarterly; workforce is annual Q4. Waits are means of regional medians. Nominal annualized spend is neither inflation adjusted nor PPP. No records are invented or imputed for missing JMP estimates. Source audit and detailed outputs remain in `reports/`, `data/processed/` and `data/external/`.
@@ -296,13 +344,15 @@ class MiniBars(Flowable):
 
     def draw(self) -> None:
         c = self.canv
-        left, right = 145, self.width - 58
+        left, right = 192, self.width - 60
         row_h = self.height / max(len(self.values), 1)
         c.setFont("Care", 8)
         for i, (label, value) in enumerate(zip(self.labels, self.values)):
             y = self.height - (i + 1) * row_h + row_h * .25
             c.setFillColor(colors.HexColor("#475569"))
-            c.drawRightString(left - 8, y + 3, label[:28])
+            lines = simpleSplit(label, "Care", 7.4, left - 13)
+            for line_no, line in enumerate(lines[-2:]):
+                c.drawRightString(left - 8, y + 3 + (len(lines[-2:]) - line_no - 1) * 8, line)
             w = max(0, (right - left) * float(value) / self.max_value)
             c.setFillColor(colors.HexColor("#16877C" if i % 2 == 0 else "#103A43"))
             c.roundRect(left, y, w, row_h * .5, 3, fill=1, stroke=0)
@@ -388,10 +438,13 @@ def _pdf(e: dict[str, Any], md: str) -> None:
     styles.add(ParagraphStyle("H2Care", fontName="Care-Bold", fontSize=12, leading=16, textColor=colors.HexColor("#16877C"), spaceBefore=9, spaceAfter=5, keepWithNext=True))
     styles.add(ParagraphStyle("BodyCare", fontName="Care", fontSize=9.1, leading=13.2, textColor=colors.HexColor("#334155"), spaceAfter=6))
     styles.add(ParagraphStyle("SmallCare", fontName="Care", fontSize=7.6, leading=10.3, textColor=colors.HexColor("#475569"), spaceAfter=4))
+    styles.add(ParagraphStyle("CellCare", fontName="Care", fontSize=7.5, leading=9.4, textColor=colors.HexColor("#334155")))
+    styles.add(ParagraphStyle("CellHeadCare", fontName="Care-Bold", fontSize=7.5, leading=9.4, textColor=colors.white))
     styles.add(ParagraphStyle("Callout", fontName="Care-Bold", fontSize=10, leading=14, textColor=colors.HexColor("#103A43"), backColor=colors.HexColor("#EAF3F2"), borderPadding=9, spaceBefore=5, spaceAfter=8))
     story: list[Any] = []
 
     def p(text: str, style: str = "BodyCare"):
+        text = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r'<link href="\2" color="#16877C">\1</link>', text)
         story.append(Paragraph(text, styles[style]))
 
     def heading(text: str):
@@ -401,7 +454,11 @@ def _pdf(e: dict[str, Any], md: str) -> None:
         p(text, "H2Care")
 
     def table(rows, widths=None):
-        t = Table(rows, colWidths=widths, repeatRows=1, hAlign="LEFT")
+        wrapped = []
+        for row_index, row in enumerate(rows):
+            cell_style = "CellHeadCare" if row_index == 0 else "CellCare"
+            wrapped.append([cell if isinstance(cell, Flowable) else Paragraph(str(cell), styles[cell_style]) for cell in row])
+        t = Table(wrapped, colWidths=widths, repeatRows=1, hAlign="LEFT")
         t.setStyle(TableStyle([
             ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#103A43")),
             ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
@@ -424,7 +481,7 @@ def _pdf(e: dict[str, Any], md: str) -> None:
     p("CAREOPTIMA AI", "H2Care")
     p("Healthcare capacity,<br/>supplies &amp; sustainability", "Cover")
     p("Evidence-led analytical report for a regional health authority", "Deck")
-    p("Board decision support | 28 November 2026 | 2018–2024 scenario analysis", "SmallCare")
+    p("Board decision support | 29 November 2026 | 2018–2024 scenario analysis", "SmallCare")
     story.append(Spacer(1, 7 * mm))
     p("SYNTHETIC DATA — NOT ACTUAL COUNTRY PERFORMANCE", "Callout")
     p("Performance, workforce, spending and fictional regions are simulated for the hackathon. Real JMP/WHO references and hypothetical facility scenarios are kept separate. Forecasts are synthetic and stop at a 2025 Q1 demonstration target.")
@@ -439,6 +496,17 @@ def _pdf(e: dict[str, Any], md: str) -> None:
     p(f"2. The mean of regional median elective waits rose {e['wait_change_weeks']:.3f} weeks from 2019 to 2021.")
     p(f"3. {e['strict_recovered']}/{e['country_count']} countries had not strictly returned to or below their 2019 wait baseline by 2024.")
     p(f"4. Validation-selected {e['selected_model']} lowered held-out 2024 MAE {e['model_test_improvement_pct']:.3f}% vs persistence.")
+    story.append(PageBreak())
+
+    heading("Dataset, methods and capacity strain")
+    p("The synthetic challenge star schema contains country (32), date (28 quarters), health-system region (212), quarterly performance (5,936 region-quarter observations) and workforce (1,484 region-year Q4 observations). Fact tables link many-to-one to region, country and date; workforce is kept annual and is never expanded into four quarterly observations. For descriptive staff/performance relationships, quarterly performance is averaged to region-year and joined to the annual survey at matching grain. Country summaries average regional observations within country, then weight countries equally. Waits remain means of regional medians, not pooled patient medians.")
+    p("Capacity Strain Index methodology", "H2Care")
+    p("For each quarterly observation, ICU occupancy and elective wait are converted to empirical midrank percentiles against pooled pre-pandemic region-quarter observations (2018 Q1–2020 Q1); ED four-hour performance is reverse-ranked. The three equally weighted percentile scores are averaged. Missing components are not silently reweighted. This is a relative synthetic pressure index, not occupancy, an absolute bed shortage or a clinical threshold.")
+    phases = e["capacity_phase"]
+    phase_labels = ["Pre-Pandemic", "Acute Pandemic", "Recovery", "Post-Pandemic"]
+    story.append(MiniBars(phase_labels, [float(phases[x]) for x in phase_labels], max_value=100, suffix=" index points"))
+    p("Phase means: " + " · ".join(f"{name}: {float(phases[name]):.1f}" for name in phase_labels) + ". Phase results average regional-quarter scores by country, then countries equally. The index is useful for locating relative pressure in this scenario; it cannot quantify bed-days or explain causes.")
+    p("All source definitions and aggregation choices follow the supplied dictionary and methodology. Performance is quarterly; workforce is annual Q4. Annualized spending is nominal USD/person, not PPP or inflation adjusted. Analysis is descriptive; no records are invented or imputed.", "Callout")
     story.append(PageBreak())
 
     heading("1 | Acute capacity and emergency access")
@@ -467,8 +535,7 @@ def _pdf(e: dict[str, Any], md: str) -> None:
     sub("2024 status against each country’s 2019 mean wait baseline · countries")
     story.append(MiniBars(labels, values, max_value=max(values) * 1.2, suffix=" countries"))
     p(f"Strict recovery means 2024 equal-region wait mean ≤ 2019. Result: {e['strict_recovered']}/{e['country_count']} strictly recovered. Category counts are {e['recovery_counts'].get('partial_recovery', 0)} partial / {e['recovery_counts'].get('substantial_recovery', 0)} substantial / {e['recovery_counts'].get('worsened', 0)} worsened; bands are analytical, not clinical standards.")
-    p(f"Using the stated similarity convention (country 2019–2021 change within ±1 week of the global mean shock), {e['similar_wait_countries']}/{e['country_count']} countries had a similar change.")
-    p(f"Using the published similarity convention (country change within ±1 week of the global mean shock), {e['similar_wait_countries']}/{e['country_count']} countries had a similar change.")
+    p(f"Similarity convention: a country is similar when the absolute difference between its 2019–2021 change and the equal-country mean change is ≤1 week. Direct recalculation from the country output gives {e['similar_wait_countries']}/{e['country_count']}. The official challenge asks for a similar amount but does not set a tolerance; ±1 week follows the proposed convention in METHODOLOGY.md. Stage 3's 0/32 instead counted absolute changes ≤1 week (a different test), so this report corrects that interpretation; the prior Stage 3 output is preserved.")
     focus = rec[rec["country_name"].isin(["United Kingdom", "Germany"])].copy()
     rows = [["Synthetic comparator", "2019 weeks", "2021 weeks", "2024 weeks", "2024 gap vs 2019"]]
     for row in focus.itertuples(index=False):
@@ -498,6 +565,9 @@ def _pdf(e: dict[str, Any], md: str) -> None:
     eu_spend = spend[spend["comparison_group"].str.startswith("EU member")].set_index("year")["health_spend_per_capita_usd"]
     table([["Year", "UK USD/person/year", "EU mean USD/person/year"]] + [[str(y), f"${uk_spend.loc[y]:,.0f}", f"${eu_spend.loc[y]:,.0f}"] for y in uk_spend.index], [45 * mm, 60 * mm, 67 * mm])
     p(f"Across 2018–2024, the unweighted mean of annual values is ${uk_spend.mean():,.0f}/person/year for the UK and ${eu_spend.mean():,.0f} for the 10-country EU mean. Annualized nominal USD; no PPP/inflation adjustment, not actual budgets or efficiency estimates.")
+    vwait = e["region_year_correlations"].loc[e["region_year_correlations"]["comparison"].str.contains("vacancy vs mean elective wait")].iloc[0]
+    bstrain = e["resource_correlations"].loc[e["resource_correlations"]["comparison"].str.contains("beds per 1,000 vs capacity strain")].iloc[0]
+    p(f"Resource and peer interpretation: matched annual region-year vacancy rate and mean elective wait are positively associated (Pearson r={vwait.pearson_r:.3f}, n={int(vwait.n):,}); this does not establish staffing causation. Country-year beds per 1,000 and the relative capacity-strain index show no evidence of a linear association in this synthetic sample (Pearson r={bstrain.pearson_r:.3f}, p={bstrain.pearson_p:.3f}, n={int(bstrain.n):,}). These descriptive checks are not efficiency scores; meaningful service-volume, quality, case-mix and price denominators are absent.")
     p("Management use: validate local cost composition, service volume, prices and case mix. Spending and access co-movement does not show that spending caused performance or waste.", "Callout")
     story.append(PageBreak())
 
@@ -536,7 +606,7 @@ def _pdf(e: dict[str, Any], md: str) -> None:
     p("Management use: interpret age, case mix, access to diagnosis and reporting context before considering service planning; do not rank or label these rates as actual national prevalence.", "Callout")
     story.append(PageBreak())
 
-    heading("5 | Capacity early warning")
+    heading("6 | Capacity early warning")
     p("The selected next-quarter model predicts the same fictional region’s next-quarter median elective wait using only information available at forecast origin. Workforce survey rows are strictly earlier than the origin because publication timing is unknown.")
     m = e["model_test"][e["selected_model"]]
     pers = e["model_test"]["Persistence"]
@@ -544,10 +614,12 @@ def _pdf(e: dict[str, Any], md: str) -> None:
     table([["2024 held-out evaluation", "MAE · weeks", "RMSE · weeks", "R²", "n"], ["Persistence", f"{pers['mae_weeks']:.3f}", f"{pers['rmse_weeks']:.3f}", f"{pers['r2']:.3f}", str(pers['n'])], ["Ridge", f"{rid['mae_weeks']:.3f}", f"{rid['rmse_weeks']:.3f}", f"{rid['r2']:.3f}", str(rid['n'])], [e["selected_model"], f"{m['mae_weeks']:.3f}", f"{m['rmse_weeks']:.3f}", f"{m['r2']:.3f}", str(m['n'])]], [52 * mm, 32 * mm, 34 * mm, 24 * mm, 25 * mm])
     story.append(MiniBars(["Persistence MAE", "Ridge MAE", f"{e['selected_model']} MAE"], [pers["mae_weeks"], rid["mae_weeks"], m["mae_weeks"]], max_value=1.35, suffix=" weeks"))
     p(f"Chronological targets: train through 2022 (n={e['model_split_counts']['train']}), validate 2023 (n={e['model_split_counts']['validation']}), held-out test 2024 (n={e['model_split_counts']['test']}). {e['selected_model']} was selected by validation MAE; test improvement vs persistence is {e['model_test_improvement_pct']:.3f}%.")
+    importance = e["rf_importance"].sort_values("mae_increase_mean", ascending=False).head(3)
+    p("Top validation permutation-importance features: " + ", ".join(f"{row.feature} (+{row.mae_increase_mean:.3f} MAE weeks when permuted)" for row in importance.itertuples(index=False)) + ". These are predictive associations from a synthetic validation set, not causal drivers or intervention targets.")
     p("The 2024 Q4→2025 Q1 forecasts are a demonstration with 212 fictional-region projections and no realized 2025 target comparison. This is not a live 2026 forecast. Test regions are known historical regions, not unseen-country generalization. The relative risk threshold is not clinical; residual bounds are heuristic and not calibrated prediction intervals.", "Callout")
     story.append(PageBreak())
 
-    heading("6 | Sustainability intelligence: SDG 12")
+    heading("7 | Sustainability intelligence: SDG 12")
     p("JMP country-level facility-service estimates and the 2025 global reference are real external data. Coverage is a service-availability percentage—not kilograms generated, resource consumption, environmental impact or performance of fictional regions.")
     j = e["jmp"].sort_values("value", ascending=True)
     story.append(MiniBars(j["indicator"].tolist(), j["value"].astype(float).tolist(), max_value=100, suffix="%"))
@@ -563,23 +635,35 @@ def _pdf(e: dict[str, Any], md: str) -> None:
     p("The dataset has no measured waste mass, water/electricity use, procurement records or stock levels. Do not calculate actual environmental savings, waste reduction or supply availability from it.", "Callout")
     story.append(PageBreak())
 
-    heading("7 | Resource and procurement scenarios")
+    heading("8 | Resource and procurement scenarios")
     p("All figures in this section are generated by the same tested functions used by the Resource & Procurement Planner. User inputs below are deliberately labeled hypothetical, not estimated from challenge data.")
     sub("Bed-day calculator · illustrative inputs only")
     c = e["capacity_example"]
     table([["Hypothetical input/output", "Computed result"], ["Annual admissions; LOS", f"500; 5.0 → 4.5 days"], ["Baseline bed-days", f"{c['baseline_occupied_bed_days']:,.0f}"], ["Proposed bed-days at fixed admissions", f"{c['proposed_occupied_bed_days_fixed_admissions']:,.0f}"], ["Potential capacity released", f"{c['bed_days_released']:,.0f} bed-days / {c['equivalent_full_year_beds']:.3f} bed-years"], ["Theoretical additional episodes if redeployed", str(c["theoretical_additional_episodes"])], ["Entered marginal water/energy/waste/cost factors", "Not supplied — no resource savings estimated"]], [100 * mm, 67 * mm])
     p("Capacity reuse and potential avoided variable resource consumption are alternatives, not simultaneous guaranteed benefits. Any proposed pathway change needs clinically appropriate LOS and multidisciplinary safety/quality review. Zero default factors do not measure zero consumption.")
+    a = e["capacity_avoidance_example"]
+    sub("Alternative fixed-admissions resource-avoidance illustration")
+    p(f"Same 500 admissions and 5.0 → 4.5 day LOS. Explicitly hypothetical user inputs: 100 L water/bed-day and 0.3 kg waste/bed-day potentially avoidable. Existing tested function computes {a['potential_water_avoided_litres_fixed_admissions']:,.0f} L and {a['potential_waste_avoided_kg_fixed_admissions']:,.1f} kg. These factors are not WHO measurements or actual facility rates. This alternative assumes fixed admissions; it is not added to capacity reuse or 55 theoretical additional episodes.", "Callout")
     sub("Inventory planner · two hypothetical stock cases")
     lo, hi = e["inventory_low"], e["inventory_high"]
-    table([["Entered case", "Coverage", "Reorder point", "Projected at delivery", "Review gap", "Status"], ["Lower-risk illustration · stock 140", f"{lo['coverage_days']:.1f} d", f"{lo['reorder_point_units']:.0f}", f"{lo['projected_stock_before_delivery_units']:.0f}", f"{lo['reorder_point_gap_units']:.0f}", "No trigger"], ["Higher-risk illustration · stock 45", f"{hi['coverage_days']:.1f} d", f"{hi['reorder_point_units']:.0f}", f"{hi['projected_stock_before_delivery_units']:.0f}", f"{hi['reorder_point_gap_units']:.0f}", "Potential pre-delivery stockout"]], [44 * mm, 24 * mm, 25 * mm, 31 * mm, 23 * mm, 36 * mm])
-    p(f"Both cases use hypothetical demand 10 units/day, lead time 5 days, safety stock 20 units and unit cost $2. High-risk illustration: reorder gap cost ${hi['illustrative_gap_cost']:.0f}; potential expiry exposure {hi['potential_expiry_exposure_units']:.0f} units under entered lot/FEFO assumptions. This is a review signal—not an actual stockout, optimal order, or measured waste.")
+    table([["Entered case", "Coverage", "Lead demand", "Reorder point", "Projected before delivery", "Gap", "Status"], ["Lower risk · stock 140", f"{lo['coverage_days']:.1f} d", f"{lo['lead_time_demand_units']:.0f}", f"{lo['reorder_point_units']:.0f}", f"{lo['projected_stock_before_delivery_units']:.0f}", f"{lo['reorder_point_gap_units']:.0f}", "No trigger"], ["Higher risk · stock 45", f"{hi['coverage_days']:.1f} d", f"{hi['lead_time_demand_units']:.0f}", f"{hi['reorder_point_units']:.0f}", f"{hi['projected_stock_before_delivery_units']:.0f}", f"{hi['reorder_point_gap_units']:.0f}", "Potential shortage"]], [34 * mm, 18 * mm, 22 * mm, 22 * mm, 30 * mm, 14 * mm, 36 * mm])
+    p(f"Higher-risk case: current usable stock 45 units; demand 10/day; lead time 5 days (50 units demanded before delivery); safety stock 20; unit cost $2. Potential shortage: projected −5 units before replenishment; reorder gap 25 units (${hi['illustrative_gap_cost']:.0f} at the entered unit cost). Expiry inputs: 20-unit lot, 1 day to expiry, 0 earlier-expiring units, 10 units/day demand, FEFO, no replenishment assumed; potential exposure is {hi['potential_expiry_exposure_units']:.0f} units (${hi['potential_expiry_exposure_cost']:.0f}). Hypothetical review signals, not actual stockout, measured waste or recommended order quantity.")
     p("Simple-mode limitations: constant demand/lead time, no open orders or backorders, uncertainty, pack sizes or criticality. A real procurement decision requires facility and supplier data plus accountable procurement/pharmacy review.", "Callout")
     story.append(PageBreak())
 
-    heading("8 | Action Centre, decisions and sources")
+    heading("9 | Action Centre, decisions and sources")
     p("The final application provides six linked workspaces: Executive Overview, Healthcare Performance, Capacity Early Warning, Sustainability Intelligence, Resource & Procurement Planner and Action Centre. The Action Centre recommendation cards structure priority, detected issue, quantified evidence, action, accountable stakeholder, monitoring indicator and limitations. Selecting all regions can trigger automatic identification of a priority region; the UI communicates this behavior. Recommendations remain human-reviewed prompts.")
     sub("Suggested board resolution")
     p("Approve a short local validation exercise using real activity, waiting-list, workforce, stock, procurement and environmental records. Ask operational and clinical owners to confirm definitions, denominator, date, patient-safety guardrails and data quality; use scenario tools only after local facility values are entered. Require a measured baseline before setting savings or SDG 12 targets.", "Callout")
+    action_rows = [
+        ["Priority / evidence", "Accountable stakeholder", "First action", "Monitoring indicator"],
+        ["1 · Validate rising elective waits and relative capacity signals", "Regional operations lead + clinical governance", "Reconcile local wait lists, activity, case mix and safe capacity; no discharge targets", "Wait distribution, activity, readmissions and safety outcomes"],
+        ["2 · Verify replenishment and expiry risk", "Pharmacy / procurement lead", "Check usable inventory, open orders, supplier reliability and FEFO lots", "Days of cover; fill rate; stockout and expiry events"],
+        ["3 · Establish environmental baseline", "Facility sustainability + estates", "Measure waste by stream/mass, water and energy at facility level", "kg waste and L/kWh per defined activity denominator"],
+        ["4 · Validate model locally before operational use", "Analytics lead + service owner", "Shadow-test by time and site; compare with persistence and review errors", "MAE, bias, subgroup errors, calibration and override rate"],
+    ]
+    table(action_rows, [47 * mm, 42 * mm, 48 * mm, 39 * mm])
+    p("Scalability pathway: (1) map local data definitions and governance; (2) validate data completeness and patient-safety guardrails; (3) run forecasts in shadow mode across multiple periods/sites against persistence; (4) review subgroup errors and workflow fit with clinicians, procurement and sustainability staff; (5) only then consider a monitored pilot with human override, audit trail and stop criteria. No national or cross-provider generalization is established here.")
     sub("Evidence and provenance")
     p("Synthetic challenge dataset: `data/raw/` (32 countries, 212 fictional regions, quarterly 2018–2024 performance and annual Q4 workforce). Its country attributes are reference metadata; outcome values are simulated. The verified audit is `reports/data_audit.json`.")
     p("Analysis outputs: `data/processed/`; narrative evidence: `reports/eda_findings.md` and `reports/model_findings.md`; model evaluation and test splits: `reports/model_metrics.json`.")
@@ -643,7 +727,7 @@ def _bar(slide, x, y, w, h, labels, values, max_value=None, suffix="", colors_li
         _text(slide,x+w*.3+bw+.08,yy+.01,w*.13,row*.55,f"{val:.1f}{suffix}",9,TEAL,True)
 
 
-def _pptx(e: dict[str, Any]) -> None:
+def _pptx_legacy(e: dict[str, Any]) -> None:
     prs=Presentation(); prs.slide_width=Inches(13.333); prs.slide_height=Inches(7.5)
     prs.core_properties.title="CareOptima AI | Board pitch"
     prs.core_properties.subject="Healthcare capacity, supplies and sustainability decision support"
@@ -719,41 +803,174 @@ def _pptx(e: dict[str, Any]) -> None:
     prs.save(PRESENTATIONS / "CareOptima_AI_pitch_deck.pptx")
 
 
+def _pptx(e: dict[str, Any]) -> None:
+    """Build the final eight-slide product-led pitch with embedded speaker notes."""
+    prs = Presentation()
+    prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
+    prs.core_properties.title = "CareOptima AI | Board pitch"
+    prs.core_properties.subject = "Healthcare capacity, supplies and sustainability decision support"
+    notes = [
+        "CareOptima is an evidence-to-decision workflow, not an autonomous control. Synthetic challenge outcomes, external references and hypothetical scenarios are separated.",
+        "Source: official challenge brief and synthetic hackathon dataset. The supplied scenario includes no actual supply, procurement, waste-mass or utility-use measurements.",
+        "Source: verified processed analytical outputs. Results are synthetic, country-level averages of regional observations and not actual country or provider outcomes.",
+        "This is a labelled product workflow diagram, not a screenshot. Before submission, replace it with a clean current application screenshot. No clean live-app capture was available.",
+        "Source: reports/model_metrics.json and held-out outputs. Train through 2022, validate 2023, test 2024. Test covers known synthetic regions; 2025 Q1 is a demonstration forecast only.",
+        "Sources: WHO/UNICEF JMP healthcare-facility 2025 global estimates (https://washdata.org/data/healthcare); WHO health-care-waste fact sheet (https://www.who.int/news-room/fact-sheets/detail/health-care-waste/). User-entered scenarios are hypothetical.",
+        "Existing Action Centre and tested calculator outputs. Resource factors and facility inventory values are illustrative; no impact is measured. Scaling pathway is proposed validation, not established deployment.",
+        "Close: sponsor local validation with responsible clinical, operations, procurement, analytics and sustainability owners. Maintain human review and appropriate source attribution.",
+    ]
+
+    s = _slide_base(prs, 1, "CareOptima AI")
+    _text(s, .75, 1.25, 11.8, .38, "10ALYTICS GLOBAL HACKATHON  |  HEALTH TRACK · SDG 12", 12, ACCENT, True)
+    _text(s, .75, 1.95, 11.7, 1.2, "Deliver more care.\nWaste fewer resources.", 34, TEAL, True)
+    _text(s, .8, 4.05, 10.9, .9, "CareOptima AI turns healthcare operations signals into\nclear forecasts, practical scenarios and accountable action.", 20, SLATE)
+    _text(s, .8, 5.55, 11.5, .62, "A human-centred decision-support product — not an autonomous clinical or purchasing system.", 14, ACCENT, True)
+    _text(s, .8, 6.35, 11.5, .34, "Synthetic challenge outcomes · external JMP/WHO context · hypothetical facility inputs", 10, RED, True)
+
+    s = _slide_base(prs, 2, "The operating challenge")
+    _slide_title(s, "Decision-makers face connected pressures", "Capacity, access and essential resources must be managed together — with evidence people can trust")
+    for i, (label, detail, color) in enumerate([
+        ("Capacity pressure", "ICU strain and constrained throughput", RED),
+        ("Access delays", "Elective waits rose in the scenario", AMBER),
+        ("Supply continuity", "Stock, demand and lead-time blind spots", ACCENT),
+        ("Avoidable resource use", "Waste and utilities need local measurement", GREEN),
+    ]):
+        x = .72 + i * 3.13
+        card = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(2.25), Inches(2.82), Inches(2.05))
+        card.fill.solid(); card.fill.fore_color.rgb = _ppt_color(WHITE); card.line.color.rgb = _ppt_color("D7E2E8")
+        _text(s, x + .18, 2.55, 2.45, .5, label, 16, color, True)
+        _text(s, x + .18, 3.2, 2.45, .84, detail, 12, SLATE)
+    _text(s, .9, 4.85, 11.6, .8, "The challenge dataset has no actual stock, procurement, admissions, waste-mass, water or energy records. The product combines synthetic analysis with transparent user-entered planning tools — not invented measurements.", 15, TEAL, True)
+    _text(s, .9, 6.0, 11.6, .35, "Source: official hackathon challenge brief; all challenge performance values are synthetic.", 9, MUTED)
+
+    s = _slide_base(prs, 3, "Evidence")
+    _slide_title(s, "The scenario shows persistent access pressure", "Fixed global results from verified synthetic outputs — not actual country performance")
+    _kpi(s, .68, 1.95, 2.9, f"+{e['icu_delta_pp']:.3f} pp", "Acute ICU occupancy", "vs pre-pandemic", RED)
+    _kpi(s, 3.83, 1.95, 2.9, f"+{e['wait_change_weeks']:.3f} weeks", "Elective waits", "2019 → 2021", RED)
+    _kpi(s, 6.98, 1.95, 2.9, f"{e['strict_recovered']}/{e['country_count']}", "At/below 2019 baseline", "by 2024", AMBER)
+    cats = e["recovery"]["recovery_category"].value_counts()
+    _bar(s, 1.0, 4.05, 7.2, 1.8, ["Partial recovery", "Substantial recovery", "Worsened"], [cats.get("partial_recovery", 0), cats.get("substantial_recovery", 0), cats.get("worsened", 0)], 32, " countries", [AMBER, GREEN, RED])
+    _text(s, 8.75, 4.12, 3.6, 1.55, "Management implication\nReconcile local waiting lists and review pathway constraints with safety and quality safeguards.", 14, TEAL, True)
+    _text(s, .9, 6.2, 11.5, .35, "Country counts are integer counts; waits are equal-country means of regional medians, not pooled patient medians.", 9, MUTED)
+
+    s = _slide_base(prs, 4, "The product")
+    _slide_title(s, "One workflow from signal to accountable action", "CareOptima links six focused workspaces around a selected region and assessment period")
+    flow = ["Overview", "Performance", "Forecast", "Resource plan", "Action Centre", "Brief"]
+    for i, label in enumerate(flow):
+        x = .58 + i * 2.12
+        shape = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(2.5), Inches(1.7), Inches(.82))
+        shape.fill.solid(); shape.fill.fore_color.rgb = _ppt_color(PALE if i < 4 else "E2F0EC")
+        shape.line.color.rgb = _ppt_color(ACCENT)
+        _text(s, x + .08, 2.73, 1.53, .3, label, 12, TEAL, True, PP_ALIGN.CENTER)
+        if i < len(flow) - 1:
+            _text(s, x + 1.73, 2.7, .32, .3, "→", 15, ACCENT, True, PP_ALIGN.CENTER)
+    _text(s, .85, 3.85, 11.6, 1.05, "Select scope → understand pressure → review a bounded forecast → test a facility scenario → assign an owner → download the briefing.", 18, SLATE, True, PP_ALIGN.CENTER)
+    _text(s, 1.15, 5.35, 11.0, .62, "SCREENSHOT INSERTION REQUIRED: replace this labelled workflow diagram with a clean, current application screenshot before submission. No clean live-app capture was available.", 11, RED, True, PP_ALIGN.CENTER)
+    _text(s, .9, 6.35, 11.5, .32, "Existing Stage 5B application · synthetic, external reference and hypothetical inputs stay distinct.", 9, MUTED)
+
+    s = _slide_base(prs, 5, "Predictive intelligence")
+    _slide_title(s, "A modest forecast gain — evaluated out of time", "One-quarter-ahead wait estimate for known fictional regions")
+    mt = e["model_test"]
+    _bar(s, .75, 2.0, 7.15, 3.1, ["Persistence", "Ridge", "Random Forest selected"], [mt["Persistence"]["mae_weeks"], mt["Ridge"]["mae_weeks"], mt["Random Forest"]["mae_weeks"]], 1.3, " weeks", [SLATE, ACCENT, TEAL])
+    for i, name in enumerate(["Persistence", "Ridge", "Random Forest"]):
+        _text(s, 1.05, 5.18 + i * .27, 6.7, .23, f"{name}: MAE {mt[name]['mae_weeks']:.3f} weeks", 10, SLATE)
+    _kpi(s, 8.45, 2.0, 3.9, f"{e['model_test_improvement_pct']:.3f}%", "MAE improvement", "vs persistence · held-out 2024", GREEN)
+    top = e["rf_importance"].sort_values("mae_increase_mean", ascending=False).head(3)
+    top_names = ", ".join({"elective_wait_weeks": "current wait", "wait_lag_1": "recent wait history", "wait_mean_4q": "rolling wait mean"}.get(v, v) for v in top["feature"].tolist())
+    _text(s, 8.55, 3.65, 3.7, 1.12, f"Leading predictors: {top_names}.", 12, TEAL, True)
+    _text(s, .95, 6.0, 11.5, .52, "Train ≤2022 · validate 2023 · test 2024 (n=848). 2025 Q1 is demonstration only. Importance is not causal; risk cutoffs are not clinical standards.", 9, RED, True)
+
+    s = _slide_base(prs, 6, "Sustainable operations")
+    _slide_title(s, "Measure services, prevent shortages, test scenarios", "Real JMP context is separate from synthetic results and hypothetical facility calculators")
+    j = e["jmp"].sort_values("value", ascending=False)
+    names = {"Basic water services": "Basic water", "Basic sanitation services": "Sanitation", "Basic hygiene services": "Hygiene", "Basic environmental cleaning services": "Environmental cleaning", "Basic health care waste management services": "Health-care waste service"}
+    _bar(s, .62, 1.95, 5.9, 3.3, [names.get(v, v) for v in j["indicator"].tolist()], j["value"].astype(float).tolist(), 100, "%", [ACCENT] * len(j))
+    cov = e["jmp_coverage"]
+    _text(s, .8, 5.36, 5.55, .8, f"JMP global 2025 service estimates. Country coverage in the 32-country source: water {cov['Water']['countries_with_2025_estimate']}/32; waste service {cov['Health care waste']['countries_with_2025_estimate']}/32. Missing is unavailable, not zero.", 9, MUTED)
+    h = e["inventory_high"]
+    _kpi(s, 6.9, 2.0, 2.55, "45 units", "Current usable stock", "hypothetical input", AMBER)
+    _kpi(s, 9.75, 2.0, 2.55, f"{h['projected_stock_before_delivery_units']:.0f} units", "Projected before delivery", "50 units lead demand", RED)
+    _text(s, 7.0, 3.62, 5.1, .55, f"Reorder point {h['reorder_point_units']:.0f} · review gap {h['reorder_point_gap_units']:.0f} · potential shortage before replenishment", 11, RED, True)
+    a = e["capacity_avoidance_example"]
+    _text(s, 7.0, 4.35, 5.05, 1.28, f"Alternative illustrative scenario: 500 admissions; LOS 5.0 → 4.5 days. Capacity reuse: 250 bed-days / 55 theoretical episodes. OR fixed-admission avoidance: {a['potential_water_avoided_litres_fixed_admissions']:,.0f} L water + {a['potential_waste_avoided_kg_fixed_admissions']:.0f} kg waste using hypothetical 100 L and 0.3 kg per bed-day — not measured or WHO rates.", 10, SLATE)
+    _text(s, .9, 6.42, 11.4, .25, "Sources: WHO/UNICEF JMP 2025 global estimates; WHO health-care-waste fact sheet. Calculator inputs are hypothetical.", 8, MUTED)
+
+    s = _slide_base(prs, 7, "From insight to impact")
+    _slide_title(s, "Make every signal actionable — and measurable", "Structured Action Centre prompts keep humans accountable")
+    for i, label in enumerate(["Priority", "Detected issue", "Evidence", "Action", "Owner", "Monitoring", "Limitations"]):
+        x = .72 + i * 1.78
+        shape = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(2.05), Inches(1.55), Inches(.65))
+        shape.fill.solid(); shape.fill.fore_color.rgb = _ppt_color("EAF3F2"); shape.line.color.rgb = _ppt_color("D7E2E8")
+        _text(s, x + .04, 2.22, 1.47, .25, label, 9, TEAL, True, PP_ALIGN.CENTER)
+    _text(s, .9, 3.05, 11.5, .84, "Potential upside: 55 additional theoretical episodes OR — with fixed admissions and explicit hypothetical marginal factors — 25,000 L and 75 kg potential resource avoidance. Alternatives, not additive gains.", 15, SLATE, True)
+    _text(s, .9, 4.3, 11.5, .85, "Scale responsibly: map local definitions → validate data and safety → shadow-test across time/sites → review subgroup errors → pilot with human override, audit trail and stop criteria.", 14, TEAL, True)
+    _text(s, .9, 5.62, 11.5, .52, "No local impact or external generalization is established. Measure waste, utilities, stock, activity and outcomes before setting targets.", 11, RED, True)
+
+    s = _slide_base(prs, 8, "Responsible implementation")
+    _text(s, .9, 1.5, 11.5, .65, "CareOptima AI", 18, ACCENT, True)
+    _text(s, .9, 2.2, 11.5, 1.2, "Better decisions begin\nwith better local evidence.", 32, TEAL, True)
+    _text(s, .95, 4.25, 11.3, .8, "Sponsor a focused validation pilot with clinical operations, pharmacy/procurement, analytics and sustainability owners.", 19, SLATE)
+    _text(s, .95, 5.35, 11.3, .75, "Establish trusted baselines. Test forecasts in shadow mode. Measure safety, access and resource outcomes. Keep people accountable.", 14, TEAL, True)
+    _text(s, .95, 6.35, 11.3, .32, "Synthetic challenge outcomes · real-world JMP/WHO references · hypothetical facility scenarios", 9, RED, True)
+
+    for slide, note in zip(prs.slides, notes):
+        slide.notes_slide.notes_text_frame.text = note
+    prs.save(PRESENTATIONS / "CareOptima_AI_pitch_deck.pptx")
+
+
 def _supporting_materials(e: dict[str, Any]) -> None:
     (REPORTS / "analytical_report.md").write_text(_markdown(e), encoding="utf-8")
-    (PRESENTATIONS / "presentation_script.md").write_text(f"""# 5-minute presentation script
+    (PRESENTATIONS / "presentation_script.md").write_text(f"""# Five-minute presentation script
 
-**Opening (30 sec)** — CareOptima asks how providers can serve more patients while protecting essential supplies and reducing avoidable waste. Our answer is an evidence-to-decision workflow, not an automated clinical or purchasing tool.
+Approximate spoken time: 4:45–5:15 at a measured pace. Follow the revised eight-slide deck; adapt to official pitch rules.
 
-**Evidence boundary (35 sec)** — The 2018–2024 performance, staffing and spending data cover 32 countries and 212 fictional regions, but every outcome is synthetic. We keep real JMP/WHO reference data separate and label facility calculator values as hypothetical.
+### Slide 1 — CareOptima AI: decisions that protect care and resources (about 30 seconds)
+Imagine you are responsible for a hospital network. Waiting lists are growing, teams are under pressure, and essential supplies have long lead times. You need to make decisions quickly — but you cannot safely act on a chart without knowing what it measures. CareOptima AI is designed to connect operational signals, forecasts and practical scenarios to accountable human review.
 
-**What the scenario says (75 sec)** — Acute-phase ICU occupancy rose {e['icu_delta_pp']:.1f} percentage points. Average regional median elective waits rose {e['wait_change_weeks']:.1f} weeks from 2019 to 2021; by 2024, {e['strict_recovered']} of {e['country_count']} countries were strictly at or below baseline. Those are scenario signals, not real national results.
+### Slide 2 — A connected operating challenge (about 35 seconds)
+The challenge is not one metric. It is capacity and access alongside supply continuity and avoidable resource use. The hackathon dataset gives us a synthetic environment to explore the first part of that problem, but it contains no actual admissions, stock transactions, procurement, waste mass, water or energy records. So the product makes the boundary visible: analysis is synthetic, external service references are real-world context, and calculator inputs are hypothetical until replaced with facility data.
 
-**Forecast and product (70 sec)** — The validation-selected {e['selected_model']} improves 2024 held-out MAE by {e['model_test_improvement_pct']:.1f}% against persistence. The test uses later quarters in known fictional regions; the app’s 2025 Q1 projection is not a live forecast. Then show the selected region, forecast origin/target, resource calculator and Action Centre. Explicitly distinguish the illustrative bed-day release and inventory review from measured impact.
+### Slide 3 — Evidence and operational implication (about 40 seconds)
+In this scenario, acute-phase ICU occupancy rose {e['icu_delta_pp']:.3f} percentage points against the pre-pandemic phase. The equal-country mean of regional median elective waits increased {e['wait_change_weeks']:.3f} weeks from 2019 to 2021. By 2024, {e['strict_recovered']} of {e['country_count']} countries had returned to or below their own 2019 baseline; the recovery categories were {e['recovery_counts'].get('partial_recovery', 0)} partial, {e['recovery_counts'].get('substantial_recovery', 0)} substantial and {e['recovery_counts'].get('worsened', 0)} worsened. These are synthetic country-group summaries, not actual national outcomes or pooled patient waits. The management response is to reconcile local waiting lists and pathway constraints, with safety and quality controls.
 
-**SDG 12 and close (50 sec)** — JMP’s 2025 global facility service estimates provide context but do not measure waste mass. Our dataset has no stock, procurement transactions, actual waste, water or energy use. We recommend a local baseline and human-reviewed operational validation before setting impact targets. CareOptima helps teams ask better questions; facility evidence and accountable decisions must supply the answers.
+### Slide 4 — The product journey (about 35 seconds)
+CareOptima takes a user from the Executive Overview into performance intelligence, then a selected-region forecast, a resource or procurement scenario, and finally structured management actions and a downloadable briefing. The Action Centre records priority, issue, evidence, action, owner, monitoring indicator and limitations. It is a workflow for making review accountable — not an automatic decision engine. The slide uses a labelled workflow diagram; before submission, insert a clean current screenshot from the running application.
+
+### Slide 5 — Predictive intelligence, honestly evaluated (about 45 seconds)
+The model predicts the next quarter’s elective wait for the same fictional region. We used a chronological split: train through 2022, choose between models on 2023 validation data, and evaluate once on the held-out 2024 period. The selected Random Forest achieved an MAE of {e['model_test']['Random Forest']['mae_weeks']:.3f} weeks, compared with {e['model_test']['Persistence']['mae_weeks']:.3f} for persistence — an {e['model_test_improvement_pct']:.3f}% reduction in test MAE. Current wait and recent wait history are the most influential predictors in validation permutation analysis. This is a modest improvement on known synthetic regions, not proof of generalization. The app’s 2025 Q1 view is a demonstration projection with no observed target in the supplied data.
+
+### Slide 6 — Sustainability and essential supplies (about 45 seconds)
+The WHO/UNICEF JMP’s 2025 global estimates show the share of health-care facilities meeting basic service definitions — including water, sanitation, hygiene, environmental cleaning and health-care waste management. They do not tell us how much waste a facility generates or how much water it consumes, and missing country estimates remain unavailable rather than zero. CareOptima’s calculators let an operator test explicit assumptions. For example, 500 admissions and a hypothetical reduction in average stay from five to four-and-a-half days releases 250 bed-days. If that capacity is reused, it equates to 55 theoretical additional episodes. Alternatively, if admissions stay fixed and the user enters hypothetical marginal factors of 100 litres and 0.3 kilograms per bed-day, the calculator returns 25,000 litres and 75 kilograms of potential avoidance. Those options are alternatives, not additive benefits; neither is an observed impact or a WHO rate.
+
+### Slide 7 — Innovation, impact and scaling (about 40 seconds)
+The innovation is the disciplined connection between evidence, forecasting, scenario testing and a structured human decision. In the inventory example, 45 usable units with demand of 10 a day and a five-day lead time imply 50 units of demand before replenishment: a potential five-unit shortage under those inputs. That prompts an urgent review, not an automatic order. To scale responsibly, start with local definitions and governance, validate data and safety, run forecasts in shadow mode, examine subgroup errors and workflow fit, then consider a monitored pilot with override and stop criteria. Measure real waste, utilities, stock, activity and patient outcomes before setting targets.
+
+### Slide 8 — Closing (about 25 seconds)
+CareOptima helps decision-makers ask better operational questions and make the resulting review visible. We recommend a focused local validation pilot owned jointly by clinical operations, pharmacy and procurement, analytics and sustainability teams. Establish trusted baselines, test forecasts against a simple comparator, and keep people accountable. Better decisions begin with better local evidence.
+
+**Source and scope note:** Challenge outcomes and named regions are synthetic. JMP/WHO statistics are separately cited real-world references. Scenarios use hypothetical user inputs. No causal, measured savings, clinical, or procurement-automation claim is made.
 """, encoding="utf-8")
-    (PRESENTATIONS / "demo_walkthrough.md").write_text("""# Three-minute product demonstration walkthrough
+    (PRESENTATIONS / "demo_walkthrough.md").write_text(f"""# Three-minute product demonstration walkthrough
 
-Use the final local app build. Do not present synthetic observations as real country outcomes. Demo target: 3:00.
+**Target runtime:** 3:00. Use one region consistently. At the start, leave the app’s region filter at **All regions** so the Action Centre’s automatic priority-region behavior selects the current highest-priority region; read its displayed name and then carry that same region through Performance and Forecast. This avoids hardcoding a region that could change with app data. Inputs in the calculator examples are explicitly hypothetical and are not passed into the recommendation rules.
 
-| Time | Workspace and action | Talk track |
+| Time | Action and exact steps | Expected result / talk track |
 |---|---|---|
-| 0:00–0:20 | Executive Overview. Point to the four computed headline metrics and scope label. | “These are fixed global synthetic-scenario findings. The interface distinguishes them from selected-region results.” |
-| 0:20–0:55 | Healthcare Performance. Show ICU/ED or elective recovery; select one country/region. | “The pattern is an investigation prompt; waits are averages of regional medians, not pooled patient waits.” |
-| 0:55–1:25 | Capacity Early Warning. Select a fictional region; show current wait, forecast, target quarter, risk, complete held-out actual-vs-predicted scatter, and that region’s chronological actual/predicted line. | “Forecast is origin 2024 Q4 to target 2025 Q1 in the synthetic scenario; the 2024 test evaluation is separate. The selected-region line avoids joining different regions within a quarter.” |
-| 1:25–1:45 | Sustainability Intelligence. Show global JMP 2025 bars and coverage counts/source year. | “This measures facility service availability. Missing country-year indicators are unavailable, not zero; these are not fictional-region observations.” |
-| 1:45–2:25 | Resource & Procurement Planner. Demonstrate a positive LOS reduction, then a zero-reduction reset if time allows; show inventory current stock vs lead-time demand/reorder threshold and an illustrative risk case. | “The calculator uses facility inputs. Capacity reuse and avoided consumption are alternatives; stock review is not an optimized order or measured stockout.” |
-| 2:25–2:50 | Action Centre. Select a region and show priority, evidence, recommended investigation, owner, monitoring indicator and limitations; point out all-region priority selection behavior. | “Recommendations stay human-reviewed; the selected evidence period and region are explicit.” |
-| 2:50–3:00 | Return to the executive recommendation. | “Next step: validate with local activity, safety, inventory and environmental data.” |
+| 0:00–0:20 | Executive Overview: point to synthetic-data label and four verified headline metrics. | +10.152 pp acute ICU occupancy; +8.277 weeks elective wait; 0/32 returned to/below 2019 by 2024; +8.043% selected-model MAE improvement. Fixed global findings, not selected-region metrics. |
+| 0:20–0:40 | Healthcare Performance: show elective recovery categories and choose the Action Centre’s named priority region if available in the filter. | Explain that waits are regional medians averaged for analysis; validate with local records. Keep the named region for the next screens. |
+| 0:40–1:10 | Capacity Early Warning: select that region; point out current wait, forecast value/change/risk and origin 2024 Q4 → target 2025 Q1. Briefly show held-out 2024 actual-vs-predicted scatter, then the selected-region chronological line. | The 2024 held-out evaluation is separate from the unobserved synthetic 2025 Q1 demonstration forecast. Residual bounds are heuristic, not calibrated intervals. |
+| 1:10–1:55 | Resource Planner capacity calculator. Enter **500 admissions/year**, **current LOS 5.0 days**, **proposed LOS 4.5 days**. Tick **Provide water factor** and **Provide waste factor**, entering **100 L/bed-day** and **0.3 kg waste/bed-day**; leave electricity/cost factors unticked. | Calculator outputs 2,500 baseline vs 2,250 proposed bed-days; **250 released**, **0.7 bed-years shown** (raw output 0.685), **55 theoretical additional episodes** if reused. Alternative fixed-admission case: **25,000 L** and **75 kg** potential avoidance. State clearly: capacity reuse OR resource avoidance, never add them; factors are hypothetical, not WHO or facility rates. |
+| 1:55–2:20 | Procurement planner. Enter item “Essential supply”; **usable stock 45 units**, **daily demand 10**, **lead time 5 days**, **safety stock 20**, **unit cost $2**. Expiry fields: **20 units**, **1 day until expiry**, **0 earlier-expiring units**. | Coverage **4.5 days**; lead-time demand **50**; reorder point **70**; projected stock before delivery **−5**; gap **25** (illustrative gap cost **$50**). Potential expiry exposure **10 units / $20**, based on entered lot, FEFO, constant demand and no replenishment assumption. This is a potential shortage review, not measured stockout or an order recommendation. |
+| 2:20–2:45 | Action Centre: keep same region and selected evidence period. If region filter is All, point to the UI notice naming its automatically selected priority region. Review priority, issue, evidence, action, owner, monitoring and limitations. | These cards are dynamic human-reviewed investigation prompts. Calculator inputs do not alter recommendation rules. |
+| 2:45–3:00 | Click **Download selected-scope management brief (Markdown)** and close with local validation step. | “Next, reconcile the signal against local activity and safety, validate stock and supplier data, and measure facility waste and utilities before claiming impact.” |
 
-**Before starting:** ensure the app opens, choose a region with forecast output, avoid relying on live internet, keep `reports/model_metrics.json` and source audit available for judge follow-up. If PDF printing is discussed, note that application layout was checked at desktop width and printed page width is a separate concern.
+**Pre-demo check:** launch from repository root using `.venv/Scripts/python.exe -m streamlit run app.py`; keep the app offline-ready; test the briefing download; reset inputs; avoid using PDF print captures as product screenshots. All named regions/results remain synthetic. The exact illustrative scenario values above are loaded via the tested calculator functions when deliverables are built.
 """, encoding="utf-8")
     (PRESENTATIONS / "judge_questions.md").write_text(f"""# Anticipated judge questions and evidence-based answers
 
 1. **Are these actual country or hospital outcomes?** No. All health performance, workforce and spend values and fictional subnational regions are synthetic. Country names/metadata provide scenario context only; see `reports/data_audit.json` and the official data dictionary.
 2. **How much did acute ICU occupancy change?** +{e['icu_delta_pp']:.3f} percentage points, computed as equal-country means after equal regional averaging, acute pandemic vs pre-pandemic. It is ICU-only, not general inpatient occupancy.
-3. **What happened to elective waits?** The equal-country mean of regional median waits increased {e['wait_change_weeks']:.3f} weeks from 2019 to 2021. By 2024, {e['strict_recovered']}/{e['country_count']} were strictly at/below their 2019 equal-region mean. These are not pooled patient medians or real country results.
+3. **What happened to elective waits?** The equal-country mean of regional median waits increased {e['wait_change_weeks']:.3f} weeks from 2019 to 2021. By 2024, {e['strict_recovered']}/{e['country_count']} countries had returned to or below their 2019 equal-region mean. These are not pooled patient medians or real country results.
 4. **Does the model beat a baseline?** Yes, for the held-out 2024 test: selected {e['selected_model']} MAE {e['model_test'][e['selected_model']]['mae_weeks']:.3f} weeks vs persistence {e['model_test']['Persistence']['mae_weeks']:.3f}; improvement {e['model_test_improvement_pct']:.3f}% (n=848). Selection occurred using 2023 validation MAE. This is known-region synthetic evaluation, not unseen-country validation.
 5. **Is the 2025 projection accurate?** There is no observed 2025 Q1 target in this dataset to test it against. It is a demonstration projection from 2024 Q4, not a live forecast.
 6. **How does this measure waste reduction?** It does not measure it. No actual waste mass, water/energy consumption, procurement, or stock transactions exist in the challenge data. Scenario outputs require user-entered facility factors.
@@ -763,12 +980,15 @@ Use the final local app build. Do not present synthetic observations as real cou
 10. **Is the procurement gap an optimal order?** No. It is a threshold gap under constant demand/lead time with no open orders, uncertainty, pack size or clinical criticality. It prompts accountable review.
 11. **What protects patients and staff?** Forecast and recommendation outputs are investigation prompts, not autonomous controls. No staffing cuts, discharge decisions or purchasing actions are generated. Local clinical, procurement, and operational review is required.
 12. **What should be done next?** Validate signals against local waiting-list, activity, case mix, staffing, inventory, supplier and environmental data; confirm source reuse terms and competition submission/AI policies before publication.
+13. **Why does Stage 3 say 0/32 similar wait changes while this report says {e['similar_wait_countries']}/32?** Stage 3 counted absolute country changes no greater than one week. The official question asks how many changes were similar; following the transparent ±1-week-from-equal-country-mean convention proposed in METHODOLOGY.md, the verified result from `wait_2019_2021.csv` is {e['similar_wait_countries']}/32. The convention is stated explicitly in the report.
+14. **What does the resource illustration mean?** With hypothetical inputs of 500 admissions, LOS 5.0→4.5 days, 100 L and 0.3 kg per bed-day, the tested function returns 250 released bed-days, 25,000 L and 75 kg in the fixed-admission avoidance case. Reusing capacity for 55 theoretical additional episodes is an alternative; the resource factors are not WHO or facility measurements.
 """, encoding="utf-8")
     (PRESENTATIONS / "submission_checklist.md").write_text("""# Stage 6 submission checklist
 
 ## Deliverables
 - [ ] Open and proof the PDF analytical report; confirm synthetic-data and source labels.
 - [ ] Open the editable PPTX; confirm all 8 slides, metrics, charts, and footers render.
+- [ ] Replace the labelled slide-4 workflow diagram with a clean, current application screenshot; do not use PDF print captures.
 - [ ] Rehearse the presentation script and timed 3-minute demo; avoid unsupported impact claims.
 - [ ] Keep judge Q&A and evidence outputs available offline.
 - [ ] Confirm app launches locally from repository root with `.venv/Scripts/python.exe -m streamlit run app.py`.
