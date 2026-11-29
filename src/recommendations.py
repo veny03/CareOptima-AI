@@ -110,7 +110,7 @@ def render_management_brief(
 ) -> str:
     """Render a concise, data-specific downloadable Markdown decision brief."""
     lines = [
-        "# CareOptima AI — Management review brief", "",
+        "# CapaciSus AI — Management review brief", "",
         "> Synthetic hackathon scenario data — not actual country performance.", "",
         f"- Selected fictional system: **{region.get('country_name', 'N/A')} / {region.get('system_code', 'N/A')}**",
         f"- Observed scenario quarter: **{region.get('year_quarter', 'N/A')}**",

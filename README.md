@@ -1,6 +1,8 @@
-# CareOptima AI
+# CapaciSus AI
 
-Local-first healthcare operations and sustainability decision-support MVP for the 10Alytics Global Hackathon Health Track.
+Healthcare Capacity & Sustainability Intelligence MVP for the 10Alytics Global Hackathon Health Track.
+
+**Tagline:** Deliver more care. Waste fewer resources.
 
 ## Run locally
 

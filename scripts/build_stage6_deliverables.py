@@ -228,7 +228,7 @@ def _markdown(e: dict[str, Any]) -> str:
         f"| {name} | {entry['countries_with_basic_service_estimate']}/32 | {entry['basic_service_year_min']}–{entry['basic_service_year_max']} |"
         for name, entry in e["jmp_coverage"].items()
     )
-    return f"""# CareOptima AI — Healthcare capacity, supplies and sustainability
+    return f"""# CapaciSus AI — Healthcare capacity, supplies and sustainability
 
 **Board analytical report | 29 November 2026**
 
@@ -416,7 +416,7 @@ def _register_fonts() -> None:
 def _pdf(e: dict[str, Any], md: str) -> None:
     _register_fonts()
     out = REPORTS / "analytical_report.pdf"
-    doc = BaseDocTemplate(str(out), pagesize=A4, rightMargin=17 * mm, leftMargin=17 * mm, topMargin=18 * mm, bottomMargin=18 * mm, title="CareOptima AI — Analytical Report", author="CareOptima AI")
+    doc = BaseDocTemplate(str(out), pagesize=A4, rightMargin=17 * mm, leftMargin=17 * mm, topMargin=18 * mm, bottomMargin=18 * mm, title="CapaciSus AI — Analytical Report", author="CapaciSus AI")
     frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="main")
 
     def page_chrome(canvas, document):
@@ -425,7 +425,7 @@ def _pdf(e: dict[str, Any], md: str) -> None:
         canvas.rect(0, A4[1] - 10 * mm, A4[0], 10 * mm, fill=1, stroke=0)
         canvas.setFillColor(colors.white)
         canvas.setFont("Care-Bold", 8)
-        canvas.drawString(17 * mm, A4[1] - 6.7 * mm, "CAREOPTIMA  /  HEALTH SYSTEMS INTELLIGENCE")
+        canvas.drawString(17 * mm, A4[1] - 6.7 * mm, "CAPACISUS  /  HEALTHCARE CAPACITY & SUSTAINABILITY INTELLIGENCE")
         canvas.setFillColor(colors.HexColor("#64748B"))
         canvas.setFont("Care", 7)
         footer = (
@@ -490,7 +490,7 @@ def _pdf(e: dict[str, Any], md: str) -> None:
         story.append(t)
         story.append(Spacer(1, 7))
 
-    p("CAREOPTIMA AI", "H2Care")
+    p("CAPACISUS AI", "H2Care")
     p("Healthcare capacity,<br/>supplies &amp; sustainability", "Cover")
     p("Evidence-led analytical report for a regional health authority", "Deck")
     p("Board decision support | 29 November 2026 | 2018–2024 scenario analysis", "SmallCare")
@@ -499,7 +499,7 @@ def _pdf(e: dict[str, Any], md: str) -> None:
     p("Performance, workforce, spending and fictional regions are simulated for the hackathon. Real JMP/WHO references and hypothetical facility scenarios are kept separate. Forecasts are synthetic and stop at a 2025 Q1 demonstration target.")
     story.append(Spacer(1, 5 * mm))
     heading("Executive decision")
-    p("Use CareOptima to direct human-reviewed local investigations—not as an autonomous clinical, staffing or purchasing system. Validate capacity and waiting-list signals with provider data; establish facility inventory and environmental baselines before estimating waste or resource savings.", "Callout")
+    p("Use CapaciSus AI to direct human-reviewed local investigations—not as an autonomous clinical, staffing or purchasing system. Validate capacity and waiting-list signals with provider data; establish facility inventory and environmental baselines before estimating waste or resource savings.", "Callout")
     styles.add(ParagraphStyle("KpiValue", fontName="Care-Bold", fontSize=12, leading=15, textColor=colors.white))
     styles.add(ParagraphStyle("KpiLabel", fontName="Care-Bold", fontSize=9, leading=12, textColor=colors.white))
     for value, label, note in _metric_cards(e):
@@ -697,7 +697,7 @@ def _slide_base(prs: Presentation, number: int, section: str):
     band = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, prs.slide_width, Inches(.16))
     band.fill.solid(); band.fill.fore_color.rgb = _ppt_color(ACCENT); band.line.fill.background()
     brand = slide.shapes.add_textbox(Inches(.55), Inches(.25), Inches(5), Inches(.25))
-    tf = brand.text_frame; tf.text = "CAREOPTIMA  /  HEALTH SYSTEMS INTELLIGENCE"
+    tf = brand.text_frame; tf.text = "CAPACISUS  /  HEALTHCARE CAPACITY & SUSTAINABILITY INTELLIGENCE"
     tf.paragraphs[0].font.name="Aptos"; tf.paragraphs[0].font.size=Pt(9); tf.paragraphs[0].font.bold=True; tf.paragraphs[0].font.color.rgb=_ppt_color(TEAL)
     foot = slide.shapes.add_textbox(Inches(.55), Inches(7.1), Inches(11.9), Inches(.18))
     tf=foot.text_frame; tf.text=f"SYNTHETIC HACKATHON SCENARIO — NOT ACTUAL COUNTRY PERFORMANCE     •     {section.upper()}     •     {number:02d}"
@@ -744,13 +744,13 @@ def _bar(slide, x, y, w, h, labels, values, max_value=None, suffix="", colors_li
 
 def _pptx_legacy(e: dict[str, Any]) -> None:
     prs=Presentation(); prs.slide_width=Inches(13.333); prs.slide_height=Inches(7.5)
-    prs.core_properties.title="CareOptima AI | Board pitch"
+    prs.core_properties.title="CapaciSus AI | Board pitch"
     prs.core_properties.subject="Healthcare capacity, supplies and sustainability decision support"
 
     s=_slide_base(prs,1,"Board pitch")
     _text(s,.75,1.25,11.8,.38,"10ALYTICS GLOBAL HACKATHON  |  HEALTH TRACK · SDG 12",12,ACCENT,True)
     _text(s,.75,1.95,11.7,1.2,"Deliver more care.\nWaste fewer resources.",34,TEAL,True)
-    _text(s,.8,4.15,10.9,.75,"CareOptima AI — evidence-led operations intelligence,\nscenario planning and human-reviewed action.",19,SLATE)
+    _text(s,.8,4.15,10.9,.75,"CapaciSus AI — healthcare capacity and sustainability intelligence,\nscenario planning and human-reviewed action.",19,SLATE)
     _text(s,.8,5.75,11.5,.65,"IMPORTANT: performance, workforce and spending are synthetic scenario data.\nJMP/WHO references are external; facility calculator inputs are hypothetical.",12,RED,True)
 
     s=_slide_base(prs,2,"Executive overview"); _slide_title(s,"The decision in one view","Fixed global findings from the verified synthetic dataset and held-out model outputs")
@@ -815,17 +815,17 @@ def _pptx_legacy(e: dict[str, Any]) -> None:
     _kpi(s,8.9,2.05,3.7,"Local data","Next operational step","Validate before use",TEAL)
     _text(s,.95,4.25,11.3,1.25,"Capacity release is not a discharge target. Capacity reuse and resource avoidance are alternatives. Stock gaps are not optimized order quantities. Action cards name evidence, owner, monitoring signal and limitations.",15,SLATE)
     _text(s,.95,5.9,11.3,.65,"Ask the board to sponsor a local baseline and controlled operational review—with clinical, procurement and sustainability owners.",15,TEAL,True)
-    prs.save(PRESENTATIONS / "CareOptima_AI_pitch_deck.pptx")
+    prs.save(PRESENTATIONS / "CapaciSus_AI_pitch_deck.pptx")
 
 
 def _pptx(e: dict[str, Any]) -> None:
     """Build the final eight-slide product-led pitch with embedded speaker notes."""
     prs = Presentation()
     prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
-    prs.core_properties.title = "CareOptima AI | Board pitch"
+    prs.core_properties.title = "CapaciSus AI | Board pitch"
     prs.core_properties.subject = "Healthcare capacity, supplies and sustainability decision support"
     notes = [
-        "CareOptima is an evidence-to-decision workflow, not an autonomous control. Synthetic challenge outcomes, external references and hypothetical scenarios are separated.",
+        "CapaciSus AI is an evidence-to-decision workflow, not an autonomous control. Synthetic challenge outcomes, external references and hypothetical scenarios are separated.",
         "Source: official challenge brief and synthetic hackathon dataset. The supplied scenario includes no actual supply, procurement, waste-mass or utility-use measurements.",
         "Source: verified processed analytical outputs. Results are synthetic, country-level averages of regional observations and not actual country or provider outcomes.",
         "This is a labelled product workflow diagram, not a screenshot. Before submission, replace it with a clean current application screenshot. No clean live-app capture was available.",
@@ -835,9 +835,9 @@ def _pptx(e: dict[str, Any]) -> None:
         "Close: sponsor local validation with responsible clinical, operations, procurement, analytics and sustainability owners. Maintain human review and appropriate source attribution.",
     ]
 
-    s = _slide_base(prs, 1, "CareOptima AI")
+    s = _slide_base(prs, 1, "CapaciSus AI")
     _text(s, .75, 1.25, 11.8, .38, "10ALYTICS GLOBAL HACKATHON  |  HEALTH TRACK · SDG 12", 12, ACCENT, True)
-    _text(s, .75, 1.72, 11.7, .55, "CareOptima AI", 34, TEAL, True)
+    _text(s, .75, 1.72, 11.7, .55, "CapaciSus AI", 34, TEAL, True)
     _text(s, .75, 2.38, 11.7, .82, "Deliver more care.\nWaste fewer resources.", 27, ACCENT, True)
     _text(s, .8, 4.05, 10.9, .9, "Healthcare operations signals into clear forecasts,\npractical scenarios and accountable action.", 20, SLATE)
     _text(s, .8, 5.55, 11.5, .62, "A human-centred decision-support product — not an autonomous clinical or purchasing system.", 14, ACCENT, True)
@@ -870,7 +870,7 @@ def _pptx(e: dict[str, Any]) -> None:
     _text(s, .9, 6.2, 11.5, .35, "Country counts are integer counts; waits are equal-country means of regional medians, not pooled patient medians.", 9, MUTED)
 
     s = _slide_base(prs, 4, "The product")
-    _slide_title(s, "One workflow from signal to accountable action", "CareOptima links six focused workspaces around a selected region and assessment period")
+    _slide_title(s, "One workflow from signal to accountable action", "CapaciSus AI links six focused workspaces around a selected region and assessment period")
     flow = ["Overview", "Performance", "Forecast", "Resource plan", "Action Centre", "Brief"]
     for i, label in enumerate(flow):
         x = .58 + i * 2.12
@@ -923,7 +923,7 @@ def _pptx(e: dict[str, Any]) -> None:
     _text(s, .9, 5.62, 11.5, .52, "No local impact or external generalization is established. Measure waste, utilities, stock, activity and outcomes before setting targets.", 11, RED, True)
 
     s = _slide_base(prs, 8, "Responsible implementation")
-    _text(s, .9, 1.5, 11.5, .65, "CareOptima AI", 18, ACCENT, True)
+    _text(s, .9, 1.5, 11.5, .65, "CapaciSus AI", 18, ACCENT, True)
     _text(s, .9, 2.2, 11.5, 1.2, "Better decisions begin\nwith better local evidence.", 32, TEAL, True)
     _text(s, .95, 4.25, 11.3, .8, "Sponsor a focused validation pilot with clinical operations, pharmacy/procurement, analytics and sustainability owners.", 19, SLATE)
     _text(s, .95, 5.35, 11.3, .75, "Establish trusted baselines. Test forecasts in shadow mode. Measure safety, access and resource outcomes. Keep people accountable.", 14, TEAL, True)
@@ -931,17 +931,17 @@ def _pptx(e: dict[str, Any]) -> None:
 
     for slide, note in zip(prs.slides, notes):
         slide.notes_slide.notes_text_frame.text = note
-    prs.save(PRESENTATIONS / "CareOptima_AI_pitch_deck.pptx")
+    prs.save(PRESENTATIONS / "CapaciSus_AI_pitch_deck.pptx")
 
 
 def _pptx(e: dict[str, Any]) -> None:
     """Build the final deck with the supplied application screenshots."""
     prs = Presentation()
     prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
-    prs.core_properties.title = "CareOptima AI | Board pitch"
+    prs.core_properties.title = "CapaciSus AI | Board pitch"
     prs.core_properties.subject = "Healthcare capacity, supplies and sustainability decision support"
     notes = [
-        "CareOptima is an evidence-to-decision workflow, not an autonomous control. Synthetic challenge outcomes, external references and hypothetical scenarios are separated.",
+        "CapaciSus AI is an evidence-to-decision workflow, not an autonomous control. Synthetic challenge outcomes, external references and hypothetical scenarios are separated.",
         "Source: official challenge brief and synthetic hackathon dataset. The supplied scenario includes no actual supply, procurement, waste-mass or utility-use measurements.",
         "Source: verified processed analytical outputs. Results are synthetic, country-level averages of regional observations and not actual country or provider outcomes.",
         "Screenshot source: assets/screenshots/executive_overview.png. Scenario shown is All countries, 2018-2024; it is a product view, not a new analytical result.",
@@ -950,9 +950,9 @@ def _pptx(e: dict[str, Any]) -> None:
         "Screenshot source: assets/screenshots/action_centre.png. Brazil BRA-R03 is the automatically selected priority region in the captured latest-Q4 view; this is separate from fixed global report findings.",
         "Close: sponsor local validation with responsible clinical, operations, procurement, analytics and sustainability owners. Maintain human review and appropriate source attribution.",
     ]
-    s = _slide_base(prs, 1, "CareOptima AI")
+    s = _slide_base(prs, 1, "CapaciSus AI")
     _text(s, .75, 1.25, 11.8, .38, "10ALYTICS GLOBAL HACKATHON  |  HEALTH TRACK - SDG 12", 12, ACCENT, True)
-    _text(s, .75, 1.72, 11.7, .55, "CareOptima AI", 34, TEAL, True)
+    _text(s, .75, 1.72, 11.7, .55, "CapaciSus AI", 34, TEAL, True)
     _text(s, .75, 2.38, 11.7, .82, "Deliver more care.\nWaste fewer resources.", 27, ACCENT, True)
     _text(s, .8, 4.05, 10.9, .9, "Healthcare operations signals into clear forecasts,\npractical scenarios and accountable action.", 20, SLATE)
     _text(s, .8, 5.55, 11.5, .62, "A human-centred decision-support product - not an autonomous clinical or purchasing system.", 14, ACCENT, True)
@@ -1022,14 +1022,14 @@ def _pptx(e: dict[str, Any]) -> None:
     _text(s, .85, 6.72, 11.5, .25, "Screenshot scenario: Brazil BRA-R03 | 2024 Q4 | synthetic fictional-region evidence.", 8, MUTED)
 
     s = _slide_base(prs, 8, "Responsible implementation")
-    _text(s, .9, 1.5, 11.5, .65, "CareOptima AI", 18, ACCENT, True)
+    _text(s, .9, 1.5, 11.5, .65, "CapaciSus AI", 18, ACCENT, True)
     _text(s, .9, 2.2, 11.5, 1.2, "Better decisions begin\nwith better local evidence.", 32, TEAL, True)
     _text(s, .95, 4.25, 11.3, .8, "Sponsor a focused validation pilot with clinical operations, pharmacy/procurement, analytics and sustainability owners.", 19, SLATE)
     _text(s, .95, 5.35, 11.3, .75, "Establish trusted baselines. Test forecasts in shadow mode. Measure safety, access and resource outcomes. Keep people accountable.", 14, TEAL, True)
     _text(s, .95, 6.35, 11.3, .32, "Synthetic challenge outcomes | real-world JMP/WHO references | hypothetical facility scenarios", 9, RED, True)
     for slide, note in zip(prs.slides, notes):
         slide.notes_slide.notes_text_frame.text = note
-    prs.save(PRESENTATIONS / "CareOptima_AI_pitch_deck.pptx")
+    prs.save(PRESENTATIONS / "CapaciSus_AI_pitch_deck.pptx")
 
 
 def _supporting_materials(e: dict[str, Any]) -> None:
@@ -1038,8 +1038,8 @@ def _supporting_materials(e: dict[str, Any]) -> None:
 
 Approximate spoken time: 4:45–5:15 at a measured pace. Follow the revised eight-slide deck; adapt to official pitch rules.
 
-### Slide 1 — CareOptima AI: decisions that protect care and resources (about 30 seconds)
-Imagine you are responsible for a hospital network. Waiting lists are growing, teams are under pressure, and essential supplies have long lead times. You need to make decisions quickly — but you cannot safely act on a chart without knowing what it measures. CareOptima AI is designed to connect operational signals, forecasts and practical scenarios to accountable human review.
+### Slide 1 — CapaciSus AI: decisions that protect care and resources (about 30 seconds)
+Imagine you are responsible for a hospital network. Waiting lists are growing, teams are under pressure, and essential supplies have long lead times. You need to make decisions quickly — but you cannot safely act on a chart without knowing what it measures. CapaciSus AI is designed to connect operational signals, forecasts and practical scenarios to accountable human review.
 
 ### Slide 2 — A connected operating challenge (about 35 seconds)
 The challenge is not one metric. It is capacity and access alongside supply continuity and avoidable resource use. The hackathon dataset gives us a synthetic environment to explore the first part of that problem, but it contains no actual admissions, stock transactions, procurement, waste mass, water or energy records. So the product makes the boundary visible: analysis is synthetic, external service references are real-world context, and calculator inputs are hypothetical until replaced with facility data.
@@ -1048,19 +1048,19 @@ The challenge is not one metric. It is capacity and access alongside supply cont
 In this scenario, acute-phase ICU occupancy rose {e['icu_delta_pp']:.3f} percentage points against the pre-pandemic phase. The equal-country mean of regional median elective waits increased {e['wait_change_weeks']:.3f} weeks from 2019 to 2021. None of the {e['country_count']} simulated countries returned to or below their 2019 elective waiting-time baseline by 2024; the recovery categories were {e['recovery_counts'].get('partial_recovery', 0)} partial, {e['recovery_counts'].get('substantial_recovery', 0)} substantial and {e['recovery_counts'].get('worsened', 0)} worsened. These are synthetic country-group summaries, not actual national outcomes or pooled patient waits. The management response is to reconcile local waiting lists and pathway constraints, with safety and quality controls.
 
 ### Slide 4 — The product journey (about 35 seconds)
-CareOptima takes a user from the Executive Overview into performance intelligence, then a selected-region forecast, a resource or procurement scenario, and finally structured management actions and a downloadable briefing. The Action Centre records priority, issue, evidence, action, owner, monitoring indicator and limitations. It is a workflow for making review accountable — not an automatic decision engine. Slide 4 uses the supplied Executive Overview application screenshot and labels its visible scenario separately from the report findings.
+CapaciSus AI takes a user from the Executive Overview into performance intelligence, then a selected-region forecast, a resource or procurement scenario, and finally structured management actions and a downloadable briefing. The Action Centre records priority, issue, evidence, action, owner, monitoring indicator and limitations. It is a workflow for making review accountable — not an automatic decision engine. Slide 4 uses the supplied Executive Overview application screenshot and labels its visible scenario separately from the report findings.
 
 ### Slide 5 — Predictive intelligence, honestly evaluated (about 45 seconds)
 The model predicts the next quarter’s elective wait for the same fictional region. We used a chronological split: train through 2022, choose between models on 2023 validation data, and evaluate once on the held-out 2024 period. The selected Random Forest achieved an MAE of {e['model_test']['Random Forest']['mae_weeks']:.3f} weeks, compared with {e['model_test']['Persistence']['mae_weeks']:.3f} for persistence — an {e['model_test_improvement_pct']:.3f}% reduction in test MAE. Current wait and recent wait history are the most influential predictors in validation permutation analysis. This is a modest improvement on known synthetic regions, not proof of generalization. The app’s 2025 Q1 view is a demonstration projection with no observed target in the supplied data.
 
 ### Slide 6 — Sustainability and essential supplies (about 45 seconds)
-The WHO/UNICEF JMP’s 2025 global estimates show the share of health-care facilities meeting basic service definitions — including water, sanitation, hygiene, environmental cleaning and health-care waste management. They do not tell us how much waste a facility generates or how much water it consumes, and missing country estimates remain unavailable rather than zero. CareOptima’s calculators let an operator test explicit assumptions. For example, 500 admissions and a hypothetical reduction in average stay from five to four-and-a-half days releases 250 bed-days. If that capacity is reused, it equates to 55 theoretical additional episodes. Alternatively, if admissions stay fixed and the user enters hypothetical marginal factors of 100 litres and 0.3 kilograms per bed-day, the calculator returns 25,000 litres and 75 kilograms of potential avoidance. Those options are alternatives, not additive benefits; neither is an observed impact or a WHO rate.
+The WHO/UNICEF JMP’s 2025 global estimates show the share of health-care facilities meeting basic service definitions — including water, sanitation, hygiene, environmental cleaning and health-care waste management. They do not tell us how much waste a facility generates or how much water it consumes, and missing country estimates remain unavailable rather than zero. CapaciSus AI’s calculators let an operator test explicit assumptions. For example, 500 admissions and a hypothetical reduction in average stay from five to four-and-a-half days releases 250 bed-days. If that capacity is reused, it equates to 55 theoretical additional episodes. Alternatively, if admissions stay fixed and the user enters hypothetical marginal factors of 100 litres and 0.3 kilograms per bed-day, the calculator returns 25,000 litres and 75 kilograms of potential avoidance. Those options are alternatives, not additive benefits; neither is an observed impact or a WHO rate.
 
 ### Slide 7 — Innovation, impact and scaling (about 40 seconds)
 The innovation is the disciplined connection between evidence, forecasting, scenario testing and a structured human decision. In the inventory example, 45 usable units with demand of 10 a day and a five-day lead time imply 50 units of demand before replenishment: a potential five-unit shortage under those inputs. That prompts an urgent review, not an automatic order. To scale responsibly, start with local definitions and governance, validate data and safety, run forecasts in shadow mode, examine subgroup errors and workflow fit, then consider a monitored pilot with override and stop criteria. Measure real waste, utilities, stock, activity and patient outcomes before setting targets.
 
 ### Slide 8 — Closing (about 25 seconds)
-CareOptima helps decision-makers ask better operational questions and make the resulting review visible. We recommend a focused local validation pilot owned jointly by clinical operations, pharmacy and procurement, analytics and sustainability teams. Establish trusted baselines, test forecasts against a simple comparator, and keep people accountable. Better decisions begin with better local evidence.
+CapaciSus AI helps decision-makers ask better operational questions and make the resulting review visible. We recommend a focused local validation pilot owned jointly by clinical operations, pharmacy and procurement, analytics and sustainability teams. Establish trusted baselines, test forecasts against a simple comparator, and keep people accountable. Better decisions begin with better local evidence.
 
 **Source and scope note:** Challenge outcomes and named regions are synthetic. JMP/WHO statistics are separately cited real-world references. Scenarios use hypothetical user inputs. No causal, measured savings, clinical, or procurement-automation claim is made.
 """, encoding="utf-8")
@@ -1154,7 +1154,7 @@ def main() -> None:
     print(json.dumps({
         "report_markdown": str(REPORTS / "analytical_report.md"),
         "report_pdf": str(REPORTS / "analytical_report.pdf"),
-        "pitch_deck": str(PRESENTATIONS / "CareOptima_AI_pitch_deck.pptx"),
+        "pitch_deck": str(PRESENTATIONS / "CapaciSus_AI_pitch_deck.pptx"),
         "presentation_script": str(PRESENTATIONS / "presentation_script.md"),
         "demo_walkthrough": str(PRESENTATIONS / "demo_walkthrough.md"),
         "judge_questions": str(PRESENTATIONS / "judge_questions.md"),

@@ -1,4 +1,4 @@
-# CareOptima AI — Agent instructions
+# CapaciSus AI — Agent instructions
 
 ## Mission and constraints
 Build a working, defensible healthcare operations decision-support MVP for the 10Alytics Global Hackathon Health Track (SDG 12). One developer, seven hours total, deadline Sunday 29 November 2026 (exact portal cutoff must be checked by developer). Read PROJECT_SPEC.md, METHODOLOGY.md, IMPLEMENTATION_PLAN.md and the official challenge brief/data dictionary before implementation. Official requirements take precedence over proposed enhancements. Work only on the stage explicitly requested. Do not expand scope without approval.

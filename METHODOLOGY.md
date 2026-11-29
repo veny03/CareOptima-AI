@@ -1,4 +1,4 @@
-# CareOptima AI — Analytical methodology
+# CapaciSus AI — Analytical methodology
 
 This is the proposed implementation method, not a statement of findings. Compute every result from the raw data and check the challenge brief. Report any deviation from these methods explicitly.
 

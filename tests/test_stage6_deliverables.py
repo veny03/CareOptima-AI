@@ -83,7 +83,7 @@ def test_generated_stage6_deliverables_exist_and_deck_has_eight_slides():
     presentation = ROOT / "presentations"
     assert (reports / "analytical_report.pdf").read_bytes().startswith(b"%PDF")
     assert (reports / "analytical_report.md").stat().st_size > 5000
-    deck = Presentation(presentation / "CareOptima_AI_pitch_deck.pptx")
+    deck = Presentation(presentation / "CapaciSus_AI_pitch_deck.pptx")
     assert len(deck.slides) == 8
     assert all(slide.notes_slide.notes_text_frame.text.strip() for slide in deck.slides)
     slide4 = " ".join(shape.text for shape in deck.slides[3].shapes if shape.has_text_frame)
@@ -96,11 +96,13 @@ def test_generated_stage6_deliverables_exist_and_deck_has_eight_slides():
     assert "5,600" in slide6 and "5,000" in slide6
     assert "250 units" in slide6 and "25,000" in slide6 and "75 kg" in slide6
     slide1 = " ".join(shape.text for shape in deck.slides[0].shapes if shape.has_text_frame)
-    assert "CareOptima AI" in slide1 and "Deliver more care." in slide1
+    assert "CapaciSus AI" in slide1 and "Deliver more care." in slide1
     slide7 = " ".join(shape.text for shape in deck.slides[6].shapes if shape.has_text_frame)
     assert "ACTION CENTRE" in slide7
     picture_count = sum(1 for slide in deck.slides for shape in slide.shapes if shape.shape_type == 13)
     assert picture_count >= 5
+
+
     for filename in [
         "presentation_script.md",
         "demo_walkthrough.md",
@@ -113,3 +115,12 @@ def test_generated_stage6_deliverables_exist_and_deck_has_eight_slides():
     assert "Potential expiry exposure **10 units / $20**" in walkthrough
     assert "Tick **Provide water factor**" in walkthrough
     assert "Download selected-scope management brief (Markdown)" in walkthrough
+
+
+def test_generated_deliverables_use_capacisus_branding():
+    report = (ROOT / "reports" / "analytical_report.md").read_text(encoding="utf-8")
+    script = (ROOT / "presentations" / "presentation_script.md").read_text(encoding="utf-8")
+    assert report.startswith("# CapaciSus AI")
+    assert "CapaciSus AI" in script
+    assert "CareOptima" not in report
+    assert "CareOptima" not in script

@@ -1,1 +1,1 @@
-"""Reusable CareOptima data and analysis modules."""
+"""Reusable CapaciSus AI data and analysis modules."""

@@ -1,4 +1,4 @@
-# CareOptima AI — Product specification
+# CapaciSus AI — Product specification
 
 **Tagline:** Deliver more care. Waste fewer resources.
 **Track:** Health — Healthcare Capacity, Supplies and Waste. SDG 12, complementary SDG 3.

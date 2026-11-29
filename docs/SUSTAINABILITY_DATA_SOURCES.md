@@ -1,6 +1,6 @@
 # Stage 2 — External sustainability data
 
-Retrieved 2026-11-28. All entries in `data/external/` are real-world external references and are kept distinct from the synthetic CareOptima challenge data. No country indicator is assigned to a fictional health-system region.
+Retrieved 2026-11-28. All entries in `data/external/` are real-world external references and are kept distinct from the synthetic CapaciSus AI challenge data. No country indicator is assigned to a fictional health-system region.
 
 ## WHO/UNICEF JMP healthcare-facility estimates
 

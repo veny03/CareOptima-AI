@@ -1,4 +1,4 @@
-"""CareOptima AI — local-first Streamlit operations and sustainability app."""
+"""CapaciSus AI — local-first healthcare capacity and sustainability intelligence app."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from src.scenarios import calculate_capacity_scenario, calculate_inventory_scena
 
 
 ROOT = Path(__file__).resolve().parent
-SYNTHETIC_NOTICE = "Synthetic hackathon scenario data — not actual country performance"
+SYNTHETIC_NOTICE = "Simulated healthcare performance data — not verified national statistics"
 EXTERNAL_NOTICE = "Real-world external reference data — country-level service estimates; not fictional-region observations"
 SCENARIO_NOTICE = "Hypothetical facility-input scenario — not observed inventory, resource use or savings"
 COLORS = {"navy": "#103A43", "teal": "#16877C", "background": "#F1F5F9", "amber": "#D97706", "red": "#DC2626", "slate": "#64748B"}
@@ -71,7 +71,7 @@ COLUMN_LABELS = {
 }
 
 
-st.set_page_config(page_title="CareOptima AI", page_icon="CO", layout="wide", initial_sidebar_state="expanded")
+st.set_page_config(page_title="CapaciSus AI", page_icon="CS", layout="wide", initial_sidebar_state="expanded")
 
 
 @st.cache_data(show_spinner="Loading validated local data and existing analysis outputs…")
@@ -198,7 +198,7 @@ def _scope_label(country: str, system_code: str, years: tuple[int, int]) -> str:
 
 def _sidebar(data: dict[str, Any]) -> tuple[str, str, tuple[int, int], str]:
     with st.sidebar:
-        st.markdown("<div class='brand-lockup'><div class='brand-mark'>C</div><div><strong>CareOptima</strong><small>AI · HEALTH SYSTEMS</small></div></div><p class='brand-tagline'>Deliver more care.<br>Waste fewer resources.</p>", unsafe_allow_html=True)
+        st.markdown("<div class='brand-lockup'><div class='brand-mark'>CS</div><div><strong>CapaciSus AI</strong><small>HEALTHCARE CAPACITY &amp; SUSTAINABILITY INTELLIGENCE</small></div></div><p class='brand-tagline'>Deliver more care.<br>Waste fewer resources.</p>", unsafe_allow_html=True)
         st.markdown("<div class='sidebar-section-label'>WORKSPACE</div>", unsafe_allow_html=True)
         page = st.radio("Navigate", [
             "Executive Overview", "Healthcare Performance", "Capacity Early Warning",
@@ -211,18 +211,18 @@ def _sidebar(data: dict[str, Any]) -> tuple[str, str, tuple[int, int], str]:
             systems = systems.loc[systems.country_name.eq(country)]
         codes = sorted(systems.system_code.dropna().unique().tolist())
         region_code = st.selectbox("Fictional region", ["All regions", *codes], index=0)
-        years = st.slider("Synthetic-data period", 2018, 2024, (2018, 2024), step=1)
+        years = st.slider("Performance data period", 2018, 2024, (2018, 2024), step=1)
         st.markdown("<div class='sidebar-section-label'>ANALYSIS SCOPE</div>", unsafe_allow_html=True)
-        st.caption("Date range filters synthetic performance views. Model evaluation and JMP reference years remain fixed and separately labelled.")
-        with st.expander("About & methodology"):
+        st.caption("Date range filters healthcare performance views. Model evaluation and external reference years remain fixed and separately labelled.")
+        with st.expander("Data Sources & Methodology"):
             st.markdown(
-                "**Data layers**\n\n"
-                "- Official challenge performance, workforce and spending values describe a simulated scenario and fictional regions.\n"
-                "- WHO/UNICEF JMP and WHO statistics are real-world references and are never joined to fictional-region outcomes.\n"
-                "- Forecasts are model outputs; planner inputs are hypothetical.\n\n"
-                "**Methods**\n\n"
+                "**Data sources**\n\n"
+                "- **Healthcare Performance Data:** performance, workforce and spending values from the supplied simulated dataset, covering fictional regions. They are not verified national statistics.\n"
+                "- **Sustainability Reference Data:** WHO/UNICEF JMP and WHO healthcare-waste references. These external sources are kept separate from fictional-region outcomes.\n"
+                "- **Illustrative Facility Scenarios:** planner inputs are user-entered assumptions, not measured facility activity or realized savings.\n\n"
+                "**Analytical methods and limitations**\n\n"
                 "Country/quarter summaries use equal regional averages; annual performance uses quarterly means. The capacity strain index uses three equally weighted empirical percentiles fixed to pooled pre-pandemic observations. Recovery percent is (2021 wait − 2024 wait)/(2021 wait − 2019 wait) × 100.\n\n"
-                "The forecast predicts the next consecutive quarter for known fictional regions, with chronological target-year splits and a persistence comparator. Annual Q4 workforce values are used only when strictly prior to forecast origin. Model importance is associative, not causal.\n\n"
+                "**Predictive Capacity Intelligence** predicts the next consecutive quarter for known fictional regions, with chronological target-year splits and a persistence comparator. Annual Q4 workforce values are used only when strictly prior to forecast origin. Forecasts are historical model evaluations and demonstrations, not live predictions; model importance is associative, not causal.\n\n"
                 "Scenario calculators use user-entered assumptions. Results are not realized savings, optimized orders, clinical targets or automated decisions. Human review and local verification are required."
             )
         return page, country, years, region_code
@@ -261,8 +261,7 @@ def _selected_region(data: dict[str, Any], country: str, region_code: str) -> tu
 def _render_overview(data: dict[str, Any], country: str, years: tuple[int, int], region_code: str) -> None:
     st.title("Executive Overview")
     st.write("A clear view of care access, capacity pressure and responsible resource decisions.")
-    st.info("The challenge performance, workforce and spending data are simulated. Country labels and region names do not make those values actual country outcomes.")
-    st.caption(f"Current synthetic-data view: {_scope_label(country, region_code, years)}")
+    st.caption(f"Healthcare Performance Data · {_scope_label(country, region_code, years)}")
     headline = _executive_metrics(data)
     st.subheader("A system-wide access and capacity review is warranted")
     st.caption("Global findings are fixed across the synthetic challenge dataset and do not change with the selected country or region.")
@@ -283,7 +282,7 @@ def _render_overview(data: dict[str, Any], country: str, years: tuple[int, int],
             "protect clinically appropriate care and verify against current operational data.</div>", unsafe_allow_html=True,
         )
     with st.expander("Dataset coverage and interpretation"):
-        st.write("The dataset contains 32 country labels, 212 fictional regions and quarterly observations from 2018–2024. Performance, workforce and spending values are synthetic. ICU occupancy is not general inpatient bed occupancy; headline aggregates come from existing verified analytical outputs.")
+        st.write("The dataset contains 32 country labels, 212 fictional regions and quarterly observations from 2018–2024. Performance, workforce and spending values are simulated and are not verified national statistics. ICU occupancy is not general inpatient bed occupancy; headline aggregates come from existing verified analytical outputs.")
         st.write("Forecast improvement is held-out 2024 mean absolute error relative to persistence. It is historical scenario evaluation, not a live 2026 forecast.")
 
     perf_scope = _filter_scope(data, country, years, region_code)
@@ -323,7 +322,8 @@ def _render_overview(data: dict[str, Any], country: str, years: tuple[int, int],
 
 
 def _render_performance(data: dict[str, Any], country: str, years: tuple[int, int], region_code: str) -> None:
-    st.title("Healthcare Performance Intelligence")
+    st.title("Healthcare Performance Data")
+    st.caption("Historical Performance Analysis · descriptive trends, recovery patterns and capacity context")
     perf = _filter_scope(data, country, years, region_code)
     if perf.empty:
         st.warning("No performance data for the current filters.")
@@ -452,7 +452,7 @@ def _render_performance(data: dict[str, Any], country: str, years: tuple[int, in
 
 
 def _render_forecast(data: dict[str, Any], country: str, region_code: str) -> None:
-    st.title("Capacity Early Warning")
+    st.title("Predictive Capacity Intelligence")
     st.info("The 2025 Q1 demonstration forecasts use 2024 Q4 synthetic observations. Actual 2025 outcomes are not supplied. These are not current 2026 predictions.")
     forecasts = _safe(data["processed"].get("next_quarter_forecasts"))
     metrics = data["reports"].get("model_metrics", {})
@@ -557,7 +557,7 @@ def _render_forecast(data: dict[str, Any], country: str, region_code: str) -> No
 
 
 def _render_sustainability(data: dict[str, Any], country: str) -> None:
-    st.title("Sustainability Intelligence")
+    st.title("Sustainability Reference Data")
     st.info(EXTERNAL_NOTICE)
     st.markdown("JMP basic-service indicators describe availability of services at healthcare facilities. They do **not** measure waste mass, water consumption, energy use, or the fictional regions in the synthetic data.")
     global_2025 = _safe(data["processed"].get("jmp_global_2025"))
@@ -634,7 +634,7 @@ def _render_sustainability(data: dict[str, Any], country: str) -> None:
 
 
 def _render_planner(data: dict[str, Any], country: str, region_code: str) -> None:
-    st.title("Resource & Procurement Planner")
+    st.title("Illustrative Facility Scenarios")
     st.caption("Both tools use hypothetical facility inputs. No measured admissions, general bed occupancy, inventory, waste, water use, energy use or procurement transactions are present in the challenge dataset.")
     try:
         selected, _, _ = _selected_region(data, country, region_code)
@@ -747,7 +747,7 @@ def _render_planner(data: dict[str, Any], country: str, region_code: str) -> Non
             if demand == 0:
                 st.info("Zero demand: stock coverage is not applicable; review expiry or excess stock instead of dividing by zero.")
             csv = pd.DataFrame([result]).to_csv(index=False)
-            st.download_button("Download inventory scenario CSV", csv, file_name="careoptima_hypothetical_inventory_scenario.csv", mime="text/csv", key="inventory_download")
+            st.download_button("Download inventory scenario CSV", csv, file_name="capacisus_hypothetical_inventory_scenario.csv", mime="text/csv", key="inventory_download")
             st.caption("Management prompts only: verify physical stock, orders, expiry and clinical criticality; consider approved FEFO rotation or redistribution. No purchase order is generated.")
 
 
@@ -807,7 +807,7 @@ def _render_actions(data: dict[str, Any], country: str, region_code: str) -> Non
                 st.write(item["rationale"])
                 st.warning(item["limitation"])
     brief = render_management_brief(selected, recs, pd.Series(forecast) if forecast is not None else None, st.session_state.get("capacity_scenario"), st.session_state.get("inventory_scenario"))
-    st.download_button("Download selected-scope management brief (Markdown)", brief, file_name=f"careoptima_brief_{selected.system_code}.md", mime="text/markdown", type="primary")
+    st.download_button("Download selected-scope management brief (Markdown)", brief, file_name=f"capacisus_brief_{selected.system_code}.md", mime="text/markdown", type="primary")
     st.caption("No recommendation automatically changes staffing, discharge, procurement or clinical practice. External sustainability context is separately identified and not imputed to fictional regions.")
 
 
@@ -828,7 +828,7 @@ def main() -> None:
     [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {{ background: #F1F5F9; border-color: #D8E3E7; }}
     [data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {{ color: {COLORS['navy']}; font-weight: 600; }}
     .brand-lockup {{ display:flex; align-items:center; gap:10px; padding:.45rem .2rem .1rem; color:{COLORS['navy']}; }}
-    .brand-mark {{ display:grid; place-items:center; width:38px; height:38px; border-radius:12px; background:{COLORS['teal']}; color:#fff; font-size:22px; font-weight:800; }}
+    .brand-mark {{ display:grid; place-items:center; width:38px; height:38px; border-radius:12px; background:{COLORS['teal']}; color:#fff; font-size:16px; font-weight:800; letter-spacing:-.04em; }}
     .brand-lockup strong {{ display:block; font-size:19px; letter-spacing:-.03em; }}
     .brand-lockup small {{ display:block; margin-top:2px; color:#64748B; font-size:9px; letter-spacing:.13em; font-weight:700; }}
     .brand-tagline {{ color:#475569; font-size:13px; line-height:1.35; margin: .35rem 0 1rem; }}
@@ -841,7 +841,7 @@ def main() -> None:
     @media (max-width: 900px) {{ [data-testid="stMetric"] {{ min-height: 90px; padding:10px; }} }}
     </style>
     """, unsafe_allow_html=True)
-    st.markdown(f"<div style='font-size:13px;color:{COLORS['teal']};font-weight:700;letter-spacing:.08em'>CAREOPTIMA AI</div>", unsafe_allow_html=True)
+    st.markdown(f"<div style='font-size:13px;color:{COLORS['teal']};font-weight:700;letter-spacing:.08em'>CAPACISUS AI</div>", unsafe_allow_html=True)
     try:
         data = _load_data()
     except ApplicationDataError as exc:
@@ -868,7 +868,6 @@ def main() -> None:
         _render_planner(data, country, region_code)
     elif page == "Action Centre":
         _render_actions(data, country, region_code)
-    st.markdown(f"<hr><div style='color:{COLORS['slate']};font-size:12px'>{SYNTHETIC_NOTICE}. Real-world external reference data and hypothetical facility scenarios are labelled separately.</div>", unsafe_allow_html=True)
 
 
 if __name__ == "__main__":

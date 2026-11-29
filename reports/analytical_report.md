@@ -1,4 +1,4 @@
-# CareOptima AI — Healthcare capacity, supplies and sustainability
+# CapaciSus AI — Healthcare capacity, supplies and sustainability
 
 **Board analytical report | 29 November 2026**
 

@@ -1,4 +1,4 @@
-# CareOptima AI — Seven-hour implementation plan
+# CapaciSus AI — Seven-hour implementation plan
 
 One developer with Codex. Deadline Sunday 29 November 2026; confirm exact submission time, AI-use rules, solo eligibility and permission to publish datasets. Reserve time to submit. This is a target, not a guaranteed schedule. Total 420 minutes. Stop after each requested stage and report results. Do not start optional work if critical path slips.
 
