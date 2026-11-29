@@ -1,9 +1,11 @@
 # Stage 6 submission checklist
 
+Live application: https://capacisus-ai.streamlit.app/
+
 ## Deliverables
 - [ ] Open and proof the PDF analytical report; confirm synthetic-data and source labels.
 - [ ] Open the editable PPTX; confirm all 8 slides, metrics, charts, and footers render.
-- [x] Embed the supplied final application screenshots on Slides 4-7; retain visible scenario labels and do not use PDF print captures.
+- [x] Embed the supplied current application screenshots on Slides 4, 6 and 7; do not use PDF print captures.
 - [ ] Rehearse the presentation script and timed 3-minute demo; avoid unsupported impact claims.
 - [ ] Keep judge Q&A and evidence outputs available offline.
 - [ ] Confirm app launches locally from repository root with `.venv/Scripts/python.exe -m streamlit run app.py`.

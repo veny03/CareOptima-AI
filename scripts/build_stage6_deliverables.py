@@ -30,6 +30,7 @@ from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.pdfgen import canvas
 from reportlab.platypus import (
     BaseDocTemplate,
     Flowable,
@@ -41,7 +42,7 @@ from reportlab.platypus import (
     Table,
     TableStyle,
 )
-from reportlab.lib.utils import simpleSplit
+from reportlab.lib.utils import ImageReader, simpleSplit
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -63,6 +64,7 @@ RED = "B42318"
 AMBER = "B45309"
 GREEN = "15803D"
 WHITE = "FFFFFF"
+APP_URL = "https://capacisus-ai.streamlit.app/"
 
 
 def _csv(name: str) -> pd.DataFrame:
@@ -241,16 +243,21 @@ The synthetic challenge tables follow a star schema: country (32 rows), date (28
 
 **Capacity Strain Index (synthetic derived measure).** ICU occupancy, elective wait and ED four-hour performance are each ranked against pooled pre-pandemic region-quarter observations (2018 Q1–2020 Q1) using empirical midrank percentiles; the ED component is reversed so higher scores mean more strain. The three component percentiles are equally weighted and averaged; no weights are renormalized when an input is missing. The phase mean score was {e['capacity_phase'].get('Pre-Pandemic', float('nan')):.1f} pre-pandemic, {e['capacity_phase'].get('Acute Pandemic', float('nan')):.1f} acute, {e['capacity_phase'].get('Recovery', float('nan')):.1f} recovery and {e['capacity_phase'].get('Post-Pandemic', float('nan')):.1f} post-pandemic. Country means first average their regions; the reported phase comparison then weights countries equally. This relative composite is not bed occupancy, an absolute capacity estimate or a clinical threshold.
 
+**How to read key terms.** Capacity strain is a relative index: higher values mean that the selected combination of ICU occupancy, elective waits and ED performance sits under more pressure than the pooled pre-pandemic reference. Persistence forecasting carries the latest observed wait forward as a simple comparator. Recovery percentage describes how much of the 2019-to-2021 deterioration had closed by 2024; it is an analytical comparison, not a service target.
+
 ## Executive decision
 
 ### Headline recommendation
-Use the application as a **human-reviewed investigation and planning aid**: prioritize local validation of elective waiting-time and capacity signals; pair any capacity scenario with patient-safety and quality review; and establish facility-level stock, procurement, waste-mass, water and energy baselines before claiming sustainability or savings outcomes. Do not treat synthetic evidence as national performance or authorize automatic staffing, discharge or purchasing decisions.
+Use CapaciSus AI as a **human-reviewed investigation and planning aid**. Start with the access and capacity signals, validate them against local operational and safety records, and establish facility baselines for stock, procurement, waste, water and energy before discussing savings. The application does not authorize automatic staffing, discharge or purchasing decisions.
+
+### Executive summary in plain language
+Access pressure increased in the simulated scenario, and the selected forecasting model was modestly more accurate than simply carrying the last wait forward. The results help a healthcare team decide what to investigate next; they do not prove causes, clinical effectiveness or national performance. External WHO/UNICEF references provide context only, while facility scenarios depend on user-entered assumptions.
 
 ### Four verified findings
 1. **ICU occupancy rose by {e['icu_delta_pp']:.3f} percentage points** from the pre-pandemic to acute-pandemic phase. This is an equal-country average of regional means in the synthetic data; ICU occupancy is not general-bed occupancy.
 2. **Average regional median elective waits increased by {e['wait_change_weeks']:.3f} weeks** between 2019 and 2021 ({e['wait_2019_weeks']:.3f} to {e['wait_2021_weeks']:.3f} weeks). This is not a pooled patient median.
 3. **None of the {e['country_count']} simulated countries returned to or below their 2019 elective waiting-time baseline by 2024.** The analytical categories were {e['recovery_counts'].get('partial_recovery', 0)} partial, {e['recovery_counts'].get('substantial_recovery', 0)} substantial and {e['recovery_counts'].get('worsened', 0)} worsened. These are synthetic comparisons, not actual country outcomes.
-4. The validation-selected **{s}** reduced held-out 2024 MAE by **{e['model_test_improvement_pct']:.3f}%** versus persistence ({m['mae_weeks']:.3f} vs {p['mae_weeks']:.3f} weeks; n={m['n']}). The evaluation covers later quarters in known fictional regions; it is not a live 2026 forecast.
+4. The validation-selected **{s}** reduced held-out 2024 **mean absolute error (MAE)** by **{e['model_test_improvement_pct']:.3f}%** versus persistence ({m['mae_weeks']:.3f} vs {p['mae_weeks']:.3f} weeks; n={m['n']}). MAE is the average distance between a prediction and the later observed wait; lower is better. The evaluation covers later quarters in known fictional regions, not a live 2026 forecast.
 
 The overview values above are fixed global analytical results. Country/region filters in the application change selected-scope views, but not held-out model metrics or external JMP references.
 
@@ -832,7 +839,7 @@ def _pptx(e: dict[str, Any]) -> None:
         "Source: reports/model_metrics.json and held-out outputs. Train through 2022, validate 2023, test 2024. Test covers known synthetic regions; 2025 Q1 is a demonstration forecast only.",
         "Sources: WHO/UNICEF JMP healthcare-facility 2025 global estimates (https://washdata.org/data/healthcare); WHO health-care-waste fact sheet (https://www.who.int/news-room/fact-sheets/detail/health-care-waste/). User-entered scenarios are hypothetical.",
         "Existing Action Centre and tested calculator outputs. Resource factors and facility inventory values are illustrative; no impact is measured. Scaling pathway is proposed validation, not established deployment.",
-        "Close: sponsor local validation with responsible clinical, operations, procurement, analytics and sustainability owners. Maintain human review and appropriate source attribution.",
+        f"Close: sponsor local validation with responsible clinical, operations, procurement, analytics and sustainability owners. Live application: {APP_URL} Maintain human review and appropriate source attribution.",
     ]
 
     s = _slide_base(prs, 1, "CapaciSus AI")
@@ -934,6 +941,123 @@ def _pptx(e: dict[str, Any]) -> None:
     prs.save(PRESENTATIONS / "CapaciSus_AI_pitch_deck.pptx")
 
 
+def _presentation_pdf(e: dict[str, Any]) -> None:
+    """Export a compact, self-contained PDF version of the eight-slide pitch."""
+    out = PRESENTATIONS / "CapaciSus_AI_pitch_deck.pdf"
+    width, height = 13.333 * 72, 7.5 * 72
+    c = canvas.Canvas(str(out), pagesize=(width, height), pageCompression=1)
+    c.setTitle("CapaciSus AI | Pitch deck")
+    c.setAuthor("CapaciSus AI")
+
+    def text(value: str, x: float, top: float, max_width: float, size: float = 14, color: str = SLATE, bold: bool = False, leading: float | None = None) -> None:
+        c.setFillColor(colors.HexColor(f"#{color}"))
+        c.setFont("Helvetica-Bold" if bold else "Helvetica", size)
+        line_height = leading or size * 1.25
+        lines = simpleSplit(value, "Helvetica-Bold" if bold else "Helvetica", size, max_width)
+        for line_no, line in enumerate(lines):
+            c.drawString(x, height - top - line_no * line_height, line)
+
+    def slide(number: int, section: str, title: str, subtitle: str = "") -> None:
+        c.setFillColor(colors.HexColor("#F1F5F9")); c.rect(0, 0, width, height, fill=1, stroke=0)
+        c.setFillColor(colors.HexColor(f"#{TEAL}")); c.rect(0, height - 8, width, 8, fill=1, stroke=0)
+        text(f"CAPACISUS AI  |  {section.upper()}", 42, 34, width - 84, 9, ACCENT, True)
+        text(title, 42, 70, width - 84, 25, TEAL, True, 29)
+        if subtitle:
+            text(subtitle, 42, 108, width - 84, 11, SLATE, False, 14)
+        text(f"{number:02d} / 08", width - 82, height - 24, 48, 8, MUTED, True)
+        c.setStrokeColor(colors.HexColor("#D7E2E8")); c.line(42, 28, width - 42, 28)
+        text("Deliver more care. Waste fewer resources.", 42, height - 26, 260, 8, MUTED)
+        text(f"{number}", width - 58, height - 26, 20, 8, MUTED, True)
+
+    def image(path: Path, x: float, top: float, w: float, h: float) -> None:
+        c.drawImage(ImageReader(str(path)), x, height - top - h, width=w, height=h, preserveAspectRatio=True, anchor="c", mask="auto")
+
+    # 1: Introduction
+    slide(1, "Product introduction", "CapaciSus AI", "Healthcare Capacity & Sustainability Intelligence")
+    text("Deliver more care.\nWaste fewer resources.", 54, 205, 520, 31, ACCENT, True, 38)
+    text("A human-centred decision-support product that turns healthcare operations signals into forecasts, bounded scenarios and accountable action.", 54, 330, 560, 16, SLATE, False, 22)
+    text("10ALYTICS GLOBAL HACKATHON  |  HEALTH TRACK · SDG 12", 54, 475, 600, 11, ACCENT, True)
+    text("Synthetic challenge outcomes, real-world references and hypothetical facility inputs remain clearly separated.", 54, 535, 760, 10, RED, True)
+    c.showPage()
+
+    # 2: Problem
+    slide(2, "The problem", "Connected pressures need one operating view", "Demand, capacity, supply continuity and resource use interact in day-to-day decisions.")
+    problem_rows = [("Capacity pressure", "ICU strain and constrained throughput", RED), ("Access delays", "Elective waits rose in the scenario", AMBER), ("Supply continuity", "Stock, demand and lead-time blind spots", ACCENT), ("Resource use", "Waste and utilities need local measurement", GREEN)]
+    for idx, (label, detail, color) in enumerate(problem_rows):
+        x = 48 + idx * 215
+        c.setFillColor(colors.white); c.roundRect(x, height - 270, 190, 105, 8, fill=1, stroke=0)
+        text(label, x + 14, 205, 160, 14, color, True)
+        text(detail, x + 14, 237, 160, 10, SLATE, False, 13)
+    text("The supplied challenge dataset does not contain measured stock, procurement, admissions, waste mass, water or energy records. CapaciSus AI makes the evidence boundary visible instead of inventing missing measurements.", 58, 355, 780, 15, TEAL, True, 20)
+    c.showPage()
+
+    # 3: Evidence
+    slide(3, "What the data revealed", "Three verified headline findings", "Fixed global results from supplied analytical outputs; country names do not make outcomes real national statistics.")
+    cards = [(f"+{e['icu_delta_pp']:.3f} pp", "Acute ICU occupancy", "pre-pandemic to acute", RED), (f"+{e['wait_change_weeks']:.3f} weeks", "Elective waits", "2019 to 2021", RED), (f"{e['strict_recovered']}/{e['country_count']}", "At/below 2019 baseline", "by 2024", AMBER)]
+    for idx, (value, label, detail, color) in enumerate(cards):
+        x = 56 + idx * 285
+        c.setFillColor(colors.white); c.roundRect(x, height - 260, 250, 112, 8, fill=1, stroke=0)
+        text(value, x + 16, 190, 220, 23, color, True)
+        text(label, x + 16, 225, 220, 11, TEAL, True)
+        text(detail, x + 16, 245, 220, 9, MUTED)
+    text("Interpretation: access pressure remains a management question for local validation. Waits are equal-country means of regional medians, not pooled patient medians; the capacity signal is not general bed occupancy.", 58, 350, 800, 14, SLATE, True, 19)
+    text(f"Recovery categories: {int(e['recovery_counts'].get('partial_recovery', 0))} partial · {int(e['recovery_counts'].get('substantial_recovery', 0))} substantial · {int(e['recovery_counts'].get('worsened', 0))} worsened", 58, 455, 760, 11, MUTED)
+    c.showPage()
+
+    # 4: Solution screenshot
+    slide(4, "The solution", "One workflow from signal to accountable action", "Executive Overview keeps the evidence boundary visible before a user moves into planning.")
+    image(SCREENSHOTS / "executive_overview.png", 42, 145, 520, 320)
+    text("EXECUTIVE OVERVIEW", 600, 185, 260, 11, ACCENT, True)
+    text("Select a scope, understand pressure, review a bounded forecast, test a facility scenario, assign an owner and download the briefing.", 600, 225, 300, 15, SLATE, True, 21)
+    text("The application labels simulated challenge outcomes, external reference indicators and user-entered assumptions separately.", 600, 350, 300, 12, TEAL, False, 17)
+    text("Screenshot scenario: All countries | 2018–2024 | synthetic challenge view", 42, 500, 800, 9, MUTED)
+    c.showPage()
+
+    # 5: Predictive intelligence
+    slide(5, "Predictive intelligence", "8.043% lower average error", "MAE is the average distance between a prediction and the later observed wait; lower is better.")
+    mt = e["model_test"]
+    values = [("Persistence", mt["Persistence"]["mae_weeks"], SLATE), ("Ridge", mt["Ridge"]["mae_weeks"], ACCENT), ("Random Forest", mt["Random Forest"]["mae_weeks"], TEAL)]
+    for idx, (label, value, color) in enumerate(values):
+        y = 220 + idx * 78
+        text(f"{label}  {value:.3f} weeks", 65, y, 230, 12, SLATE, True)
+        c.setFillColor(colors.HexColor(f"#{color}")); c.roundRect(300, height - y - 12, value / 1.3 * 430, 22, 5, fill=1, stroke=0)
+    text("The selected model was evaluated on later quarters it did not train on. This is a historical scenario evaluation, not a guaranteed live forecast.", 65, 485, 660, 13, TEAL, True, 18)
+    text("Train through 2022 · validate 2023 · held-out test 2024 · known fictional regions only", 65, 565, 760, 10, RED, True)
+    c.showPage()
+
+    # 6: Innovation
+    slide(6, "Our innovation", "250 released bed-days, two alternative uses", "Illustrative calculator outputs make the decision trade-off explicit.")
+    image(SCREENSHOTS / "resource_planner.png", 42, 145, 480, 310)
+    text("CAPACITY REUSE", 575, 185, 230, 11, TEAL, True)
+    text("55 theoretical additional episodes", 575, 220, 300, 21, TEAL, True)
+    text("OR", 575, 285, 60, 12, MUTED, True)
+    text("RESOURCE AVOIDANCE", 575, 325, 260, 11, ACCENT, True)
+    text("25,000 litres of water\n75 kg of waste", 575, 365, 300, 21, ACCENT, True, 27)
+    text("The resource figures use explicitly hypothetical 100 L and 0.3 kg factors per released bed-day. They are not measured savings or WHO rates. Do not add the alternatives.", 575, 455, 300, 12, RED, True, 17)
+    c.showPage()
+
+    # 7: Action
+    slide(7, "From insight to action", "Make every signal actionable — and measurable", "The Action Centre puts priority, evidence, action, owner, monitoring and limitations in one view.")
+    image(SCREENSHOTS / "action_centre.png", 42, 145, 535, 330)
+    text("ACTION CENTRE", 615, 190, 250, 11, ACCENT, True)
+    text("Recommendations are investigation prompts for responsible stakeholders, not autonomous controls.", 615, 230, 280, 16, SLATE, True, 22)
+    text("Validate locally → shadow-test across time and sites → measure access, safety and resource outcomes → pilot with human override.", 615, 355, 280, 12, TEAL, False, 17)
+    text("Screenshot scenario: Brazil BRA-R03 | 2024 Q4 | synthetic fictional-region evidence", 42, 515, 800, 9, MUTED)
+    c.showPage()
+
+    # 8: Vision
+    slide(8, "Vision and next steps", "Better decisions begin with better local evidence", "Align responsible consumption with safer, more accessible care.")
+    text("SDG 12", 58, 195, 180, 23, ACCENT, True)
+    text("Measure and reduce resource waste at facility level.", 58, 235, 330, 14, SLATE, False, 18)
+    text("SDG 3", 470, 195, 180, 23, TEAL, True)
+    text("Protect access, safety and clinical accountability.", 470, 235, 330, 14, SLATE, False, 18)
+    text("Next: validate definitions, baseline local data, shadow-test forecasts, review subgroup errors, then run a monitored pilot with stop criteria.", 58, 355, 760, 17, TEAL, True, 23)
+    text(f"Live application: {APP_URL}", 58, 500, 780, 11, RED, True)
+    c.linkURL(APP_URL, (58, height - 514, 58 + 430, height - 490), relative=0)
+    text("No measured savings, clinical effectiveness or external generalization is claimed.", 58, 550, 760, 11, MUTED)
+    c.save()
+
+
 def _pptx(e: dict[str, Any]) -> None:
     """Build the final deck with the supplied application screenshots."""
     prs = Presentation()
@@ -993,24 +1117,25 @@ def _pptx(e: dict[str, Any]) -> None:
     _text(s, .9, 6.72, 11.5, .25, "Screenshot scenario: All countries | 2018-2024 | synthetic challenge view.", 8, MUTED)
 
     s = _slide_base(prs, 5, "Predictive intelligence")
-    _slide_title(s, "A bounded forecast, shown in the application", "Capacity Early Warning makes the 2025 Q1 demonstration boundary explicit")
-    s.shapes.add_picture(str(SCREENSHOTS / "capacity_early_warning.png"), Inches(.72), Inches(1.72), width=Inches(7.38))
+    _slide_title(s, "Predictive intelligence, explained plainly", "The selected model made fewer average errors than a simple persistence baseline")
     mt = e["model_test"]
-    _kpi(s, 8.45, 1.95, 3.9, f"{e['model_test_improvement_pct']:.3f}%", "MAE improvement", "vs persistence | held-out 2024", GREEN)
-    _text(s, 8.55, 3.52, 3.68, .98, f"Test MAE: Random Forest {mt['Random Forest']['mae_weeks']:.3f} weeks vs persistence {mt['Persistence']['mae_weeks']:.3f} weeks.", 12, SLATE, True)
-    top = e["rf_importance"].sort_values("mae_increase_mean", ascending=False).head(3)
-    top_names = ", ".join({"elective_wait_weeks": "current wait", "wait_lag_1": "recent wait history", "wait_mean_4q": "rolling wait mean"}.get(v, v) for v in top["feature"].tolist())
-    _text(s, 8.55, 4.72, 3.7, .82, f"Leading predictors: {top_names}.", 12, TEAL, True)
-    _text(s, .95, 6.72, 11.5, .25, "Train <=2022 | validate 2023 | test 2024 (n=848). Screenshot: France FRA-R01, 2024 Q4 -> 2025 Q1 demonstration; no observed 2025 target.", 8, RED, True)
+    _bar(s, .8, 2.0, 7.0, 3.25, ["Persistence", "Ridge", "Random Forest"], [mt["Persistence"]["mae_weeks"], mt["Ridge"]["mae_weeks"], mt["Random Forest"]["mae_weeks"]], 1.3, " weeks", [SLATE, ACCENT, TEAL])
+    _text(s, .95, 5.55, 6.9, .55, "Lower MAE means the average prediction was closer to the later observed wait.", 13, SLATE, True)
+    _kpi(s, 8.45, 2.0, 3.9, f"{e['model_test_improvement_pct']:.3f}%", "Lower mean absolute error", "Random Forest vs persistence", GREEN)
+    _text(s, 8.55, 3.72, 3.68, 1.02, f"Persistence: {mt['Persistence']['mae_weeks']:.3f} weeks\nSelected model: {mt['Random Forest']['mae_weeks']:.3f} weeks", 13, TEAL, True)
+    _text(s, 8.55, 5.02, 3.7, .72, "Train through 2022 · validate 2023 · held-out test 2024. The 2025 Q1 view is a demonstration forecast, not a verified outcome.", 10, SLATE)
+    _text(s, .95, 6.72, 11.5, .25, "Known fictional regions only · model importance is associative, not causal · risk cutoffs are not clinical standards.", 8, RED, True)
 
     s = _slide_base(prs, 6, "Sustainable operations")
-    _slide_title(s, "Resource and procurement results, kept in context", "The screenshots show illustrative app scenarios; the report's tested illustrations use different inputs")
-    s.shapes.add_picture(str(SCREENSHOTS / "resource_planner.png"), Inches(.55), Inches(1.58), width=Inches(5.95))
-    s.shapes.add_picture(str(SCREENSHOTS / "procurement_planner.png"), Inches(6.85), Inches(1.58), width=Inches(5.95))
-    _text(s, .65, 6.18, 5.8, .42, "APP SCREENSHOT | resource planner: 5,600 -> 5,000 bed-days; conditional factors not supplied.", 8, TEAL, True)
-    _text(s, 6.95, 6.18, 5.75, .42, "APP SCREENSHOT | procurement: 250 units; 10.0 days cover; 275 reorder point; 75 at delivery.", 8, TEAL, True)
-    _text(s, .65, 6.62, 11.6, .28, "REPORT ILLUSTRATION | 25,000 L + 75 kg potential fixed-admission resource avoidance", 12, TEAL, True, PP_ALIGN.CENTER)
-    _text(s, .65, 6.91, 11.6, .18, "Alternative to capacity reuse (55 theoretical episodes), not additive; report inventory case is 45 units / 10 per day / 5-day lead (-5 projected).", 7, MUTED, False, PP_ALIGN.CENTER)
+    _slide_title(s, "Our innovation: one capacity decision, two alternatives", "A tested calculator makes the trade-off visible without claiming measured savings")
+    s.shapes.add_picture(str(SCREENSHOTS / "resource_planner.png"), Inches(.55), Inches(1.55), width=Inches(6.1))
+    _text(s, .78, 6.05, 5.8, .32, "APPLICATION VIEW | Resource Planner screenshot: 5,600 -> 5,000 illustrative bed-days.", 8, TEAL, True)
+    _kpi(s, 7.0, 1.92, 2.45, "55", "Theoretical episodes", "capacity reuse", TEAL)
+    _kpi(s, 9.75, 1.92, 2.45, "25,000 L", "Potential water avoidance", "hypothetical factor", ACCENT)
+    _kpi(s, 7.0, 3.35, 2.45, "75 kg", "Potential waste avoidance", "hypothetical factor", ACCENT)
+    _text(s, 9.75, 3.52, 2.45, .9, "250 released bed-days\nfrom 500 admissions\nwith LOS 5.0 -> 4.5 days", 12, SLATE, True)
+    _text(s, 7.0, 4.85, 5.15, .9, "OR — not both: reuse capacity for theoretical additional episodes, or estimate fixed-admission resource avoidance using explicitly entered 100 L and 0.3 kg per bed-day factors.", 12, TEAL, True)
+    _text(s, 7.0, 6.05, 5.15, .46, "The figures are hypothetical calculator outputs, not WHO rates, measured savings or a discharge recommendation. Procurement screening remains a separate scenario.", 9, RED, True)
 
     s = _slide_base(prs, 7, "From insight to impact")
     _slide_title(s, "Make every signal actionable - and measurable", "Action Centre cards turn evidence into an accountable human review")
@@ -1026,7 +1151,9 @@ def _pptx(e: dict[str, Any]) -> None:
     _text(s, .9, 2.2, 11.5, 1.2, "Better decisions begin\nwith better local evidence.", 32, TEAL, True)
     _text(s, .95, 4.25, 11.3, .8, "Sponsor a focused validation pilot with clinical operations, pharmacy/procurement, analytics and sustainability owners.", 19, SLATE)
     _text(s, .95, 5.35, 11.3, .75, "Establish trusted baselines. Test forecasts in shadow mode. Measure safety, access and resource outcomes. Keep people accountable.", 14, TEAL, True)
-    _text(s, .95, 6.35, 11.3, .32, "Synthetic challenge outcomes | real-world JMP/WHO references | hypothetical facility scenarios", 9, RED, True)
+    _text(s, .95, 5.95, 11.3, .45, "SDG 12 responsible consumption | SDG 3 safer, better care | validate with local operational, clinical, procurement and sustainability evidence.", 12, TEAL, True)
+    live_link = _text(s, .95, 6.55, 11.3, .32, f"Live application: {APP_URL}", 9, RED, True)
+    live_link.text_frame.paragraphs[0].runs[0].hyperlink.address = APP_URL
     for slide, note in zip(prs.slides, notes):
         slide.notes_slide.notes_text_frame.text = note
     prs.save(PRESENTATIONS / "CapaciSus_AI_pitch_deck.pptx")
@@ -1060,7 +1187,7 @@ The WHO/UNICEF JMP’s 2025 global estimates show the share of health-care facil
 The innovation is the disciplined connection between evidence, forecasting, scenario testing and a structured human decision. In the inventory example, 45 usable units with demand of 10 a day and a five-day lead time imply 50 units of demand before replenishment: a potential five-unit shortage under those inputs. That prompts an urgent review, not an automatic order. To scale responsibly, start with local definitions and governance, validate data and safety, run forecasts in shadow mode, examine subgroup errors and workflow fit, then consider a monitored pilot with override and stop criteria. Measure real waste, utilities, stock, activity and patient outcomes before setting targets.
 
 ### Slide 8 — Closing (about 25 seconds)
-CapaciSus AI helps decision-makers ask better operational questions and make the resulting review visible. We recommend a focused local validation pilot owned jointly by clinical operations, pharmacy and procurement, analytics and sustainability teams. Establish trusted baselines, test forecasts against a simple comparator, and keep people accountable. Better decisions begin with better local evidence.
+CapaciSus AI helps decision-makers ask better operational questions and make the resulting review visible. We recommend a focused local validation pilot owned jointly by clinical operations, pharmacy and procurement, analytics and sustainability teams. Establish trusted baselines, test forecasts against a simple comparator, and keep people accountable. Visit the live application at {APP_URL}. Better decisions begin with better local evidence.
 
 **Source and scope note:** Challenge outcomes and named regions are synthetic. JMP/WHO statistics are separately cited real-world references. Scenarios use hypothetical user inputs. No causal, measured savings, clinical, or procurement-automation claim is made.
 """, encoding="utf-8")
@@ -1076,9 +1203,9 @@ CapaciSus AI helps decision-makers ask better operational questions and make the
 | 1:10–1:55 | Resource Planner capacity calculator. Enter **500 admissions/year**, **current LOS 5.0 days**, **proposed LOS 4.5 days**. Tick **Provide water factor** and **Provide waste factor**, entering **100 L/bed-day** and **0.3 kg waste/bed-day**; leave electricity/cost factors unticked. | Calculator outputs 2,500 baseline vs 2,250 proposed bed-days; **250 released**, **0.7 bed-years shown** (raw output 0.685), **55 theoretical additional episodes** if reused. Alternative fixed-admission case: **25,000 L** and **75 kg** potential avoidance. State clearly: capacity reuse OR resource avoidance, never add them; factors are hypothetical, not WHO or facility rates. |
 | 1:55–2:20 | Procurement planner. Enter item “Essential supply”; **usable stock 45 units**, **daily demand 10**, **lead time 5 days**, **safety stock 20**, **unit cost $2**. Expiry fields: **20 units**, **1 day until expiry**, **0 earlier-expiring units**. | Coverage **4.5 days**; lead-time demand **50**; reorder point **70**; projected stock before delivery **−5**; gap **25** (illustrative gap cost **$50**). Potential expiry exposure **10 units / $20**, based on entered lot, FEFO, constant demand and no replenishment assumption. This is a potential shortage review, not measured stockout or an order recommendation. |
 | 2:20–2:45 | Action Centre: keep same region and selected evidence period. If region filter is All, point to the UI notice naming its automatically selected priority region. Review priority, issue, evidence, action, owner, monitoring and limitations. | These cards are dynamic human-reviewed investigation prompts. Calculator inputs do not alter recommendation rules. |
-| 2:45–3:00 | Click **Download selected-scope management brief (Markdown)** and close with local validation step. | “Next, reconcile the signal against local activity and safety, validate stock and supplier data, and measure facility waste and utilities before claiming impact.” |
+| 2:45–3:00 | Click **Download Management Brief (PDF)** and close with local validation step. | “Next, reconcile the signal against local activity and safety, validate stock and supplier data, and measure facility waste and utilities before claiming impact. Visit {APP_URL}.” |
 
-**Pre-demo check:** launch from repository root using `.venv/Scripts/python.exe -m streamlit run app.py`; keep the app offline-ready; test the briefing download; reset inputs; avoid using PDF print captures as product screenshots. All named regions/results remain synthetic. The exact illustrative scenario values above are loaded via the tested calculator functions when deliverables are built.
+**Pre-demo check:** launch from repository root using `.venv/Scripts/python.exe -m streamlit run app.py` or open the live application at {APP_URL}; keep the app offline-ready; test the briefing download; reset inputs; avoid using PDF print captures as product screenshots. All named regions/results remain synthetic. The exact illustrative scenario values above are loaded via the tested calculator functions when deliverables are built.
 """, encoding="utf-8")
     (PRESENTATIONS / "judge_questions.md").write_text(f"""# Anticipated judge questions and evidence-based answers
 
@@ -1097,12 +1224,14 @@ CapaciSus AI helps decision-makers ask better operational questions and make the
 13. **Why does Stage 3 say 0/32 similar wait changes while this report says {e['similar_wait_countries']}/32?** Stage 3 counted absolute country changes no greater than one week. The official question asks how many changes were similar; following the transparent ±1-week-from-equal-country-mean convention proposed in METHODOLOGY.md, the verified result from `wait_2019_2021.csv` is {e['similar_wait_countries']}/32. The convention is stated explicitly in the report.
 14. **What does the resource illustration mean?** With hypothetical inputs of 500 admissions, LOS 5.0→4.5 days, 100 L and 0.3 kg per bed-day, the tested function returns 250 released bed-days, 25,000 L and 75 kg in the fixed-admission avoidance case. Reusing capacity for 55 theoretical additional episodes is an alternative; the resource factors are not WHO or facility measurements.
 """, encoding="utf-8")
-    (PRESENTATIONS / "submission_checklist.md").write_text("""# Stage 6 submission checklist
+    (PRESENTATIONS / "submission_checklist.md").write_text(f"""# Stage 6 submission checklist
+
+Live application: {APP_URL}
 
 ## Deliverables
 - [ ] Open and proof the PDF analytical report; confirm synthetic-data and source labels.
 - [ ] Open the editable PPTX; confirm all 8 slides, metrics, charts, and footers render.
-- [ ] Replace the labelled slide-4 workflow diagram with a clean, current application screenshot; do not use PDF print captures.
+- [x] Embed the supplied current application screenshots on Slides 4, 6 and 7; do not use PDF print captures.
 - [ ] Rehearse the presentation script and timed 3-minute demo; avoid unsupported impact claims.
 - [ ] Keep judge Q&A and evidence outputs available offline.
 - [ ] Confirm app launches locally from repository root with `.venv/Scripts/python.exe -m streamlit run app.py`.
@@ -1150,11 +1279,13 @@ def main() -> None:
     _supporting_materials(e)
     _pdf(e, md)
     _pptx(e)
+    _presentation_pdf(e)
     _remove_developer_placeholders()
     print(json.dumps({
         "report_markdown": str(REPORTS / "analytical_report.md"),
         "report_pdf": str(REPORTS / "analytical_report.pdf"),
         "pitch_deck": str(PRESENTATIONS / "CapaciSus_AI_pitch_deck.pptx"),
+        "pitch_deck_pdf": str(PRESENTATIONS / "CapaciSus_AI_pitch_deck.pdf"),
         "presentation_script": str(PRESENTATIONS / "presentation_script.md"),
         "demo_walkthrough": str(PRESENTATIONS / "demo_walkthrough.md"),
         "judge_questions": str(PRESENTATIONS / "judge_questions.md"),

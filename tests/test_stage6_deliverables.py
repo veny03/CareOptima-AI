@@ -94,13 +94,16 @@ def test_generated_stage6_deliverables_exist_and_deck_has_eight_slides():
     assert "1.094" in slide5 and "1.006" in slide5
     slide6 = " ".join(shape.text for shape in deck.slides[5].shapes if shape.has_text_frame)
     assert "5,600" in slide6 and "5,000" in slide6
-    assert "250 units" in slide6 and "25,000" in slide6 and "75 kg" in slide6
+    assert "250 released bed-days" in slide6 and "25,000 L" in slide6 and "75 kg" in slide6
     slide1 = " ".join(shape.text for shape in deck.slides[0].shapes if shape.has_text_frame)
     assert "CapaciSus AI" in slide1 and "Deliver more care." in slide1
     slide7 = " ".join(shape.text for shape in deck.slides[6].shapes if shape.has_text_frame)
     assert "ACTION CENTRE" in slide7
     picture_count = sum(1 for slide in deck.slides for shape in slide.shapes if shape.shape_type == 13)
-    assert picture_count >= 5
+    assert picture_count >= 3
+    deck_pdf = presentation / "CapaciSus_AI_pitch_deck.pdf"
+    assert deck_pdf.exists()
+    assert deck_pdf.stat().st_size < 5 * 1024 * 1024
 
 
     for filename in [
@@ -114,7 +117,7 @@ def test_generated_stage6_deliverables_exist_and_deck_has_eight_slides():
     assert "projected stock before delivery **−5**" in walkthrough
     assert "Potential expiry exposure **10 units / $20**" in walkthrough
     assert "Tick **Provide water factor**" in walkthrough
-    assert "Download selected-scope management brief (Markdown)" in walkthrough
+    assert "Download Management Brief (PDF)" in walkthrough
 
 
 def test_generated_deliverables_use_capacisus_branding():

@@ -11,16 +11,21 @@ The synthetic challenge tables follow a star schema: country (32 rows), date (28
 
 **Capacity Strain Index (synthetic derived measure).** ICU occupancy, elective wait and ED four-hour performance are each ranked against pooled pre-pandemic region-quarter observations (2018 Q1–2020 Q1) using empirical midrank percentiles; the ED component is reversed so higher scores mean more strain. The three component percentiles are equally weighted and averaged; no weights are renormalized when an input is missing. The phase mean score was 52.3 pre-pandemic, 80.4 acute, 82.0 recovery and 70.9 post-pandemic. Country means first average their regions; the reported phase comparison then weights countries equally. This relative composite is not bed occupancy, an absolute capacity estimate or a clinical threshold.
 
+**How to read key terms.** Capacity strain is a relative index: higher values mean that the selected combination of ICU occupancy, elective waits and ED performance sits under more pressure than the pooled pre-pandemic reference. Persistence forecasting carries the latest observed wait forward as a simple comparator. Recovery percentage describes how much of the 2019-to-2021 deterioration had closed by 2024; it is an analytical comparison, not a service target.
+
 ## Executive decision
 
 ### Headline recommendation
-Use the application as a **human-reviewed investigation and planning aid**: prioritize local validation of elective waiting-time and capacity signals; pair any capacity scenario with patient-safety and quality review; and establish facility-level stock, procurement, waste-mass, water and energy baselines before claiming sustainability or savings outcomes. Do not treat synthetic evidence as national performance or authorize automatic staffing, discharge or purchasing decisions.
+Use CapaciSus AI as a **human-reviewed investigation and planning aid**. Start with the access and capacity signals, validate them against local operational and safety records, and establish facility baselines for stock, procurement, waste, water and energy before discussing savings. The application does not authorize automatic staffing, discharge or purchasing decisions.
+
+### Executive summary in plain language
+Access pressure increased in the simulated scenario, and the selected forecasting model was modestly more accurate than simply carrying the last wait forward. The results help a healthcare team decide what to investigate next; they do not prove causes, clinical effectiveness or national performance. External WHO/UNICEF references provide context only, while facility scenarios depend on user-entered assumptions.
 
 ### Four verified findings
 1. **ICU occupancy rose by 10.152 percentage points** from the pre-pandemic to acute-pandemic phase. This is an equal-country average of regional means in the synthetic data; ICU occupancy is not general-bed occupancy.
 2. **Average regional median elective waits increased by 8.277 weeks** between 2019 and 2021 (9.433 to 17.710 weeks). This is not a pooled patient median.
 3. **None of the 32 simulated countries returned to or below their 2019 elective waiting-time baseline by 2024.** The analytical categories were 26 partial, 5 substantial and 1 worsened. These are synthetic comparisons, not actual country outcomes.
-4. The validation-selected **Random Forest** reduced held-out 2024 MAE by **8.043%** versus persistence (1.006 vs 1.094 weeks; n=848). The evaluation covers later quarters in known fictional regions; it is not a live 2026 forecast.
+4. The validation-selected **Random Forest** reduced held-out 2024 **mean absolute error (MAE)** by **8.043%** versus persistence (1.006 vs 1.094 weeks; n=848). MAE is the average distance between a prediction and the later observed wait; lower is better. The evaluation covers later quarters in known fictional regions, not a live 2026 forecast.
 
 The overview values above are fixed global analytical results. Country/region filters in the application change selected-scope views, but not held-out model metrics or external JMP references.
 

@@ -14,6 +14,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from src.app_data import ApplicationDataError, filter_performance, latest_country_estimate, load_app_data
+from src.management_brief_pdf import build_management_brief_pdf, management_brief_filename
 from src.recommendations import derive_operational_thresholds, generate_recommendations, render_management_brief
 from src.scenarios import calculate_capacity_scenario, calculate_inventory_scenario
 
@@ -638,11 +639,21 @@ def _render_planner(data: dict[str, Any], country: str, region_code: str) -> Non
     st.caption("Both tools use hypothetical facility inputs. No measured admissions, general bed occupancy, inventory, waste, water use, energy use or procurement transactions are present in the challenge dataset.")
     try:
         selected, _, _ = _selected_region(data, country, region_code)
+        selected_id = str(selected.get("system_id", ""))
         los_reference = float(selected.avg_length_of_stay_days)
         reference_note = f"Starting LOS reference from selected synthetic region at {selected.year_quarter}: {los_reference:.1f} days; admissions remain user-entered."
     except (ApplicationDataError, TypeError, ValueError):
+        selected_id = ""
         los_reference = 5.0
         reference_note = "No selected regional LOS available; 5 days is an illustrative starting input."
+    stored_capacity = st.session_state.get("capacity_scenario")
+    stored_inventory = st.session_state.get("inventory_scenario")
+    if stored_capacity and st.session_state.get("capacity_scenario_region") != selected_id:
+        st.info("A capacity scenario from another selected region is retained in session state but is not shown here. Recalculate it for the current region before using it.")
+        stored_capacity = None
+    if stored_inventory and st.session_state.get("inventory_scenario_region") != selected_id:
+        st.info("An inventory scenario from another selected region is retained in session state but is not shown here. Recalculate it for the current region before using it.")
+        stored_inventory = None
     tab_capacity, tab_inventory = st.tabs(["Capacity & sustainable resource scenario", "Smart procurement & inventory"])
     with tab_capacity:
         st.subheader("Bed-day capacity scenario")
@@ -667,11 +678,14 @@ def _render_planner(data: dict[str, Any], country: str, region_code: str) -> Non
             try:
                 scenario = calculate_capacity_scenario(admissions, current_los, proposed_los, water, electricity, waste, cost)
                 st.session_state["capacity_scenario"] = scenario
+                st.session_state["capacity_scenario_region"] = selected_id
                 st.session_state["capacity_inputs"] = {"annual_admissions": admissions, "current_los_days": current_los, "proposed_los_days": proposed_los, "water_litres_per_bed_day": water, "electricity_kwh_per_bed_day": electricity, "waste_kg_per_bed_day": waste, "variable_cost_per_bed_day": cost}
                 st.session_state["capacity_factors_supplied"] = {"Water": water_supplied, "Electricity": electricity_supplied, "Waste": waste_supplied, "Variable cost": cost_supplied}
             except ValueError as exc:
                 st.error(str(exc))
-        scenario = st.session_state.get("capacity_scenario")
+        scenario = stored_capacity if not submitted else st.session_state.get("capacity_scenario")
+        if submitted:
+            scenario = st.session_state.get("capacity_scenario")
         if scenario:
             _caption_synthetic(SCENARIO_NOTICE)
             metrics_cols = st.columns(4)
@@ -713,10 +727,13 @@ def _render_planner(data: dict[str, Any], country: str, region_code: str) -> Non
             try:
                 result = calculate_inventory_scenario(item, stock, demand, lead, safety, unit_cost, expiring, expiry_days, earlier)
                 st.session_state["inventory_scenario"] = result
+                st.session_state["inventory_scenario_region"] = selected_id
                 st.session_state["inventory_inputs"] = {"item_name": item, "usable_stock": stock, "daily_consumption": demand, "lead_time_days": lead, "safety_stock": safety, "unit_cost": unit_cost, "expiring_quantity": expiring, "days_until_expiry": expiry_days, "earlier_expiring_units": earlier}
             except ValueError as exc:
                 st.error(str(exc))
-        result = st.session_state.get("inventory_scenario")
+        result = stored_inventory if not inv_submitted else st.session_state.get("inventory_scenario")
+        if inv_submitted:
+            result = st.session_state.get("inventory_scenario")
         if result:
             _caption_synthetic(SCENARIO_NOTICE)
             cols = st.columns(5)
@@ -774,14 +791,18 @@ def _render_actions(data: dict[str, Any], country: str, region_code: str) -> Non
     external = _safe(data["processed"].get("jmp_latest_country_estimates"))
     if not external.empty:
         external = external.loc[external.iso3.eq(selected.iso3)]
+    selected_id = str(selected.get("system_id", ""))
+    capacity_scenario = st.session_state.get("capacity_scenario") if st.session_state.get("capacity_scenario_region") == selected_id else None
+    inventory_scenario = st.session_state.get("inventory_scenario") if st.session_state.get("inventory_scenario_region") == selected_id else None
     recs = generate_recommendations(
         selected, thresholds, workforce,
         pd.Series(forecast) if forecast is not None else None,
         compare, external,
-        st.session_state.get("capacity_scenario"), st.session_state.get("inventory_scenario"),
+        capacity_scenario, inventory_scenario,
     )
+    st.markdown("Use this workspace to turn the latest available regional assessment into human-reviewed investigation prompts. The selected region is automatic unless you choose one in the sidebar; the dashboard date filter does not change the assessment quarter used here.")
     st.markdown(f"### Evidence focus · {selected.country_name} <span class='region-chip'>{selected.system_code}</span>", unsafe_allow_html=True)
-    st.caption(f"Assessment period: {selected.year_quarter} · selected country: {selected.country_name}.")
+    st.caption(f"Latest available assessment quarter: {selected.year_quarter} · selected country: {selected.country_name}. The sidebar performance date filter is historical viewing context, not a substitute for this assessment period.")
     if region_code == "All regions":
         st.info("Priority region was selected automatically: among latest-quarter records in the chosen country scope, the app focuses the highest capacity-strain index. Select a specific region in the sidebar to follow another region consistently.")
     else:
@@ -794,9 +815,11 @@ def _render_actions(data: dict[str, Any], country: str, region_code: str) -> Non
             priority_color = COLORS["red"] if item["priority"] == "High" else COLORS["amber"] if item["priority"] == "Watch" else COLORS["teal"]
             st.markdown(f"<span class='status-pill' style='--status-color:{priority_color}'>{item['priority']} priority</span>", unsafe_allow_html=True)
             st.markdown(f"#### {item['issue']}")
-            st.markdown("**Quantified evidence**")
+            st.markdown("**What is happening? Supporting evidence and threshold**")
             st.write(f"{item['evidence']} · {item['period']} · {item['geography']}")
-            st.markdown("**Recommended management action**")
+            st.markdown("**Why does it matter?**")
+            st.write(item["rationale"])
+            st.markdown("**What should management do?**")
             st.write(item["suggested_action"])
             owner_col, monitor_col = st.columns(2)
             owner_col.markdown("**Responsible stakeholder**")
@@ -804,10 +827,11 @@ def _render_actions(data: dict[str, Any], country: str, region_code: str) -> Non
             monitor_col.markdown("**Monitoring indicator**")
             monitor_col.write(item["monitoring_indicator"])
             with st.expander("Rationale and limitations"):
-                st.write(item["rationale"])
                 st.warning(item["limitation"])
-    brief = render_management_brief(selected, recs, pd.Series(forecast) if forecast is not None else None, st.session_state.get("capacity_scenario"), st.session_state.get("inventory_scenario"))
-    st.download_button("Download selected-scope management brief (Markdown)", brief, file_name=f"capacisus_brief_{selected.system_code}.md", mime="text/markdown", type="primary")
+    brief = render_management_brief(selected, recs, pd.Series(forecast) if forecast is not None else None, capacity_scenario, inventory_scenario)
+    pdf_brief = build_management_brief_pdf(selected, recs, pd.Series(forecast) if forecast is not None else None, capacity_scenario, inventory_scenario, external)
+    st.download_button("Download Management Brief (PDF)", pdf_brief, file_name=management_brief_filename(str(selected.system_code)), mime="application/pdf", type="primary")
+    st.download_button("Download management brief (Markdown)", brief, file_name=f"capacisus_brief_{selected.system_code}.md", mime="text/markdown")
     st.caption("No recommendation automatically changes staffing, discharge, procurement or clinical practice. External sustainability context is separately identified and not imputed to fictional regions.")
 
 
